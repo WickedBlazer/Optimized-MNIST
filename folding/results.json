@@ -1,0 +1,166 @@
+{
+  "selection": {
+    "character": "u",
+    "centered_error": 0.11823103086819571,
+    "runner_up": "h",
+    "runner_up_error": 1.0944914953930005
+  },
+  "train": {
+    "fold_check": {
+      "count": 60000,
+      "different": 75,
+      "lost": 46,
+      "fixed": 27,
+      "original_correct": 56687,
+      "folded_correct": 56668,
+      "max_score_identity_error": 8.970602038971265e-14,
+      "max_equal_feature_error": 4.263256414560601e-14,
+      "nonzero_first_triple_sum": 813
+    },
+    "fold149": {
+      "correct": 56668,
+      "n": 60000,
+      "vs_cranmer": {
+        "changed": 2970,
+        "fixed": 1234,
+        "lost": 1297,
+        "net": -63
+      },
+      "vs_solstice": {
+        "changed": 75,
+        "fixed": 27,
+        "lost": 46,
+        "net": -19
+      },
+      "code_bytes": 149,
+      "weight_bytes": 52,
+      "source_sha256": "bf800e48dbbb84b6acb6064915c57553a650260cad6deda6342de5ee3d312f42",
+      "predictions_sha256": "02ce67a301b8b68e2e7ecc290b32f270a362aabbd538ab8f3d815fb11c8fa189"
+    },
+    "rivals146": {
+      "correct": 56361,
+      "n": 60000,
+      "vs_cranmer": {
+        "changed": 3447,
+        "fixed": 1284,
+        "lost": 1654,
+        "net": -370
+      },
+      "vs_solstice": {
+        "changed": 3058,
+        "fixed": 1128,
+        "lost": 1454,
+        "net": -326
+      },
+      "code_bytes": 146,
+      "weight_bytes": 49,
+      "source_sha256": "7b31f9c0c36c59563d7f5020c2777091f36fe32d3d25e3db797d891dd5cad6dd",
+      "predictions_sha256": "19448da0b0eaa5df5a3de46d62cc5a8d2b18559bda7f7450f854c98e9f5bd735"
+    },
+    "naive146": {
+      "correct": 45551,
+      "n": 60000,
+      "vs_cranmer": {
+        "changed": 14209,
+        "fixed": 918,
+        "lost": 12098,
+        "net": -11180
+      },
+      "vs_solstice": {
+        "changed": 13863,
+        "fixed": 820,
+        "lost": 11956,
+        "net": -11136
+      },
+      "code_bytes": 146,
+      "weight_bytes": 49,
+      "source_sha256": "e7850f89b291bf2d407d37f71dfb53078f9e04a193ce5c3a5c3ca1fcc71a1132",
+      "predictions_sha256": "62afc5f8ddc57de57b54a3b4a0755a66e947e2e2c9b0847e87a0a666ba13e1ee"
+    },
+    "rivals_vs_naive": {
+      "changed": 14377,
+      "fixed": 11971,
+      "lost": 1161,
+      "net": 10810
+    }
+  },
+  "test": {
+    "fold_check": {
+      "count": 10000,
+      "different": 15,
+      "lost": 9,
+      "fixed": 4,
+      "original_correct": 9526,
+      "folded_correct": 9521,
+      "max_score_identity_error": 6.483702463810914e-14,
+      "max_equal_feature_error": 4.263256414560601e-14,
+      "nonzero_first_triple_sum": 107
+    },
+    "fold149": {
+      "correct": 9521,
+      "n": 10000,
+      "vs_cranmer": {
+        "changed": 464,
+        "fixed": 204,
+        "lost": 194,
+        "net": 10
+      },
+      "vs_solstice": {
+        "changed": 15,
+        "fixed": 4,
+        "lost": 9,
+        "net": -5
+      },
+      "code_bytes": 149,
+      "weight_bytes": 52,
+      "source_sha256": "bf800e48dbbb84b6acb6064915c57553a650260cad6deda6342de5ee3d312f42",
+      "predictions_sha256": "aa9cd0cca5c20506918079d3f2580302c48635e69aa688520b512fc3e8f31469"
+    },
+    "rivals146": {
+      "correct": 9442,
+      "n": 10000,
+      "vs_cranmer": {
+        "changed": 574,
+        "fixed": 207,
+        "lost": 276,
+        "net": -69
+      },
+      "vs_solstice": {
+        "changed": 493,
+        "fixed": 178,
+        "lost": 262,
+        "net": -84
+      },
+      "code_bytes": 146,
+      "weight_bytes": 49,
+      "source_sha256": "7b31f9c0c36c59563d7f5020c2777091f36fe32d3d25e3db797d891dd5cad6dd",
+      "predictions_sha256": "b2c2231de04dd6fd94071373b409115db5d76271f35a79b76c4455ba5b867f52"
+    },
+    "naive146": {
+      "correct": 7683,
+      "n": 10000,
+      "vs_cranmer": {
+        "changed": 2290,
+        "fixed": 141,
+        "lost": 1969,
+        "net": -1828
+      },
+      "vs_solstice": {
+        "changed": 2202,
+        "fixed": 100,
+        "lost": 1943,
+        "net": -1843
+      },
+      "code_bytes": 146,
+      "weight_bytes": 49,
+      "source_sha256": "e7850f89b291bf2d407d37f71dfb53078f9e04a193ce5c3a5c3ca1fcc71a1132",
+      "predictions_sha256": "60e0daa8bb29e0bf725adc27c9fd65abf3707fdf2e2e462e0c32661badc495d2"
+    },
+    "rivals_vs_naive": {
+      "changed": 2313,
+      "fixed": 1934,
+      "lost": 175,
+      "net": 1759
+    }
+  }
+}

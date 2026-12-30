@@ -1,0 +1,11 @@
+{
+  "original": 56361,
+  "alternatives": 4606,
+  "better": 0,
+  "same": 0,
+  "worse": 4606,
+  "best_position_one_based": 47,
+  "best_replacement": "=",
+  "best_correct": 56337,
+  "min_abs_gap": 2.902632578738462e-10
+}

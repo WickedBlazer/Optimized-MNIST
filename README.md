@@ -1,5 +1,11 @@
 # Inside a 147-byte MNIST classifier
 
+## Part V · Folding three measurements into one
+
+[149-byte program](folding/entries/fold149.py) · [Derivation, training and tests](folding/README.md) · [146-byte experiment](folding/entries/rivals146.py)
+
+Combining Solstice’s first three weights into one changes only two digit scores. The resulting program gets 95.21% with 52 weight characters and no new fitting. At 146 bytes, retraining raised accuracy from 76.83% to 94.42%. All 4,606 single-character changes to that fitted key decreased training accuracy.
+
 ## Part IV · 95.38% in 151 bytes
 
 [Run the complete NumPy program](golf/entries/gamma151.py) · [Read the results and reproduction steps](golf/README.md) · [Check all seven entries](golf/results.json)
