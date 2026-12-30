@@ -1,0 +1,147 @@
+{
+  "Cranmer": {
+    "only_winners": {
+      "single_changes_preserving_all_winners": 0,
+      "unequal_pairs_preserving_all_winners": 48,
+      "strongest_unequal_pair": "NC",
+      "original_min_gap": 0.021779373452040215,
+      "replacement_min_gap": 0.29558383347754635,
+      "new_training_winners": 5869
+    },
+    "asymmetric_endpoints": {
+      "1": {
+        "success": true,
+        "levels": [
+          116.99572641767642,
+          213.0093894644091
+        ],
+        "max_residual": 0.021345886832637332,
+        "wrong_blocks": []
+      },
+      "4": {
+        "success": true,
+        "levels": [
+          116.93160394008046,
+          213.15018179677972
+        ],
+        "max_residual": 0.08535087929300429,
+        "wrong_blocks": []
+      },
+      "16": {
+        "success": false,
+        "reason": "No sufficiently close block"
+      },
+      "32": {
+        "success": false,
+        "reason": "No sufficiently close block"
+      }
+    },
+    "rounded_to_0.001_by_endpoint": {
+      "10": {
+        "success": false,
+        "reason": "No positive brightness pair"
+      },
+      "30": {
+        "success": false,
+        "reason": "No positive brightness pair"
+      },
+      "60": {
+        "success": false,
+        "reason": "No positive brightness pair"
+      },
+      "90": {
+        "success": true,
+        "levels": [
+          89.9975333055159,
+          212.98957954972585
+        ],
+        "max_residual": 0.1346111665543762,
+        "wrong_blocks": []
+      },
+      "117": {
+        "success": true,
+        "levels": [
+          117.05101826875908,
+          212.98630552792238
+        ],
+        "max_residual": 0.12173158754398565,
+        "wrong_blocks": []
+      }
+    }
+  },
+  "Solstice": {
+    "only_winners": {
+      "single_changes_preserving_all_winners": 0,
+      "unequal_pairs_preserving_all_winners": 40,
+      "strongest_unequal_pair": "+z",
+      "original_min_gap": 0.029563295725700506,
+      "replacement_min_gap": 0.19794680869424486,
+      "new_training_winners": 7734
+    },
+    "asymmetric_endpoints": {
+      "1": {
+        "success": true,
+        "levels": [
+          116.99572641767739,
+          213.00938946440834
+        ],
+        "max_residual": 0.02361340868435409,
+        "wrong_blocks": []
+      },
+      "4": {
+        "success": true,
+        "levels": [
+          116.93160394008136,
+          213.15018179677895
+        ],
+        "max_residual": 0.09437058471470558,
+        "wrong_blocks": []
+      },
+      "16": {
+        "success": false,
+        "reason": "No sufficiently close block"
+      },
+      "32": {
+        "success": false,
+        "reason": "No sufficiently close block"
+      }
+    },
+    "rounded_to_0.001_by_endpoint": {
+      "10": {
+        "success": false,
+        "reason": "No positive brightness pair"
+      },
+      "30": {
+        "success": false,
+        "reason": "No positive brightness pair"
+      },
+      "60": {
+        "success": true,
+        "levels": [
+          59.97826673511672,
+          213.0264126227767
+        ],
+        "max_residual": 0.016585628140105377,
+        "wrong_blocks": []
+      },
+      "90": {
+        "success": true,
+        "levels": [
+          89.9538216900254,
+          213.0076343730065
+        ],
+        "max_residual": 0.026123417869914737,
+        "wrong_blocks": []
+      },
+      "117": {
+        "success": true,
+        "levels": [
+          116.9794315557817,
+          213.02187739976443
+        ],
+        "max_residual": 0.014989860171568808,
+        "wrong_blocks": []
+      }
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "position_condition": {
+    "54": 61.387125398330284,
+    "57": 521.8639132753145
+  },
+  "keys": {
+    "Cranmer": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999932,
+          213.00000000000063
+        ],
+        "max_residual": 8.526284565368391e-13,
+        "wrong_blocks": []
+      },
+      "rounded_decimals": {
+        "5": {
+          "success": true,
+          "levels": [
+            116.99997759592846,
+            213.00008051101375
+          ],
+          "max_residual": 0.0014187546836551834,
+          "wrong_blocks": []
+        },
+        "4": {
+          "success": true,
+          "levels": [
+            117.00230049615665,
+            212.99905464193242
+          ],
+          "max_residual": 0.015732681815157877,
+          "wrong_blocks": []
+        },
+        "3": {
+          "success": true,
+          "levels": [
+            117.05101826875908,
+            212.98630552792238
+          ],
+          "max_residual": 0.12173158754398565,
+          "wrong_blocks": []
+        },
+        "2": {
+          "success": false,
+          "reason": "No positive brightness pair"
+        }
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 12884,
+        "slot_2_changes": [
+          5511,
+          9825
+        ],
+        "slot_23_changes": 7850,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "Solstice": {
+      "float64": {
+        "success": true,
+        "levels": [
+          117.00000000000014,
+          212.99999999999991
+        ],
+        "max_residual": 1.1803497700105251e-13,
+        "wrong_blocks": []
+      },
+      "rounded_decimals": {
+        "5": {
+          "success": true,
+          "levels": [
+            117.00021695724011,
+            212.9998293232962
+          ],
+          "max_residual": 0.00019627174742590774,
+          "wrong_blocks": []
+        },
+        "4": {
+          "success": true,
+          "levels": [
+            116.99802215624088,
+            213.00247428642854
+          ],
+          "max_residual": 0.0015005800784593695,
+          "wrong_blocks": []
+        },
+        "3": {
+          "success": true,
+          "levels": [
+            116.9794315557817,
+            213.02187739976443
+          ],
+          "max_residual": 0.014989860171568808,
+          "wrong_blocks": []
+        },
+        "2": {
+          "success": false,
+          "levels": [
+            117.00191655230876,
+            213.36035804163947
+          ],
+          "max_residual": 0.17181012616194746,
+          "wrong_blocks": [
+            0
+          ]
+        }
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 7684,
+        "slot_2_changes": [
+          7728,
+          46
+        ],
+        "slot_23_changes": 8747,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8141": {
+      "float64": {
+        "success": true,
+        "levels": [
+          117.00000000000057,
+          212.99999999999946
+        ],
+        "max_residual": 1.7847346195981534e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 10526,
+        "slot_2_changes": [
+          7719,
+          7033
+        ],
+        "slot_23_changes": 5386,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8142": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999964,
+          213.00000000000017
+        ],
+        "max_residual": 1.139601924205835e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 8358,
+        "slot_2_changes": [
+          8028,
+          8708
+        ],
+        "slot_23_changes": 4373,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8143": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999952,
+          213.00000000000037
+        ],
+        "max_residual": 7.107658295440851e-14,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 9328,
+        "slot_2_changes": [
+          3737,
+          10459
+        ],
+        "slot_23_changes": 5301,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8144": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999987,
+          212.99999999999997
+        ],
+        "max_residual": 1.432412767814939e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 9238,
+        "slot_2_changes": [
+          6519,
+          6267
+        ],
+        "slot_23_changes": 5248,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8145": {
+      "float64": {
+        "success": true,
+        "levels": [
+          117.00000000000009,
+          212.99999999999997
+        ],
+        "max_residual": 1.6687241832592007e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 9074,
+        "slot_2_changes": [
+          8167,
+          5235
+        ],
+        "slot_23_changes": 4773,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8146": {
+      "float64": {
+        "success": true,
+        "levels": [
+          117.00000000000034,
+          212.99999999999972
+        ],
+        "max_residual": 7.900639225134874e-14,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 10947,
+        "slot_2_changes": [
+          9068,
+          6233
+        ],
+        "slot_23_changes": 7866,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8147": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999976,
+          213.0000000000003
+        ],
+        "max_residual": 1.9446115064161704e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 9308,
+        "slot_2_changes": [
+          7236,
+          5847
+        ],
+        "slot_23_changes": 5267,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8148": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999983,
+          213.0000000000001
+        ],
+        "max_residual": 9.807317862199896e-14,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 3980,
+        "slot_2_changes": [
+          7400,
+          8504
+        ],
+        "slot_23_changes": 4158,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8149": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999993,
+          212.9999999999999
+        ],
+        "max_residual": 1.1500345828670806e-13,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 10327,
+        "slot_2_changes": [
+          7759,
+          6818
+        ],
+        "slot_23_changes": 6340,
+        "slot_23_prediction_errors": 0
+      }
+    },
+    "8150": {
+      "float64": {
+        "success": true,
+        "levels": [
+          116.99999999999984,
+          213.0000000000002
+        ],
+        "max_residual": 8.138109897591061e-14,
+        "wrong_blocks": []
+      },
+      "interventions": {
+        "n": 40000,
+        "swap_mismatches": 0,
+        "slot_2_mismatches_after_zeroing": 4841,
+        "slot_2_changes": [
+          2714,
+          3171
+        ],
+        "slot_23_changes": 7971,
+        "slot_23_prediction_errors": 0
+      }
+    }
+  }
+}
