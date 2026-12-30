@@ -1,0 +1,12 @@
+{
+  "prediction_sha256": "799308dc97ceccb0266d78dad93cdbbe1bf764adc1883dc43c121ccf571675f3",
+  "key_hits_sha256": "f5a2a943562c54e7abc717ebf721639f19b6c3dee5f8c87fdd5ee58e42f73af3",
+  "training_rows": 50000,
+  "fits": 190,
+  "replayed": 570,
+  "min_top_two_gap": 6.783948163047171e-05,
+  "max_loss_error": 3.3306690738754696e-16,
+  "teacher_hits": [
+    48621
+  ]
+}
