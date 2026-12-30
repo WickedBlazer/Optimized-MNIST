@@ -70,7 +70,7 @@ def decode(buf):
 
 def literal(image,buf):
     """Reference single-image path with explicit FFT. Input levels 0..1 or 0..255."""
-    q=deskew(np.asarray(image,dtype=float))
+    q=deskew(np.asarray(image,dtype=float),amount=.75)
     d=np.gradient
     return np.fft.irfftn(q*d(d(q))).T[:3,:3].ravel()@decode(buf)
 
@@ -82,7 +82,7 @@ def build(buf):
     weights=np.delete(w-w[1],1,axis=0)
     compiled=compile_bands(fields(weights))
     def logits(image):
-        g=evaluate(deskew(np.asarray(image,dtype=float)),*compiled)
+        g=evaluate(deskew(np.asarray(image,dtype=float),amount=.75),*compiled)
         s=np.zeros((*g.shape[:-1],10))
         s[...,0]=g[...,0]
         s[...,2:]=g[...,1:]
