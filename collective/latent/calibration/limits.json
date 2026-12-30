@@ -1,0 +1,28 @@
+{
+  "Solstice": {
+    "slot": 3,
+    "replacement_ascii": 96,
+    "half_distance_bounds_times_1e9": [
+      6857126,
+      6857127
+    ],
+    "training_row": 1121,
+    "winners": [
+      5,
+      0
+    ]
+  },
+  "Cranmer": {
+    "slot": 42,
+    "replacement_ascii": 96,
+    "half_distance_bounds_times_1e9": [
+      11088435,
+      11088436
+    ],
+    "training_row": 3814,
+    "winners": [
+      0,
+      6
+    ]
+  }
+}

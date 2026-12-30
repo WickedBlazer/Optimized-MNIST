@@ -1,0 +1,777 @@
+{
+  "levels": [
+    117,
+    213,
+    117
+  ],
+  "radius": "1/200",
+  "Solstice": {
+    "worst_case": [
+      {
+        "frequency": 7,
+        "parent": null,
+        "real_pairs": 1,
+        "matches": [
+          "&SsG}]"
+        ]
+      },
+      {
+        "frequency": 1,
+        "parent": "&SsG}]",
+        "real_pairs": 1,
+        "matches": [
+          "hIWY!W"
+        ]
+      },
+      {
+        "frequency": 4,
+        "parent": "hIWY!W",
+        "real_pairs": 1,
+        "matches": [
+          "Sx{3*}"
+        ]
+      },
+      {
+        "frequency": 2,
+        "parent": "Sx{3*}",
+        "real_pairs": 1,
+        "matches": [
+          "ra./QZ"
+        ]
+      },
+      {
+        "frequency": 5,
+        "parent": "ra./QZ",
+        "real_pairs": 1,
+        "matches": [
+          "skoQS+"
+        ]
+      },
+      {
+        "frequency": 8,
+        "parent": "skoQS+",
+        "real_pairs": 1,
+        "matches": [
+          ".b%Sv~"
+        ]
+      },
+      {
+        "frequency": 3,
+        "parent": ".b%Sv~",
+        "real_pairs": 1,
+        "matches": [
+          "K1I-ff"
+        ]
+      },
+      {
+        "frequency": 6,
+        "parent": "K1I-ff",
+        "real_pairs": 1,
+        "matches": [
+          "&zwO0z"
+        ]
+      },
+      {
+        "frequency": 0,
+        "parent": "&zwO0z",
+        "real_pairs": 1,
+        "matches": [
+          "  u(&:",
+          "  u(:&",
+          " u (&:",
+          " u (:&"
+        ]
+      }
+    ],
+    "integer_hundredths": [
+      [
+        263,
+        -105,
+        8,
+        489,
+        17,
+        258,
+        73,
+        135,
+        377
+      ],
+      [
+        5,
+        61,
+        -213,
+        -202,
+        -6,
+        -78,
+        -162,
+        -145,
+        -103
+      ],
+      [
+        -235,
+        215,
+        -398,
+        -451,
+        -229,
+        -187,
+        -224,
+        -264,
+        -283
+      ],
+      [
+        409,
+        493,
+        87,
+        164,
+        407,
+        183,
+        393,
+        258,
+        -53
+      ],
+      [
+        -514,
+        -412,
+        70,
+        -295,
+        -157,
+        -326,
+        -211,
+        -461,
+        -524
+      ],
+      [
+        238,
+        -91,
+        172,
+        356,
+        293,
+        185,
+        164,
+        257,
+        289
+      ],
+      [
+        -286,
+        -388,
+        -119,
+        -38,
+        -347,
+        -221,
+        -253,
+        -271,
+        64
+      ],
+      [
+        284,
+        39,
+        -79,
+        203,
+        228,
+        177,
+        291,
+        33,
+        -196
+      ],
+      [
+        -480,
+        10,
+        -548,
+        -282,
+        -364,
+        -8,
+        -351,
+        -530,
+        -241
+      ],
+      [
+        -229,
+        -221,
+        125,
+        -55,
+        53,
+        -151,
+        -35,
+        -146,
+        -232
+      ],
+      [
+        186,
+        102,
+        -83,
+        97,
+        -53,
+        69,
+        212,
+        -34,
+        92
+      ],
+      [
+        -205,
+        282,
+        -253,
+        -211,
+        -284,
+        17,
+        72,
+        -241,
+        -106
+      ],
+      [
+        -181,
+        85,
+        -105,
+        290,
+        -29,
+        218,
+        46,
+        -72,
+        42
+      ],
+      [
+        28,
+        -369,
+        202,
+        41,
+        -42,
+        29,
+        -272,
+        25,
+        271
+      ],
+      [
+        274,
+        469,
+        376,
+        388,
+        365,
+        161,
+        584,
+        415,
+        142
+      ],
+      [
+        511,
+        362,
+        58,
+        76,
+        517,
+        220,
+        116,
+        321,
+        253
+      ],
+      [
+        -43,
+        -67,
+        268,
+        280,
+        147,
+        -72,
+        379,
+        49,
+        -220
+      ],
+      [
+        125,
+        212,
+        25,
+        177,
+        -23,
+        -12,
+        -265,
+        198,
+        179
+      ],
+      [
+        128,
+        397,
+        60,
+        559,
+        15,
+        370,
+        162,
+        210,
+        454
+      ]
+    ],
+    "two_decimals": [
+      {
+        "frequency": 7,
+        "parent": null,
+        "real_pairs": 1,
+        "matches": [
+          "&SsG}]"
+        ]
+      },
+      {
+        "frequency": 1,
+        "parent": "&SsG}]",
+        "real_pairs": 1,
+        "matches": [
+          "hIWY!W"
+        ]
+      },
+      {
+        "frequency": 4,
+        "parent": "hIWY!W",
+        "real_pairs": 1,
+        "matches": [
+          "Sx{3*}"
+        ]
+      },
+      {
+        "frequency": 2,
+        "parent": "Sx{3*}",
+        "real_pairs": 1,
+        "matches": [
+          "ra./QZ"
+        ]
+      },
+      {
+        "frequency": 5,
+        "parent": "ra./QZ",
+        "real_pairs": 1,
+        "matches": [
+          "skoQS+"
+        ]
+      },
+      {
+        "frequency": 8,
+        "parent": "skoQS+",
+        "real_pairs": 1,
+        "matches": [
+          ".b%Sv~"
+        ]
+      },
+      {
+        "frequency": 3,
+        "parent": ".b%Sv~",
+        "real_pairs": 1,
+        "matches": [
+          "K1I-ff"
+        ]
+      },
+      {
+        "frequency": 6,
+        "parent": "K1I-ff",
+        "real_pairs": 1,
+        "matches": [
+          "&zwO0z"
+        ]
+      },
+      {
+        "frequency": 0,
+        "parent": "&zwO0z",
+        "real_pairs": 1,
+        "matches": [
+          "  u(&:",
+          "  u(:&",
+          " u (&:",
+          " u (:&"
+        ]
+      }
+    ],
+    "spellings": [
+      "  u(&:hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~",
+      "  u(:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~",
+      " u (&:hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~",
+      " u (:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
+    ]
+  },
+  "Cranmer": {
+    "worst_case": [
+      {
+        "frequency": 7,
+        "parent": null,
+        "real_pairs": 1,
+        "matches": [
+          "&SsG-R"
+        ]
+      },
+      {
+        "frequency": 1,
+        "parent": "&SsG-R",
+        "real_pairs": 1,
+        "matches": [
+          "hI-YUm"
+        ]
+      },
+      {
+        "frequency": 4,
+        "parent": "hI-YUm",
+        "real_pairs": 1,
+        "matches": [
+          "=xq3f+"
+        ]
+      },
+      {
+        "frequency": 2,
+        "parent": "=xq3f+",
+        "real_pairs": 1,
+        "matches": [
+          "ra./_J"
+        ]
+      },
+      {
+        "frequency": 5,
+        "parent": "ra./_J",
+        "real_pairs": 1,
+        "matches": [
+          "2_e|#p"
+        ]
+      },
+      {
+        "frequency": 8,
+        "parent": "2_e|#p",
+        "real_pairs": 1,
+        "matches": [
+          ".b%]Ho"
+        ]
+      },
+      {
+        "frequency": 9,
+        "parent": ".b%]Ho",
+        "real_pairs": 1,
+        "matches": [
+          "@9P"
+        ]
+      },
+      {
+        "frequency": 3,
+        "parent": "@9P",
+        "real_pairs": 1,
+        "matches": [
+          "&UyWxx",
+          "&yUWxx"
+        ]
+      },
+      {
+        "frequency": 6,
+        "parent": "&UyWxx",
+        "real_pairs": 3,
+        "matches": [
+          "&fw&0 "
+        ]
+      },
+      {
+        "frequency": 0,
+        "parent": "&fw&0 ",
+        "real_pairs": 1,
+        "matches": [
+          "+0GZ1e",
+          "+0GZe1",
+          "+G0Z1e",
+          "+G0Ze1"
+        ]
+      },
+      {
+        "frequency": 6,
+        "parent": "&yUWxx",
+        "real_pairs": 0,
+        "matches": []
+      }
+    ],
+    "integer_hundredths": [
+      [
+        -26,
+        -761,
+        -72,
+        98,
+        -328,
+        197,
+        -402,
+        -62,
+        430
+      ],
+      [
+        23,
+        88,
+        -99,
+        -51,
+        -36,
+        -16,
+        -234,
+        44,
+        -138
+      ],
+      [
+        -172,
+        161,
+        -509,
+        -444,
+        -158,
+        -190,
+        -321,
+        -55,
+        -192
+      ],
+      [
+        126,
+        257,
+        1,
+        -65,
+        121,
+        -121,
+        210,
+        -124,
+        -181
+      ],
+      [
+        -261,
+        -60,
+        10,
+        -184,
+        59,
+        -149,
+        -75,
+        -146,
+        -299
+      ],
+      [
+        239,
+        -48,
+        -46,
+        150,
+        201,
+        29,
+        -219,
+        177,
+        194
+      ],
+      [
+        -415,
+        -551,
+        119,
+        56,
+        -375,
+        -301,
+        362,
+        -291,
+        170
+      ],
+      [
+        -87,
+        -347,
+        -202,
+        -164,
+        -160,
+        -88,
+        -59,
+        -349,
+        -222
+      ],
+      [
+        -194,
+        242,
+        -647,
+        -177,
+        -250,
+        253,
+        -433,
+        -151,
+        -1
+      ],
+      [
+        -151,
+        51,
+        94,
+        -7,
+        209,
+        -117,
+        -15,
+        -49,
+        -181
+      ],
+      [
+        4,
+        -76,
+        66,
+        107,
+        -353,
+        23,
+        159,
+        -75,
+        -86
+      ],
+      [
+        128,
+        266,
+        -338,
+        -324,
+        -259,
+        235,
+        121,
+        9,
+        114
+      ],
+      [
+        -434,
+        -1,
+        -65,
+        140,
+        -250,
+        -30,
+        283,
+        -442,
+        51
+      ],
+      [
+        432,
+        116,
+        649,
+        160,
+        64,
+        356,
+        370,
+        333,
+        525
+      ],
+      [
+        108,
+        419,
+        207,
+        263,
+        348,
+        -75,
+        427,
+        90,
+        -31
+      ],
+      [
+        390,
+        344,
+        121,
+        -147,
+        274,
+        23,
+        -96,
+        150,
+        138
+      ],
+      [
+        -10,
+        -281,
+        -305,
+        21,
+        177,
+        -196,
+        -230,
+        37,
+        -242
+      ],
+      [
+        181,
+        12,
+        227,
+        181,
+        183,
+        191,
+        58,
+        321,
+        422
+      ],
+      [
+        -39,
+        174,
+        115,
+        469,
+        -234,
+        334,
+        96,
+        -12,
+        326
+      ]
+    ],
+    "two_decimals": [
+      {
+        "frequency": 7,
+        "parent": null,
+        "real_pairs": 1,
+        "matches": [
+          "&SsG-R"
+        ]
+      },
+      {
+        "frequency": 1,
+        "parent": "&SsG-R",
+        "real_pairs": 1,
+        "matches": [
+          "hI-YUm"
+        ]
+      },
+      {
+        "frequency": 4,
+        "parent": "hI-YUm",
+        "real_pairs": 1,
+        "matches": [
+          "=xq3f+"
+        ]
+      },
+      {
+        "frequency": 2,
+        "parent": "=xq3f+",
+        "real_pairs": 1,
+        "matches": [
+          "ra./_J"
+        ]
+      },
+      {
+        "frequency": 5,
+        "parent": "ra./_J",
+        "real_pairs": 1,
+        "matches": [
+          "2_e|#p"
+        ]
+      },
+      {
+        "frequency": 8,
+        "parent": "2_e|#p",
+        "real_pairs": 1,
+        "matches": [
+          ".b%]Ho"
+        ]
+      },
+      {
+        "frequency": 9,
+        "parent": ".b%]Ho",
+        "real_pairs": 1,
+        "matches": [
+          "@9P"
+        ]
+      },
+      {
+        "frequency": 3,
+        "parent": "@9P",
+        "real_pairs": 1,
+        "matches": [
+          "&UyWxx"
+        ]
+      },
+      {
+        "frequency": 6,
+        "parent": "&UyWxx",
+        "real_pairs": 2,
+        "matches": [
+          "&fw&0 "
+        ]
+      },
+      {
+        "frequency": 0,
+        "parent": "&fw&0 ",
+        "real_pairs": 1,
+        "matches": [
+          "+0GZ1e",
+          "+0GZe1",
+          "+G0Z1e",
+          "+G0Ze1"
+        ]
+      }
+    ],
+    "spellings": [
+      "+0GZ1ehI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P",
+      "+0GZe1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P",
+      "+G0Z1ehI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P",
+      "+G0Ze1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
+    ]
+  }
+}

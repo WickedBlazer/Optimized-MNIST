@@ -1,0 +1,222 @@
+{
+  "Solstice": {
+    "options": [
+      [
+        114,
+        216
+      ],
+      [
+        115,
+        215
+      ],
+      [
+        115,
+        216
+      ],
+      [
+        116,
+        213
+      ],
+      [
+        116,
+        214
+      ],
+      [
+        116,
+        215
+      ],
+      [
+        116,
+        216
+      ],
+      [
+        117,
+        212
+      ],
+      [
+        117,
+        213
+      ],
+      [
+        117,
+        214
+      ],
+      [
+        117,
+        215
+      ],
+      [
+        118,
+        211
+      ],
+      [
+        118,
+        212
+      ],
+      [
+        118,
+        213
+      ],
+      [
+        119,
+        211
+      ],
+      [
+        119,
+        212
+      ],
+      [
+        120,
+        211
+      ]
+    ],
+    "branches": {
+      "tested_7": 17,
+      "passed_7": 8,
+      "tested_1": 7,
+      "passed_1": 3,
+      "tested_4": 3,
+      "passed_4": 2,
+      "tested_2": 1,
+      "passed_2": 1,
+      "tested_5": 1,
+      "passed_5": 1,
+      "tested_8": 1,
+      "passed_8": 1,
+      "tested_3": 1,
+      "passed_3": 1,
+      "tested_6": 1,
+      "passed_6": 1,
+      "tested_0": 1,
+      "passed_0": 4,
+      "projection": 2
+    },
+    "decoded": [
+      [
+        117,
+        213,
+        "  u(&:hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
+      ],
+      [
+        117,
+        213,
+        "  u(:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
+      ],
+      [
+        117,
+        213,
+        " u (&:hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
+      ],
+      [
+        117,
+        213,
+        " u (:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
+      ]
+    ]
+  },
+  "Cranmer": {
+    "options": [
+      [
+        113,
+        216
+      ],
+      [
+        114,
+        215
+      ],
+      [
+        115,
+        214
+      ],
+      [
+        115,
+        215
+      ],
+      [
+        116,
+        213
+      ],
+      [
+        116,
+        214
+      ],
+      [
+        117,
+        213
+      ],
+      [
+        117,
+        214
+      ],
+      [
+        118,
+        212
+      ],
+      [
+        118,
+        213
+      ],
+      [
+        119,
+        211
+      ],
+      [
+        119,
+        212
+      ],
+      [
+        120,
+        211
+      ],
+      [
+        121,
+        210
+      ]
+    ],
+    "branches": {
+      "tested_7": 14,
+      "passed_7": 8,
+      "projection": 5,
+      "tested_1": 5,
+      "passed_1": 3,
+      "tested_4": 1,
+      "passed_4": 1,
+      "tested_2": 1,
+      "passed_2": 1,
+      "tested_5": 1,
+      "passed_5": 1,
+      "tested_8": 1,
+      "passed_8": 1,
+      "tested_9": 1,
+      "passed_9": 1,
+      "tested_3": 1,
+      "passed_3": 1,
+      "tested_6": 1,
+      "passed_6": 1,
+      "tested_0": 1,
+      "passed_0": 4
+    },
+    "decoded": [
+      [
+        117,
+        213,
+        "+0GZ1ehI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
+      ],
+      [
+        117,
+        213,
+        "+0GZe1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
+      ],
+      [
+        117,
+        213,
+        "+G0Z1ehI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
+      ],
+      [
+        117,
+        213,
+        "+G0Ze1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
+      ]
+    ]
+  }
+}

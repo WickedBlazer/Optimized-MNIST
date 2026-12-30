@@ -36,10 +36,12 @@ A dot stands for a space. The top two strings swap the second and third characte
 \[
         m\big(w(\ch{u})+w(\text{space})\big).
 \]
-The sum determines the contribution. Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
+For the 7 above, $m=37.5225$. The letter \ch{u} contributes $+0.7811m$ to the score for 3 and $-0.8546m$ to the score for 7. A space contributes zero to both. Removing \ch{u} lowers the advantage of 7 over 3 by $61.37$, from $+30.13$ to $-31.24$. Removing the space preserves that gap.
+
+Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
 
 \sub{How much is recoverable?}
-Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} pin down every letter past position 6. Only two pairs of interchangeable positions remain. This makes an edit at slot 23 predictable even while slot 2 stays ambiguous.
+Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} pin down every letter past position 6. Only two pairs of interchangeable positions remain. For the published models, \textbf{rounding each of the nine score gaps to two decimal places suffices}, even with the bar's pixel values hidden.
 \smallnote{All identities use ideal real arithmetic after signed integer wraparound. An engineered near-tie can distinguish the spellings through floating-point roundoff alone (p. 4). Access to the source resolves the spelling. Images throughout use MNIST by Y. LeCun, C. Cortes and C. J. C. Burges, adapted under \link{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}.}
 \newpage
 
@@ -58,7 +60,9 @@ At frequency $k=2$, direct evaluation of the gradient products gives
 \[
  2\operatorname{Im}z_2=(2B^2+3A^2)(f-e)+A^2(c-b).
 \]
-Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to sign. Project them perpendicular to the observation. The correct two must now be collinear. In each of the twelve cases exactly one pair works. Solving for the two multipliers recovers $A$ and $B$.
+Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to sign. Project them perpendicular to the observation. The two projected differences must now be collinear. In each of the twelve cases exactly one pair works. Their multipliers are $2.02699$ and $0.21052$ to five decimal places, enough to recognize $B=213/255$ and $A=117/255$. The \source{latent/inverse/exact.py}{exact check} uses the unrounded values.
+
+For rounded observations, exact collinearity can fail. Instead, give each gap an interval and keep every combination consistent with it. The frequency above alone leaves 70 possible brightness pairs for Solstice under the worst-case test on p.\ 4. The other frequencies exclude 69.
 \smallnote{Units here and in the figures are the raw FFT scores of byte images multiplied by $9072/(255^2\sqrt{3}\,2^{63})$ with unscaled signed weights. The location list and the rank and projection certificates are in the \source{latent/inverse}{inverse study}.}
 \newpage
 
@@ -97,16 +101,18 @@ Breaking the \ch{ff} at positions 23 and 24 by replacing letter 23 with \ch{@} c
 \newpage
 
 \heading{What happens when we erase ink?}
-Knowing the function lets us separate two questions. What happens if we remove a signal from the computation? Does an edit to the handwriting work through that signal?
-\begin{center}\includegraphics[width=.86\linewidth]{strokes/nine.pdf}\end{center}
+Does removing a signal change the winner? Does a physical edit work through it?
+\begin{center}\includegraphics[width=.77\linewidth]{strokes/nine.pdf}\end{center}
 Solstice's last two letters \ch{v\textasciitilde} measure two combinations of a shared component and a contrast $T=(f_{54}-f_{53})/2$. The latter responds to diagonal edges in alternating bands. Erasing part of the loop and setting $T$ to zero both produce 7. Transplanting only the erasure-induced change in $T$ \emph{helps 9} by 0.452. The other terms move the gap by $-12.209$.
 
 The score is a signed sum of squared ink and squared differences of nearby pixels, since $2xy=x^2+y^2-(x-y)^2$. Near a stroke, retaining the orientation terms $g_y^2-g_x^2$ and $2g_xg_y$ of its local gradient predicts the new 9-over-7 gap as $-3.75$. Dropping both gives $+0.35$. The measured gap is $-3.93$.
 
 \input{nine-audit.tex}
 
-\sub{What the experiment requires}
-The proof concerns twelve target strings in a known family. A \source{latent/inverse/decode.py}{numerical decoder} recovers both published maps after rounding the nine normalized gaps per location to 0.001. At 0.01 it fails. Floating-point sums can also break an exact swap identity at margins around $10^{-13}$. How few finite-precision observations will reliably recover predictions of real edits remains open.
+\sub{How accurate must the measurements be?}
+For both published strings, allow unknown positive byte intensities. Even with arbitrary errors of $0.005$ per normalized gap, every compatible string gives the same function. Our \source{latent/calibration}{integer bounds} reject alternatives within $0.010$ of the target by resolving one frequency at a time. For Cranmer this reduces the amplification of errors at frequency zero from 557 to 3.47. At an error budget of $0.006858$ a rival string can hide a change of winner from 5 to 0 on row 1121.
+
+The 171 gaps can cost more bits than the string. How few rounded gaps suffice? Our guarantees assume the stated layout and units. Floating-point addition can break the swap identity at deliberately engineered margins around $10^{-13}$.
 
 \smallnote{The calculation builds on \link{https://github.com/pmocz/noether/blob/d6966dc1896ae3275ab79eaa540943e68287d632/examples/mnist/tiny_mnist.py}{Mocz's phase decomposition}. The spatial maps use squared ink and neighbor differences. The signal transplant follows the logic of \link{https://github.com/atticusg/InterchangeInterventions/blob/c6173735a5ffa4408702d81fc51636fdd659bf2c/causal_model.py\#L171-L176}{Geiger's interchange interventions}. The \source{strokes}{stroke study} reports controls and transfer. Published models may have seen the training rows. The standard test set was excluded from this round.}
 \end{document}

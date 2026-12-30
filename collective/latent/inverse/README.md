@@ -15,6 +15,8 @@ The two strings give the **same ten scores on every image**, including images wi
 
 ## What the stroke tells us
 
+**Two-decimal update.** A [certified decoder](../calibration) improves the first numerical attempt discussed below. For both published keys, even if each normalized score gap is off by as much as 0.005, only the same four spellings remain. This proof allows unknown positive integer byte levels. It uses nine gaps per bar. The [known-level argument](../precision) explains why removing the best-resolved frequencies first helps.
+
 The constructive numerical decoder uses all nine gaps. A [second proof](BAR_SCALAR.md) certifies uniqueness for these same targets from **only the exact digit 1 minus digit 0 gap** at each of the 19 positions. It uses irrationality of the Fourier cosines and the finite table of possible coefficients. Its precision assumption is stronger than ordinary numerical access.
 
 Assume the architecture, key length (54 or 57), printable alphabet and signed power table are known. Present the **same** horizontal bar $[A,B,A]$ on black at [19 specified locations](bar.py). Its center coordinates are known. The two positive brightness levels are hidden. Observe nine real score differences against digit 9 at each location, in the units of [the latent model](../model.py). The experiment uses $A=117/255$, $B=213/255$.
