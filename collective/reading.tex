@@ -36,12 +36,12 @@ A dot stands for a space. The top two strings swap the second and third characte
 \[
         m\big(w(\ch{u})+w(\text{space})\big).
 \]
-For the 7 above, $m=37.5225$. The letter \ch{u} contributes $+0.7811m$ to the score for 3 and $-0.8546m$ to the score for 7. A space contributes zero to both. Removing \ch{u} lowers the advantage of 7 over 3 by $61.37$, from $+30.13$ to $-31.24$. Removing the space preserves that gap.
+For the 7 above, $m=37.5225$. The letter \ch{u} contributes $+0.78107m$ to the score for 3 and $-0.85458m$ to the score for 7. A space contributes zero to both. Removing \ch{u} lowers the advantage of 7 over 3 by $61.37$, from $+30.13$ to $-31.24$. Removing the space preserves that gap.
 
 Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
 
 \sub{How much is recoverable?}
-Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} pin down every letter past position 6. Only two pairs of interchangeable positions remain. For the published models, \textbf{rounding each of the nine score gaps to two decimal places suffices}, even with the bar's pixel values hidden.
+Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} with two unknown positive real intensities pin down every letter past position 6 given exact score gaps. Only two pairs of interchangeable positions remain. For the published models with hidden positive byte intensities, \textbf{rounding the 171 normalized score gaps to two decimal places suffices}.
 \smallnote{All identities use ideal real arithmetic after signed integer wraparound. An engineered near-tie can distinguish the spellings through floating-point roundoff alone (p. 4). Access to the source resolves the spelling. Images throughout use MNIST by Y. LeCun, C. Cortes and C. J. C. Burges, adapted under \link{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}.}
 \newpage
 
@@ -60,9 +60,9 @@ At frequency $k=2$, direct evaluation of the gradient products gives
 \[
  2\operatorname{Im}z_2=(2B^2+3A^2)(f-e)+A^2(c-b).
 \]
-Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to sign. Project them perpendicular to the observation. The two projected differences must now be collinear. In each of the twelve cases exactly one pair works. Their multipliers are $2.02699$ and $0.21052$ to five decimal places, enough to recognize $B=213/255$ and $A=117/255$. The \source{latent/inverse/exact.py}{exact check} uses the unrounded values.
+Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to sign. Project them perpendicular to the observation. None projects to zero. The correct pair must project to collinear vectors. In each of the twelve cases exactly one pair works. Their multipliers are $2.02699$ and $0.21052$ to five decimal places, enough to recognize $B=213/255$ and $A=117/255$. The \source{latent/inverse/exact.py}{exact check} uses the unrounded values.
 
-For rounded observations, exact collinearity can fail. Instead, give each gap an interval and keep every combination consistent with it. The frequency above alone leaves 70 possible brightness pairs for Solstice under the worst-case test on p.\ 4. The other frequencies exclude 69.
+For rounded observations, exact collinearity can fail. Instead, give each gap an interval and keep every combination consistent with it. The first interval test on this frequency retains 70 candidate brightness pairs for Solstice under the worst-case bound on p.\ 4. The remaining checks exclude 69.
 \smallnote{Units here and in the figures are the raw FFT scores of byte images multiplied by $9072/(255^2\sqrt{3}\,2^{63})$ with unscaled signed weights. The location list and the rank and projection certificates are in the \source{latent/inverse}{inverse study}.}
 \newpage
 
@@ -95,7 +95,7 @@ List the $95\binom{96}{2}=433{,}200$ triples with an ordered first letter and un
 \textbf{Result.} Exactly the swaps $2\leftrightarrow3$ and $5\leftrightarrow6$ survive. At zero frequency the sines vanish. Slots 2 and 3 both read $2L_c-P_c/2$, and 5 and 6 both read $-Q_c/2$, even for ink at the border. For a fixed overwrite the edited score function is determined exactly when every ambiguous pair with distinct letters is entirely overwritten or entirely spared. Touching just one member exposes an unknown vector times a feature that can be nonzero.
 
 \sub{A prediction we can check}
-Breaking the \ch{ff} at positions 23 and 24 by replacing letter 23 with \ch{@} changes 8,747 Solstice winners. Decoding from the bar predicted every edited winner on the 40,000 images. Keeping only the 19 original \emph{winning labels} leaves 40 unequal alternatives to \ch{ff}. One, \ch{+z}, disagrees with the original on 7,734 of the same images.
+Breaking the \ch{ff} at positions 23 and 24 by replacing letter 23 with \ch{@} changes 8,747 Solstice winners. Decoding from the bar predicted every edited winner on the 40,000 images. Fix the other 52 letters. The 19 original \emph{winning labels} admit 91 pairs at slots 23 and 24, including 40 with unequal letters. One, \ch{+z}, disagrees with the original on 7,734 of the same images.
 
 \textbf{What if we can choose the digits?} With the other 52 characters known, three training examples chosen with knowledge of the answer suffice. Only \ch{ff} predicts 4, 3 and 5 on rows 34406, 23747 and 23546. Hide position 22 as well and \source{labels}{61 triples survive}. Even \ch{O8D} instead of \ch{-ff} gives all three answers with a larger minimum margin. What an experiment reveals depends on what else we know.
 \newpage
@@ -110,7 +110,7 @@ The score is a signed sum of squared ink and squared differences of nearby pixel
 \input{nine-audit.tex}
 
 \sub{How accurate must the measurements be?}
-For both published strings, allow unknown positive byte intensities. Even with arbitrary errors of $0.005$ per normalized gap, every compatible string gives the same function. Our \source{latent/calibration}{integer bounds} reject alternatives within $0.010$ of the target by resolving one frequency at a time. For Cranmer this reduces the amplification of errors at frequency zero from 557 to 3.47. At an error budget of $0.006858$ a rival string can hide a change of winner from 5 to 0 on row 1121.
+For both published strings, allow unknown positive byte intensities. Even with arbitrary errors of $0.005$ per normalized gap, every compatible string gives the same function. Our \source{latent/calibration}{integer bounds} reject alternatives within $0.010$ of the target by resolving one frequency at a time. For Cranmer this reduces the amplification of errors at frequency zero from 557 to 3.47. For Solstice, errors of $0.006858$ can hide a change from 5 to 0 on row 1121.
 
 The 171 gaps can cost more bits than the string. How few rounded gaps suffice? Our guarantees assume the stated layout and units. Floating-point addition can break the swap identity at deliberately engineered margins around $10^{-13}$.
 

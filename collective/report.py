@@ -280,7 +280,7 @@ def plot(root, r):
     fig.text(
         0.037,
         0.932,
-        "What happens when we mix two handwritings?",
+        "Do the frequencies have to come from one digit?",
         weight="bold",
         fontsize=20,
     )
