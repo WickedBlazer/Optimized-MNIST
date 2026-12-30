@@ -1,0 +1,30 @@
+{
+  "powers": {
+    "seeds": 10,
+    "pairs": 45,
+    "train_n": 40000,
+    "mean_initial_hits": 36777.9,
+    "mean_hits": 37005.7,
+    "min_hits": 36922,
+    "max_hits": 37072,
+    "min_common": 3,
+    "mean_common": 11.244444444444444,
+    "max_common": 20,
+    "mean_agreement": 0.9210427777777777,
+    "minimum_winning_gap_raw": 0.00011940017418510251
+  },
+  "shuffled": {
+    "seeds": 10,
+    "pairs": 45,
+    "train_n": 40000,
+    "mean_initial_hits": 36447.0,
+    "mean_hits": 36724.2,
+    "min_hits": 36570,
+    "max_hits": 36849,
+    "min_common": 4,
+    "mean_common": 9.311111111111112,
+    "max_common": 19,
+    "mean_agreement": 0.9128200000000001,
+    "minimum_winning_gap_raw": 0.0007823737177545809
+  }
+}

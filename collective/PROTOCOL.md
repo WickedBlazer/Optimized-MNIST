@@ -1,0 +1,33 @@
+# Whole-key research log
+
+## Question and boundaries
+
+How much of a trained printable key can we predict from the geometry of the handwriting distribution? Where does this explanation fail? Do the learned letters mainly exploit exact linear redundancies within Fourier triples, or do they also exploit the way different frequencies vary together on real strokes?
+
+We study the original 57-character Cranmer key and 54-character Solstice key, plus new independently fitted keys. Fixed open benchmark data have been seen before. Rows 0–39,999 of the standard training split are for development, 40,000–49,999 are for intermediate challenges, and 50,000–59,999 are reserved for a final audit of this round. Earlier published models and previous studies may have used any of them. No standard test data for this investigation. Character positions in the text start at one. All measurements in this round use local CPU. No automatic publication.
+
+## Loop
+
+Every round must give a quantitative or algebraic prediction, name an alternative explanation, change the conditions to separate them, and retain failed cases. A per-character anecdote, high in-sample score, or calculation of the model's own outputs from its weights is insufficient. We look for collective effects that predict behavior under changes to the input or the string. A mathematical claim must state the domain and an experiment must state which columns are kept visible. Stop when the two tracks have a common verified explanation with tested limits or the research budget expires. Preserve useful negative results.
+
+## Round 1 — pilot and first challenge
+
+Exploratory. On development images I compared raw features, normalization by the first feature, and unit Euclidean norm. Blindly minimizing unlabelled score energy failed. With unit norm, cancelling the mean recovered only 11 of 111 single omissions across the published keys. On the same rows, using a normal approximation to each true-versus-rival margin and minimizing the expected number of rivals ahead of the truth recovered 94. I also tried smoothed losses including hinge variants. These are exploratory choices. I retain the rank criterion for its interpretation and scale invariance. Hiding one letter from a string chosen to score well is an easy task for any good loss. This is a test of conditional compatibility, not unique identification or compression.
+
+Prediction before the next measurements. With the normal rank criterion fixed, mean vectors with only marginal variances will be worse at retrieving missing letters than full class covariances. Keeping all six components of each spatial frequency together should recover only part of the gap if cross-frequency compensation matters. Removing all six characters of one group should reveal several plausible local solutions. I expect full moments to give a better functional repair even if exact byte recovery falls. The hypothesis is weakened if frequency-block covariances are just as good, or if the effect vanishes for independent keys. Independent refits use only the development prefix and receive no published initialization.
+
+## Parallel derivations
+
+A second approach asks what an image shift reveals about components missing from the observed latent vector. A third branch tests the geometric meaning of score maps under edits of actual strokes. The aims are to distinguish activation rank from information lost, to find reproducible invariants of the complete learned map, and to test which of those invariants survive interventions.
+
+## Round 2 — loosen the conditioning
+
+Development surprise. Holding all other characters, the criterion guesses 50/57 and 44/54 omissions. With the same means and the complete within-frequency covariances it guesses 29 and 25. A diagonal model gives 27 and 24. Six leading principal components per class with the diagonal restored give 47 and 45. A three-start pilot hiding six at once recovered 44/108 characters and about 93% training accuracy on the repaired strings. Exact retrieval collapses faster than functional recovery. Neither the optimizer nor the probability model has been tested on new rows yet.
+
+Prediction. Matching a digit's per-frequency statistics is insufficient because changes to one stroke affect several frequencies together. Recombining independent frequency groups from different examples of the same digit should increase the number of rivals that outrank the truth. Model this intervention before measuring it by discarding off-block covariances in the same normal approximation. In particular the full model should predict the ordering of harmful individual frequency swaps. If within-class dependencies simply increase variance instead of reducing it, or the model fails to predict interventions, the cancellation explanation is weakened. Test explicit nuisance descriptors of handwriting as a candidate low-dimensional description of the covariance. We will also ask how much classifier performance can be reconstructed from statistics with no original string. Do not use exact character identity as the only criterion.
+
+## Round 3 — connect the two GitHub proposals
+
+After the pilot the user added [issue 1](https://github.com/WickedBlazer/Optimized-MNIST/issues/1) and [issue 2](https://github.com/WickedBlazer/Optimized-MNIST/issues/2) and expanded the time budget. The first 40k split still applies to the masked-key and editing work. A separate prospective layout experiment follows the 50k fit / 10k validation split from issue 2. We reserve additional QMNIST rows 10,000–59,999 as the external check for all tracks. None of those images or labels enters development, inference settings or model selection. The QMNIST extended labels allow writer-cluster uncertainty. The observations in issue 1 already used MNIST training rows 40k–60k, so those are a reproduction set for that observation.
+
+On the development prefix the full model fits about 94.6% for Cranmer. Making independent within-digit draws at every frequency gave about 81%. The conditional Gaussian calculation anticipated the ordering of damage for the 385 unequal-size crossovers considered in the 57-key pilot, with a Spearman correlation around 0.995 for mean number of rivals ahead. This is an activation edit, potentially off the manifold of actual images. Individual letter recovery in 20 newly fitted strings was impaired more by removing the hidden slot's own cross-frequency correlations than by removing unrelated ones, in every key. Next challenge these effects with an external sample, the complete list of nontrivial cuts, within-size tests, swap controls, whole-key synthesis and localized changes of actual handwriting.
