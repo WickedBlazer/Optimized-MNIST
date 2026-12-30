@@ -24,9 +24,12 @@ Subtract the minimum first-row weight, round to multiples of one quarter
 and clip to [0, 7/4]. The validation set informed the choice of model.
 This history does not claim bitwise reproducibility of the exploratory fit.
 """
+
 import numpy as np
 from scipy.special import softmax
+
 from reduction.basis import expansion
+from reduction.compact import ROOT, payload
 from reduction.fit import fit, normalize
 
 # Starting from a regularized logistic teacher on training rows 0:50000,
@@ -66,11 +69,6 @@ def pack_two_bit(q):
         raise ValueError("Expected a 42 by 10 two-bit weight matrix")
     a = (z.astype(int).reshape(-1, 4) + 3) // 2
     return (a @ [64, 16, 4, 1]).astype(np.uint8).tobytes()
-
-
-def unpack_two_bit(payload):
-    z = np.frombuffer(payload, dtype=np.uint8).astype(int)
-    return 2 * ((z[:, None] >> np.array([6, 4, 2, 0])) & 3).reshape(42, 10) - 3
 
 
 def metric(x, w):
@@ -123,8 +121,13 @@ def pack_mixed(w, denominator=4):
     omitted = np.flatnonzero((w[1:] == 0).all(axis=1)) + 1
     keep = np.setdiff1d(np.arange(1, 42), omitted)
     dc = w[0] * denominator
-    if (w.shape != (42, 10) or len(omitted) != 3 or not np.isin(w[keep], [-1, 1]).all()
-            or denominator not in range(1, 16) or not np.isin(dc, np.arange(8)).all()):
+    if (
+        w.shape != (42, 10)
+        or len(omitted) != 3
+        or not np.isin(w[keep], [-1, 1]).all()
+        or denominator not in range(1, 16)
+        or not np.isin(dc, np.arange(8)).all()
+    ):
         raise ValueError("Not a mixed-precision matrix in the 54-byte format")
     bits = "".join(f"{k:06b}" for k in omitted) + f"{denominator:04b}"
     bits += "".join(f"{int(k):03b}" for k in dc)
@@ -132,15 +135,6 @@ def pack_mixed(w, denominator=4):
     return int(bits, 2).to_bytes(54, "big")
 
 
-# Store the selected readouts as well as the training routine. Small changes
-# in the solver or BLAS can change the order in which weights are rounded.
-TWO_BIT = bytes.fromhex(
-    "4614af0ceacdcfe013fa76f8536c34c253a1291e24e33971aaf23931b0ca96edd4a21b"
-    "f4ce2e87ea6ab6ab6acdff48c137759b33e3dc71ad29816e5ebb27006c3712f824b34e"
-    "fdc24c47ecc68c771e6a4a959d6fcd29431fe434c15d83f55e7c9d50342731b035840f"
-)
-TWO_BIT_SHEAR = bytes.fromhex(
-    "d718bf0c8acd89a503aabaf4537c34c263a1690ea8e33971a9f33a36f5c9514895f15b"
-    "b4862cc3edaab6d90989ef89852b358a3393d830bd7dd07f5ee73b043c3e42f869b28b"
-    "bdc25d8bdcc6a4f72e7ada5e7d4fcd39433ff03cd3bd81f59eec9d80742321b437880f"
-)
+# Read the same packed payloads that ship with the inference code.
+TWO_BIT = (ROOT / "weights" / "raw105.bin").read_bytes()
+TWO_BIT_SHEAR = payload(105)

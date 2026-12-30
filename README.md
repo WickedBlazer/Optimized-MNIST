@@ -1,5 +1,11 @@
 # Inside a 147-byte MNIST classifier
 
+## Part III · Faster predictions and smaller weight files
+
+The [new experiment](reduction/README.md) folds 54 features into 43, then computes scores directly from neighboring pixels. Its 45-byte binary key preserves every MNIST prediction of the 147-byte program. After setup it ran about 12× faster here. A separately trained model scored 97.06% with 105 bytes of two-bit weights. Both require additional code. The shortest complete programs we tried fell below 95%.
+
+[NumPy inference](reduction/__init__.py) · [Recorded accuracies](reduction/accuracy.json) · [Timings](reduction/timings.json) · [Replay training](reduction/train.py)
+
 ## Part II · One shape, ten predictions
 
 Can one measurement make every label win while the first 52 features stay fixed? A continuous family of fitted, real-valued images does it. All ten examples round to one image. The same study checks all 3,983 original training 3s and 9s in the earlier audit split. Only one admits a winner change at a quarter gray level under the matched constraints. The accompanying note proves an exact precision bound for a scalar encoder on a specified family.

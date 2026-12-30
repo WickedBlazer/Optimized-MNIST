@@ -1,8 +1,28 @@
 """Fixed spatial transforms for arbitrary linear readouts. NumPy only."""
+
 import numpy as np
 
 Y, X = np.indices((28, 28))
 H = np.where((X == 0) | (X == 27), 0.5, 1.0)
+
+
+def expansion(size):
+    """F = E @ z. 43 works for any border, 42 for zero first-derivative DC."""
+    assert size in (42, 43)
+    keep = ([0, 1, 3] if size == 43 else [0, 3]) + [
+        i for i in range(6, 54) if i % 6 != 5
+    ]
+    E = np.zeros((54, size))
+    E[keep] = np.eye(size)
+    if size == 42:
+        E[1] = -0.5 * E[0]
+    E[2] = E[1]
+    E[4] = E[5] = -0.5 * E[3]
+    for j in range(11, 54, 6):
+        E[j] = -E[j - 1] - E[j - 2]
+    return np.array(keep), E
+
+
 def fields(weights):
     """Coefficients of I * (Dx-Dy)I, I*Dyy I, I*Dyx I, I*Dxx I."""
     u, v, b, r = np.indices((3, 3, 2, 3)).reshape(4, -1, 1, 1)
@@ -35,9 +55,12 @@ def compile_bands(fields):
         y, x = divmod(p, 28)
         r, c = divmod(q, 28)
         a, b, g, h = fields[:, :, y, x].transpose(1, 0, 2)
-        return (a * (d[x, c] * (y == r) - d[y, r] * (x == c))
-                + b * dd[y, r] * (x == c) + g * d[y, r] * d[x, c]
-                + h * dd[x, c] * (y == r))
+        return (
+            a * (d[x, c] * (y == r) - d[y, r] * (x == c))
+            + b * dd[y, r] * (x == c)
+            + g * d[y, r] * d[x, c]
+            + h * dd[x, c] * (y == r)
+        )
 
     pieces, slices, start = [], [], 0
     for offset in OFFSETS:
@@ -53,11 +76,9 @@ def compile_bands(fields):
     return np.ascontiguousarray(np.concatenate(pieces, axis=1)), tuple(slices)
 
 
-
-
-
 def evaluate(images, coefficients, slices):
-    """One image (28,28) -> (10,), or a batch (N,28,28) -> (N,10).
+    """One image (28,28) -> (C,), or a batch (N,28,28) -> (N,C).
+    C counts the output coefficient rows.
 
     No transforms, powers or derivatives are evaluated per image. The largest
     temporary is BLOCK * 5345 doubles. Flat images give zero scores exactly,
@@ -78,13 +99,10 @@ def evaluate(images, coefficients, slices):
     result = np.empty((len(x), len(coefficients)))
     workspace = np.empty((min(BLOCK, len(x)), coefficients.shape[1]))
     for start in range(0, len(x), BLOCK):
-        u = x[start:start + BLOCK]
-        products = workspace[:len(u)]
+        u = x[start : start + BLOCK]
+        products = workspace[: len(u)]
         for i, j, k in slices:
             np.multiply(u[:, i], u[:, j], out=products[:, k])
-        np.matmul(products, coefficients.T, out=result[start:start + BLOCK])
-        result[start:start + BLOCK][np.all(u == u[:, :1], axis=1)] = 0
+        np.matmul(products, coefficients.T, out=result[start : start + BLOCK])
+        result[start : start + BLOCK][np.all(u == u[:, :1], axis=1)] = 0
     return result
-
-
-

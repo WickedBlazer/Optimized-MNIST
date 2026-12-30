@@ -1,0 +1,161 @@
+{
+  "test_size": 10000,
+  "test": {
+    "bytes154": {
+      "correct": 9511,
+      "changed_vs_147": 453,
+      "fixed": 187,
+      "lost": 202
+    },
+    "bytes147": {
+      "correct": 9526,
+      "changed_vs_147": 0,
+      "fixed": 0,
+      "lost": 0
+    },
+    "coords43": {
+      "correct": 9526,
+      "changed_vs_147": 0,
+      "fixed": 0,
+      "lost": 0
+    },
+    "coords42": {
+      "correct": 9526,
+      "changed_vs_147": 0,
+      "fixed": 0,
+      "lost": 0
+    },
+    "bands": {
+      "correct": 9526,
+      "changed_vs_147": 0,
+      "fixed": 0,
+      "lost": 0
+    },
+    "signs42": {
+      "correct": 9462,
+      "changed_vs_147": 647,
+      "fixed": 250,
+      "lost": 314
+    },
+    "signs52": {
+      "correct": 9514,
+      "changed_vs_147": 554,
+      "fixed": 234,
+      "lost": 246
+    },
+    "two_bit_shear": {
+      "correct": 9706,
+      "changed_vs_147": 440,
+      "fixed": 288,
+      "lost": 108
+    },
+    "float": {
+      "correct": 9725,
+      "changed_vs_147": 410,
+      "fixed": 287,
+      "lost": 88
+    },
+    "two_bit": {
+      "correct": 9611,
+      "changed_vs_147": 458,
+      "fixed": 244,
+      "lost": 159
+    },
+    "float_shear": {
+      "correct": 9792,
+      "changed_vs_147": 452,
+      "fixed": 340,
+      "lost": 74
+    },
+    "mixed54": {
+      "correct": 9480,
+      "changed_vs_147": 525,
+      "fixed": 206,
+      "lost": 252
+    },
+    "bytes132": {
+      "correct": 9007,
+      "changed_vs_147": 1000,
+      "fixed": 189,
+      "lost": 708
+    },
+    "bytes144": {
+      "correct": 9278,
+      "changed_vs_147": 724,
+      "fixed": 189,
+      "lost": 437
+    },
+    "bytes146": {
+      "correct": 9388,
+      "changed_vs_147": 448,
+      "fixed": 134,
+      "lost": 272
+    }
+  },
+  "fit_and_validation_correct": {
+    "bytes147": [
+      47180,
+      9507
+    ],
+    "coords43": [
+      47180,
+      9507
+    ],
+    "coords42": [
+      47179,
+      9507
+    ],
+    "signs42": [
+      47181,
+      9535
+    ],
+    "signs52": [
+      47449,
+      9568
+    ],
+    "two_bit_shear": [
+      48391,
+      9756
+    ],
+    "float": [
+      48623,
+      9745
+    ],
+    "two_bit": [
+      47897,
+      9645
+    ],
+    "float_shear": [
+      49015,
+      9817
+    ],
+    "mixed54": [
+      47086,
+      9533
+    ]
+  },
+  "fit_size": 50000,
+  "validation_size": 10000,
+  "reconstruction": {
+    "43_train": {
+      "max_error": 6.927791673660977e-14,
+      "error_over_1e_9": 0,
+      "changed": 0
+    },
+    "43_test": {
+      "max_error": 2.1316282072803006e-14,
+      "error_over_1e_9": 0,
+      "changed": 0
+    },
+    "42_train": {
+      "max_error": 6.644922025531255,
+      "error_over_1e_9": 813,
+      "changed": 1
+    },
+    "42_test": {
+      "max_error": 6.067278752744809,
+      "error_over_1e_9": 107,
+      "changed": 0
+    }
+  }
+}
