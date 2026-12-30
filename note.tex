@@ -1,0 +1,152 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in,top=.83in,bottom=.83in,headheight=15pt,headsep=13pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{102539}
+\definecolor{sea}{HTML}{007469}
+\definecolor{rust}{HTML}{B54116}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries MNIST \quad / \quad GEOMETRY OF A BYTE CLASSIFIER}
+\fancyhead[R]{\sffamily\small\color{sea}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize Fixed 147-byte program \enspace / \enspace 54 weight bytes}
+\fancyfoot[R]{\sffamily\footnotesize\thepage\quad / \quad 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\color{sea}\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\auc}{\mathrm{AUC}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\linespread{1.045}\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleline{Why a 9 changes sides}
+{\large\color{sea}\sffamily A phase-sensitive measurement inside a 147-byte MNIST classifier\par}
+
+Move a digit two pixels down and four left. Now start over and move it two down and four right. These translations have the same length. For one scalar in the classifier, the first preserves almost perfect separation of 3s from 9s. The second almost perfectly reverses their order.
+
+\lead{What do the last two characters measure?} In the 54-weight variant [1] of Cranmer's program, the characters \texttt{v} and \texttt{\textasciitilde} weight two features whose difference is $2T$. Can we predict the response to a geometric edit using only first derivatives? How precisely must we store that measurement to preserve the decision?
+
+We reproduced the test accuracies of 95.11\% (original), 95.26\% (variant) and 85.29\% (final bytes swapped). The experiments below use training images.
+
+\centerline{\includegraphics[width=\linewidth]{phase.pdf}}
+{\small \textbf{Figure 1.} Each pixel on the left contributes its mean signed diagonal edge energy to $G\approx T$. Orange supports 3, green supports 9. Colors saturate at $\pm0.17$. Contours mark mean ink at 0.28 and dotted lines mark changes of sign. The curve forecasts the mean gap from the original images alone. Circles show exact $T$ after 45 integer shifts. Highlighted shifts both move down two pixels.\par}
+
+\sub{A directional vote at a fixed position}
+Write $I$ for ink in $[0,1]$, $x$ for column and $y$ for row, starting at zero. Set $D=D_y-D_x$ using NumPy's unit-step differences. Let $\rho$ be one except for half weight on columns 0 and 27. Define
+\[
+ \theta=2\pi(x/27+y/14),\qquad h=\rho\sin\theta,\qquad
+ \underbrace{T=\sum h I D^2 I}_{\text{exact, rescaled}}\qquad
+ \underbrace{G=-\sum h(DI)^2}_{\text{edge approximation}} .
+\]
+A stroke contributes most where the direction $(-1,1)$ cuts across it. The sign depends on the band in which that happens. On 3s, the middle bend and lower arc supply strong positive contributions. On 9s, opposite sides of the upper loop supply strong negative ones. The band $3\pi\le\theta<4\pi$ alone accounts for 6.37 of the 13.22 units separating mean $G$ values. This localization is descriptive.
+
+\lead{Evidence.} For 2,050 threes and 1,933 nines in our audit, $\auc(T)=0.99654$ and $\auc(G)=0.99649$. AUC counts the fraction of 3--9 pairs with the 3 higher, splitting ties. Left and right shifts give $0.99682$ and $0.02418$ for $T$. Only 275 of 3,983 right-shifted digits actually receive the opposite digit's label. Four bits for the edge estimate keep 99.73\% of the original ten-way decisions when the remaining contributions stay fixed.
+\newpage
+
+\titleline{From the byte table to a stroke}
+\sub{What is exact in the discrete program?}
+Let $b_j$ be byte $j$ and $w_{kj}$ the signed 64-bit integer obtained from $b_j^{11+k}$ with wraparound, divided by $2^{63}$. Rescale the 54 FFT features by $9072/\sqrt3$, with $9072=3\cdot2\cdot28\cdot54$. The smallest score $s_k=\sum_j w_{kj}F_j$ wins. All scalings are positive and common across classes.
+
+The second call to \texttt{gradient} differentiates across components too. The inverse real FFT sees three rows of two fields, multiplied by $I$. The rows are  $(-DI,-DI)$, $(D_y^2 I,D_yD_x I)$ and $(D_xD_y I,D_x^2 I)$. At the final odd output the columns subtract, cancelling the first row. The others give $D_y DI$ and $D_x DI$. With $\omega=e^{2\pi\ii/3}$ the three outputs are
+\[
+ F_{52+r}=\frac{2}{\sqrt3}\operatorname{Re}
+ \sum \rho e^{\ii\theta}I\left(\omega^r D_y DI+\omega^{2r}D_x DI\right),\qquad r=0,1,2.
+\]
+Thus $(F_{52},F_{53},F_{54})=(-2M,M-T,M+T)$. The real-FFT endpoints explain $\rho$. This reduction and the test-set separation are prior evidence [1,2]. Writing $s_k=R_k+\beta_k T$ leaves $R_k$ computable from the first 52 features. The decoder gives
+\[
+ \beta_k=w_{k,54}-w_{k,53},\qquad
+ \min_k\beta_k=\beta_3=-1.26730,\qquad
+ \max_k\beta_k=\beta_9=1.25798 .
+\]
+At fixed $R$, increasing $T$ favors 3 against \emph{every} rival and hurts 9 against every rival. It adds $2.52528T$ to $s_9-s_3$. Swapping the bytes reverses all slopes while preserving $R$. Among 9,025 printable endings, 76 give a larger 3--9 slope gap. This gap alone cannot explain the choice of ending.
+
+\sub{Where the approximation loses information}
+Use centered differences with zero exterior to form a skew matrix $A$ in place of $D$, and write $H=\operatorname{diag}(h)$. Subscript 0 denotes this replacement in both sums. Expanding $[A,H]=AH-HA$ and transposing scalars gives the exact identity
+\[
+ T-G=\tfrac12 I\T[A,[A,H]]I+B,\qquad B=(T-T_0)-(G-G_0).
+\]
+Indeed the double commutator is $A^2H-2AHA+HA^2$. For two interior stencil steps $a,b$ the modulation factor, symmetrized over their order, is $h_i-h_{i+a}-h_{i+b}+h_{i+a+b}$. This second difference is small for smooth modulation. One-sided boundaries break skew symmetry. On the audit pair, the commutator term and $B$ have RMS 0.313 and 0.185. The combined error has RMS 0.349 versus 7.508 for $T$. The components can covary.
+
+\sub{A continuum interpretation with a limited range}
+In a disjoint smooth tube about a curve $\Gamma$, take $I(s,u)=a(s)p(u/\epsilon)$ in arc length and signed normal distance, with smooth bounded data and compact smooth profile. Then $\nabla I=a p'n/\epsilon+O(1)$ and the area factor is $1-\kappa u$. For $v=(-1,1)$,
+\[
+ -\int h(v\cdot\nabla I)^2=-\frac{\|p'\|_2^2}{\epsilon}
+ \int_\Gamma h\,a^2(v\cdot n)^2\dd s+O(1).
+\]
+The usual integration-by-parts correction $\frac12\int (v\cdot\nabla)^2 h\,I^2$ is $O(\epsilon)$ away from boundaries. Smooth caps and finitely many transverse crossings cost $O(1)$ if gradients are $O(1/\epsilon)$ over area $O(\epsilon^2)$. Extended overlaps can spoil the leading term. Closed curves need no caps. This limit motivates the discrete test. It supplies no error guarantee at pixel scale.
+\newpage
+
+\titleline{A prediction before moving the image}
+\sub{Two numbers forecast a family of interventions}
+Retain both quadratures of signed edge energy, $V=-\sum\rho e^{\ii\theta}(DI)^2=C+\ii G$. If the image and the relevant difference stencils remain in the interior, changing summation variables multiplies $V$ by $e^{\ii\phi}$ under translation. The same law holds for $Z=\sum\rho e^{\ii\theta}I D^2I$, whose imaginary part is $T$. For $d$ rows down and $r$ columns right, predict
+\[
+ \widehat T_{d,r}=G\cos\phi+C\sin\phi,\qquad \phi=2\pi(d/14+r/27).
+\]
+For $(2,-4)$ the phase is $-0.033$ radians, while $(2,4)$ gives $1.828$. The mean difference $V_3-V_9$ on development images had argument $2.072$. Only the second rotation carries this difference across the real axis. A mean crossing alone does not imply a ranking reversal. We forecast AUC by rotating \emph{each} unshifted measurement.
+
+\lead{Protocol.} We explored directions on canonical MNIST training indices $[0,40000)$, then locked the two shifts, thresholds and controls before auditing $[40000,60000)$. The program may have been fitted on both. The standard test split serves only to replicate prior observations. Shifts use zero fill without recentering. Image-level 95\% intervals use paired AUC placements or Wilson proportions and ignore writer dependence and model selection.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Shift & Forecast AUC & Observed AUC & Sign forecast correct & $T$-only winner changes\\
+\midrule
+Down 2, left 4 & .99679 & .99682 & 98.57\% & 35 / 3,983\\
+Down 2, right 4 & .02129 & .02418 & 98.12\% & 1,462 / 3,983\\
+\bottomrule
+\end{tabular}
+\end{center}
+The measured AUC difference is $0.9726$ (95\% interval $0.9673$--$0.9780$). On the same 2,966 images retaining every ink pixel in both shifts, AUCs are $0.9959$ and $0.0189$. The final column transplants measured $T'$ into $R+\beta T'$ with the original $R$. It isolates one computational path. Moving the entire image gives ten-way accuracies of 42.1\% and 11.5\% across all 3,983 images.
+
+\lead{A simpler explanation.} A negative cosine alone can reverse ranks. In a post-audit check, omitting $C$ gave 90.1\% sign agreement on the right and 82.5\% relative RMS error, versus 14.1\% error with $C$. On the left the simpler rule was slightly better in RMS (12.1\% vs 12.9\%). The largest AUC error on the $5\times9$ grid was 0.0425 at $(2,0)$. The rightward forecast also undershot by 0.00289 (95\% interval for forecast minus observation $[-.00367,-.00210]$). Boundary effects and replacing $Z$ by $V$ matter.
+
+\sub{Does orientation add anything to location?}
+Replace $(DI)^2$ by $I^2$, by $I_x^2+I_y^2$ or keep just $-2I_x I_y$, with the same modulation. AUCs are .688, .851 and .952. Even optimizing the first two phases on development in a post-audit control gives .865 and .892. This comparison concerns one frequency.
+
+Mirror the highest gradient-energy $7\times7$ patch left to right, leaving a three-pixel outer frame. This preserves the histogram but can introduce seams. Recomputing $G$ predicts $\Delta T$ with 2.32\% relative RMS error versus 110\% for direction-free energy. The errors at widths 5 and 9 are 1.88\% and 3.26\%. Across all scores replace $I D_iD_j I$ by $-(D_iI)(D_jI)$, keeping the first row exact. Adding this surrogate's change to the original scores predicts 1,009 of 1,027 changed winners. The edited surrogate alone gets 909 of those.
+\newpage
+
+\titleline{How precise must one channel be?}
+\sub{A decision interval for each image}
+Let $p$ uniquely minimize $s$. Holding $R$ fixed and replacing $T$ by $q$ preserves this strict minimum exactly when
+\[
+ q\in J=\bigcap_{j\ne p}\{q:\ (s_j-s_p)+(\beta_j-\beta_p)(q-T)>0\}.
+\]
+These half-lines contain $T$. The distance to the nearer endpoint is
+$r=\min_{j:\beta_j\ne\beta_p}(s_j-s_p)/|\beta_j-\beta_p|$.
+Thus $|G-T|+|q-G|<r$ suffices. The interval itself is sharper because the sign of the error matters. No class labels enter this test.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Replacement for $T$ & Unchanged winners & Fidelity & Label accuracy\\
+\midrule
+Original $T$ & 20,000 & 100.00\% & 94.54\%\\
+Zero & 19,293 & 96.47\% & 92.52\%\\
+Continuous $G$ & 19,965 & 99.83\% & 94.55\%\\
+One bit from $G$ & 19,651 & 98.26\% & 93.96\%\\
+Two bits from $G$ & 19,830 & 99.15\% & 94.42\%\\
+Four bits from $G$ & 19,946 & 99.73\% & 94.54\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+All ten classes enter this audit. Use sign for one bit, development quantile bins otherwise, and development means for reconstruction. Of the 54 four-bit disagreements, 48 occur among the 238 images with $r<1$. The high zero baseline shows how much the residual already decides. Continuous replacement of \emph{all} second derivative products retains 97.54\% of winners.
+
+\sub{Perfect replay has a different cost}
+\lead{Finite-sample proposition.} Among quantizers of exact $T$ with contiguous bins, one real reconstruction per bin and fixed residuals, exactly \textbf{22 bins} suffice and are necessary to keep every strict audit winner. Sort the distinct $T_i$. A block works iff its $J_i$ have nonempty intersection. Take the longest feasible prefix. Any competing first block ends no later, so removing the greedy prefix leaves a feasible partition with at least one fewer block. Induction proves optimality. The computed count is 22 (35 on development), or five fixed-length bits per audit image given the audit-specific decoder. Both thresholds and levels cost extra. This ordered partition problem differs from unrestricted interval stabbing, where distant inputs could reuse a code.
+
+Even unlimited precision cannot fix $G$ by a single nondecreasing recalibration. Training image 46724 has $G=-5.127$ and needs $q>-5.316$ to retain 7. Image 53612 has larger $G=-5.026$ but needs $q<-5.640$ to retain 9. This order conflict survives rounding. No claim follows about a decoder allowed to inspect additional features.
+
+\lead{Scope.} The bytes describe a parameter table. These bit counts describe an intermediate scalar with expensive side information. The empirical 0.819 bits of sign--label information on test 3s and 9s measure yet another quantity. An open question is whether the same orientation advantage persists after changing the registration convention or holding out writers.
+
+{\footnotesize
+\textbf{Sources.} [1] \link{https://x.com/MilesCranmer/status/2137236204248764563}{M. Cranmer} and \link{https://x.com/SolsticeEm73365/status/2137307196853739661}{@SolsticeEm73365}, archived posts, and supplied seed observations.
+[2] P. Mocz, \link{https://github.com/pmocz/noether/blob/d6966dc1896ae3275ab79eaa540943e68287d632/examples/mnist/tiny_mnist.py}{Noether MNIST example}, odd triples. \link{https://github.com/AfonsoZhang/tiny-shift-mnist}{Tiny Shift MNIST} uses phase compensation in related models. Signed pooling here draws on directional gradient energy (Harris \& Stephens, AVC 1988) and the registration described by LeCun et al.\ (Proc.\ IEEE 1998, III.A). See \texttt{SOURCES.md} for provenance and access limits.\par}
+\end{document}

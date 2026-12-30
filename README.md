@@ -1,0 +1,44 @@
+# Why a 9 changes sides
+
+A reproducible investigation of the 147-byte MNIST program in [@SolsticeEm73365’s reply](https://x.com/SolsticeEm73365/status/2137307196853739661) to [Miles Cranmer](https://x.com/MilesCranmer/status/2137236204248764563). The two final weight bytes select the strongest opposing slopes for digits 3 and 9 among the ten classes. A signed diagonal edge measurement explains how this feature responds to position. Its precision matters mainly when a class boundary lies nearby.
+
+[Four-page note](note.pdf) · [Editable TeX](note.tex) · [Notebook](investigation.ipynb) · [Personal guide](GUIDE.pdf) · [Guide source](GUIDE.md) · [Graphic](two-moves.png) · [Draft thread](X-DRAFT.md) · [Review](REVIEW.md) · [Sources](SOURCES.md) · [Research log](STATE.md)
+
+![Signed edge energy of MNIST threes and nines and response to translation](phase.png)
+
+## Reproduce
+
+Run from a writable copy of the project on Linux x86-64 with CPython 3.12, venv and pip. The script uses uv if installed. A CPU suffices. Allow a few minutes, around 2 GB of free disk and at least 4 GB of RAM. The first run requires HTTPS access to PyPI, files.pythonhosted.org and raw.githubusercontent.com. For the PDF, install TeX Live with pdfLaTeX, Latin Modern, microtype, fancyhdr, booktabs, amsmath, amssymb, xcolor, graphicx and hyperref. Without TeX the numerical and figure checks still run.
+
+~~~bash
+bash reproduce.sh
+~~~
+
+The command creates or reuses .venv-study, installs the hashed requirements.lock, checks dependencies, executes the notebook in that interpreter, updates its outputs and the result files, runs seven tests and compiles note.tex when pdfLaTeX is available. To edit the note in another TeX installation keep phase.pdf beside note.tex. To run the experiments interactively, open investigation.ipynb from the repository root with the prepared interpreter. The notebook calls the adjacent modules. To rerun a step manually, activate .venv-study and run the corresponding script. Setting OPENBLAS_NUM_THREADS=1 avoids unnecessary thread overhead.
+
+## Data and protocol
+
+- get_data.py downloads the four canonical MNIST IDX gzip files from [fgnt/mnist](https://github.com/fgnt/mnist), verifies SHA-256 digests and header dimensions, and builds data/mnist.npz. Offline users with the dependencies installed can supply the four files named in get_data.py under data/ and call the scripts directly. No MNIST archive is included.
+- The 10,000 test images only reproduce the prior observations. The audit concerns the 60,000 canonical training images in their original order. Use indices 0 through 39,999 for development and 40,000 through 59,999 for audit. The shift pair was chosen during development. Commit bd5fab4 contains the audit lock in STATE.md. A ZIP contains the log but no Git history.
+- The last 20,000 images were held back from our exploratory work. The published model may have seen all 60,000. The study makes no external generalization claim. Image-level intervals ignore dependencies among writers.
+- The measurements and split are deterministic. Seed 1729 controls the randomized unit tests. Unit intensity is raw intensity divided by 255. Coordinates are zero-based with row increasing downward. Shifts are in row, column order. Signed 64-bit integer wraparound precedes float scaling. Feature numbers in prose start at 1. See the note for the positive common scale factors.
+- Only the pasted brief was available. The separately mentioned RESEARCH.md, two-bytes.ipynb, check_seed.py and START.txt were absent. The checks in seed.py are an independent reproduction from the supplied text. Access to X, its video and the two fallback articles was restricted. See SOURCES.md for archived records, direct sources and limits.
+
+## Code and machine-readable results
+
+| Component | Purpose and output |
+|---|---|
+| seed.py | Literal per-image FFT, original and short classifiers, byte swap, direct triplet, AUC and empirical sign information. results/seed.json and results/ending_counts.csv. CSV rows and columns are characters 53 and 54 in increasing ASCII order 32 through 126. |
+| model.py | Exact four-field score decoder, signed gradient surrogate, rigid shift and reflected-patch operators. H in Python denotes endpoint factors alone. H in the note is the diagonal matrix of the full spatial modulation. |
+| study.py | Main experiment in results/development.json and results/audit.json. results/translations.csv contains all 45 audit displacements, angles in radians, predicted and measured AUC and mean gaps. Rows in the JSON split fields are half-open intervals. |
+| precision.py | Strict winner intervals, contiguous scalar partition, witness against monotone recalibration and fixed encoders. results/books.json holds development thresholds and reconstructions. A missing bound in the conflict pair denotes an infinite endpoint. |
+| diagnostics.py | Post-audit phase controls, boundary decomposition, example selection, directional slope counts and shift confusion counts in results/diagnostics.json. |
+| shortcuts.py | Failed center approximation and block-pooling probes on development subsets in results/shortcuts.json. |
+| figures.py | Main figure in vector and PNG formats and the social image. The latter uses a nonlinear brightness scale for legibility. The displayed scores use the original numerical arrays. |
+| execute.py and test_study.py | Notebook execution, modular power check, full field versus FFT checks including nonzero borders, interior translations, exhaustive small partition comparisons, intervals, ties and numerical regression. |
+
+The 54-byte parameter string is embedded in a 147-byte source program. The 1, 2 and 4 bit experiments replace **one intermediate scalar per image**. The residual terms and reconstruction tables stay available. Neither source length nor runtime cost is reduced by that experiment.
+
+## Attribution
+
+MNIST is by Yann LeCun, Corinna Cortes and Christopher J. C. Burges. The derived digit illustrations, including the recolored and shifted example, are shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See the [Keras dataset documentation](https://keras.io/api/datasets/mnist/) for the dataset license. The two programs are attributed above. No external publication or submission was made.

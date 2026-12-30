@@ -3,12 +3,12 @@
 Run from the repository root with data/mnist.npz in place. No fitting, tuning,
 or loading of training images. Feature numbers in text are one-based.
 """
+
 import json
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import rankdata
-
 
 CRANMER = b"+0GZe1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P"
 SHORT = b" u (:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~"
@@ -17,7 +17,10 @@ PRINTABLE = bytes(range(32, 127))
 
 def weights(code):
     """Class rows 0..9 correspond to exponents 11..20. Overflow is intentional."""
-    return np.asarray(list(code), dtype=np.int64) ** np.arange(11, 21, dtype=np.int64)[:, None]
+    return (
+        np.asarray(list(code), dtype=np.int64)
+        ** np.arange(11, 21, dtype=np.int64)[:, None]
+    )
 
 
 def features(image):
@@ -82,10 +85,16 @@ def binary_summary(t, labels):
     independent = p.sum(axis=1, keepdims=True) * p.sum(axis=0, keepdims=True)
     nz = p > 0
     mi = np.sum(p[nz] * np.log2(p[nz] / independent[nz]))
-    return dict(n3=n, n9=m, auc_3_positive=float(pairs / (n * m)),
-                pairs=int(n * m), pairs_credit=float(pairs),
-                sign_counts_rows_3_9_cols_pos_neg=counts.tolist(),
-                sign_accuracy=float(p.trace()), sign_mi_bits=float(mi))
+    return {
+        "n3": n,
+        "n9": m,
+        "auc_3_positive": float(pairs / (n * m)),
+        "pairs": int(n * m),
+        "pairs_credit": float(pairs),
+        "sign_counts_rows_3_9_cols_pos_neg": counts.tolist(),
+        "sign_accuracy": float(p.trace()),
+        "sign_mi_bits": float(mi),
+    }
 
 
 def main():
@@ -96,21 +105,27 @@ def main():
     assert (len(CRANMER), len(SHORT)) == (57, 54)
     # Cross-check machine overflow with explicit arithmetic, and use nonblank
     # borders to test both endpoint multiplicity and one-sided differences.
-    signed = [[(pow(b, k, 2**64) + 2**63) % 2**64 - 2**63 for b in PRINTABLE]
-              for k in range(11, 21)]
+    signed = [
+        [(pow(b, k, 2**64) + 2**63) % 2**64 - 2**63 for b in PRINTABLE]
+        for k in range(11, 21)
+    ]
     np.testing.assert_array_equal(weights(PRINTABLE), signed)
     check = np.random.default_rng(1998).random((20, 28, 28))
-    np.testing.assert_allclose(direct_triplet(check), [features(a)[51:54] for a in check],
-                               rtol=0, atol=1e-15)
+    np.testing.assert_allclose(
+        direct_triplet(check), [features(a)[51:54] for a in check], rtol=0, atol=1e-15
+    )
     f = np.stack([features(image) for image in x])
 
     def correct(code):
-        pred = (f[:, :len(code)] @ weights(code).T).argmin(axis=1)
+        pred = (f[:, : len(code)] @ weights(code).T).argmin(axis=1)
         return int((pred == y).sum())
 
-    hits = {"cranmer_57": correct(CRANMER), "short_54": correct(SHORT),
-            "swapped_54": correct(SHORT[:-2] + b"~v")}
-    assert hits == dict(cranmer_57=9511, short_54=9526, swapped_54=8529), hits
+    hits = {
+        "cranmer_57": correct(CRANMER),
+        "short_54": correct(SHORT),
+        "swapped_54": correct(SHORT[:-2] + b"~v"),
+    }
+    assert hits == {"cranmer_57": 9511, "short_54": 9526, "swapped_54": 8529}, hits
 
     # Compare the DFT formula on the [0,1] scale with the literal expression.
     # Quadratic homogeneity makes dividing the features by 255² equivalent.
@@ -133,7 +148,9 @@ def main():
     assert best == ["v~"], best
     second = int(np.sort(counts.ravel())[-2])
     runners = [chr(a + 32) + chr(b + 32) for a, b in np.argwhere(counts == second)]
-    assert all(correct(SHORT[:-2] + ending.encode("ascii")) == second for ending in runners)
+    assert all(
+        correct(SHORT[:-2] + ending.encode("ascii")) == second for ending in runners
+    )
     results = {
         "split": "canonical MNIST test",
         "n": len(y),
@@ -144,9 +161,14 @@ def main():
         "last_3_weights_over_2pow63": w.tolist(),
         "MT_coefficients_over_2pow63": coeff.tolist(),
         "MT_score9_minus_score3_over_2pow63": (coeff[9] - coeff[3]).tolist(),
-        "endings": {"count": int(counts.size), "max_correct": int(counts.max()),
-                    "maximizers": best, "runner_up_correct": second, "runners_up": runners,
-                    "table": "ending_counts.csv (row byte 53, column byte 54, ASCII 32..126)"},
+        "endings": {
+            "count": int(counts.size),
+            "max_correct": int(counts.max()),
+            "maximizers": best,
+            "runner_up_correct": second,
+            "runners_up": runners,
+            "table": "ending_counts.csv (row byte 53, column byte 54, ASCII 32..126)",
+        },
     }
     out = Path("results")
     out.mkdir(exist_ok=True)

@@ -1,5 +1,7 @@
 """Exact open decision intervals and fixed scalar encoders for one channel."""
+
 import numpy as np
+
 from model import BETA
 
 
@@ -28,19 +30,19 @@ def partition(t, lo, hi):
     cells = []
     start = 0
     left, right = -np.inf, np.inf
-    for k,i in enumerate(order):
+    for k, i in enumerate(order):
         if lo[i] >= right:
-            cells.append((start,k,left,right))
+            cells.append((start, k, left, right))
             start = k
             left, right = -np.inf, np.inf
-        left, right = max(left,lo[i]), min(right,hi[i])
+        left, right = max(left, lo[i]), min(right, hi[i])
         assert left < right
-    cells.append((start,len(t),left,right))
+    cells.append((start, len(t), left, right))
     q = np.empty_like(t)
-    for start,end,left,right in cells:
+    for start, end, left, right in cells:
         group = order[start:end]
         # Pick an interior representative, using sample values for infinite ends.
-        q[group] = (max(left,t[group[0]]) + min(right,t[group[-1]])) / 2
+        q[group] = (max(left, t[group[0]]) + min(right, t[group[-1]])) / 2
     assert np.all((lo < q) & (q < hi)) and np.all(np.diff(q[order]) >= 0)
     return cells, q
 
@@ -52,16 +54,19 @@ def inversion(g, lo, hi):
     if not len(bad):
         return None
     k = bad[0]
-    return [int(order[np.argmax(lo[order[:k]])]),int(order[k])]
+    return [int(order[np.argmax(lo[order[:k]])]), int(order[k])]
 
 
 def fit(values, bits):
-    cuts = (np.array([0.]) if bits==1 else
-            np.quantile(values, np.arange(1,2**bits)/2**bits))
+    cuts = (
+        np.array([0.0])
+        if bits == 1
+        else np.quantile(values, np.arange(1, 2**bits) / 2**bits)
+    )
     group = np.searchsorted(cuts, values)
     levels = np.bincount(group, weights=values) / np.bincount(group)
-    return dict(cuts=cuts.tolist(), levels=levels.tolist())
+    return {"cuts": cuts.tolist(), "levels": levels.tolist()}
 
 
 def encode(values, book):
-    return np.array(book['levels'])[np.searchsorted(book['cuts'],values)]
+    return np.array(book["levels"])[np.searchsorted(book["cuts"], values)]
