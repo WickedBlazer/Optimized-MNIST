@@ -1,4 +1,15 @@
-# Why a 9 changes sides
+# Inside a 147-byte MNIST classifier
+
+## Part II · One shape, ten predictions
+
+Can one measurement make every label win while the first 52 features stay fixed? A continuous family of fitted, real-valued images does it. All ten examples round to one image. The same study checks all 3,983 original training 3s and 9s in the earlier audit split. Only one admits a winner change at a quarter gray level under the matched constraints. The accompanying note proves an exact precision bound for a scalar encoder on a specified family.
+
+[Read the four-page note](switches.pdf) · [Try the offline explorer](explorer.html) · [See the figure](ten.png) · [Personal guide](pairs/GUIDE.pdf) · [Notebook](paired.ipynb) · [Reproduction and reviews](pairs/README.md)
+
+Run **bash reproduce-pairs.sh** to reproduce Part II. The HTML explorer is self-contained. Download it and open it locally to interact.
+
+## Part I · Why a 9 changes sides
+
 
 A reproducible investigation of the 147-byte MNIST program in [@SolsticeEm73365’s reply](https://x.com/SolsticeEm73365/status/2137307196853739661) to [Miles Cranmer](https://x.com/MilesCranmer/status/2137236204248764563). The two final weight bytes select the strongest opposing slopes for digits 3 and 9 among the ten classes. A signed diagonal edge measurement explains how this feature responds to position. Its precision matters mainly when a class boundary lies nearby.
 

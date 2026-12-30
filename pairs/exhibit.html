@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can 54 numbers see?</title>
+<style>
+:root{--ink:#192843;--paper:#fbf8ef;--rust:#b83b21;--cool:#006965;--line:#c5c5bb;--muted:#45556a}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(1020px,92%);margin:30px auto}
+header,footer,.tools,.grid,.detail,nav,.sub,.tags{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{font: bold 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header,nav{border-bottom:1px solid var(--ink);padding-bottom:14px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(36px,6vw,76px);letter-spacing:-.05em;line-height:1.1;margin:30px 0}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);padding:9px 14px;background:none;border-radius:5px}
+button:hover,select:hover{background:#ebe6d8}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c4562f}
+nav{justify-content:flex-start;gap:6px}
+nav button{font-size:15px;font-weight:650;border:none}
+button[aria-pressed=true]{background:var(--ink);color:white}
+h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.02em;font-size:clamp(26px,4vw,38px);margin:20px 0 6px;line-height:1.12}
+p{margin:10px 0 15px;max-width:82ch}
+.sub{margin-top:18px;flex-wrap:wrap}
+.grid{border-block:1px solid var(--line);padding:22px 0;text-align:center;align-items:flex-start}
+.panel{flex:1;min-width:0}
+canvas{width:100%;max-width:224px;image-rendering:pixelated;display:block;margin:0 auto}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:var(--muted)}
+.result{font-weight:700;letter-spacing:-.03em;font-size:clamp(20px,3vw,30px)}
+small,footer{color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+.tools{flex-wrap:wrap;margin:16px 0}
+input[type=range]{flex:1;accent-color:var(--cool);height:26px;cursor:pointer;min-width:100px}
+output,.val,.num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.detail{align-items:flex-start;border-top:1px solid var(--line);padding:14px 0;gap:34px}
+.detail>div{flex:1}
+.tags{gap:6px;justify-content:flex-start;flex-wrap:wrap;margin:10px 0}
+.tags button{padding:6px 10px;font-size:15px}
+footer{margin-top:18px;padding:16px 0;border-top:1px solid var(--ink)}
+a{color:var(--cool)}
+#bytes{color:var(--cool)}
+.down{color:var(--rust)}.up{color:var(--cool)}
+[hidden]{display:none!important}
+#note{color:var(--muted);font-size:15px}
+#bars{display:flex;align-items:center;height:66px;position:relative;gap:2px;background:linear-gradient(transparent 49%,#adb4ba 49%,#adb4ba 51%,transparent 51%)}
+#bars i{flex:1;background:var(--ink);border-radius:2px;min-width:1px}
+#bars i:last-child{background:var(--cool)}
+#bars i:nth-last-child(2){background:var(--rust)}
+@media(max-width:670px){main{margin-top:16px}header,footer{font-size:11px}nav button{padding:7px 6px;font-size:13px;line-height:1.3;flex:1}nav{gap:2px}.grid{gap:5px}.label{font-size:10px;letter-spacing:.03em}.val{font-size:11px}.detail{display:block}.detail>div{margin-top:10px}.sub,.tools{gap:6px}.tools{font-size:14px}small{font-size:12px}body{font-size:15px}#note{font-size:14px}select{max-width:100%}h1{margin:22px 0}#radius{width:100%;flex-basis:100%}}
+
+#jumps{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0 22px}
+#jumps button{padding:8px 0;font-weight:bold}
+#scale{position:relative;margin:10px 10px 10px 32px;font:14px monospace}
+#scale div{position:relative;background:linear-gradient(transparent 48%,var(--line) 48% 53%,transparent 53%);height:20px;text-indent:-2em}
+#scale .best{color:var(--cool);font-weight:bold}
+#scale i{height:8px;width:8px;border-radius:50%;background:var(--ink);position:absolute;top:50%;transform:translate(-50%,-50%)}
+#scale .best i{height:13px;width:13px;background:var(--cool)}
+#scale::before{content:"";position:absolute;left:var(--marker);background:var(--rust);width:2px;height:100%;z-index:1;opacity:.8}
+#compared{white-space:pre;font-size:clamp(14px,3vw,21px);line-height:1.8}
+#labnote{font-size:14px;color:var(--muted)}
+#lab canvas{max-width:176px}
+@media(max-width:735px){nav{display:grid;grid-template-columns:repeat(2,1fr)}nav button{font-size:13px;padding:7px 3px}}
+</style>
+<main>
+<header><span>MNIST &nbsp; / &nbsp; Experiments in perception</span><span id="bytes">147 bytes &nbsp; · &nbsp; NumPy</span></header>
+<h1>What can 54 numbers see?</h1>
+<nav aria-label="Experiment"><button id="tab3" aria-pressed="true">01 &nbsp; Ten labels</button><button id="tab0" aria-pressed="false">02 &nbsp; Handwriting</button><button id="tab1">03 &nbsp; All 45 switches</button><button id="tab2">04 &nbsp; Missing holes</button></nav>
+<section id="lab">
+<h2>One shape, ten predictions</h2>
+<p>We fitted the gray levels of a handwritten 3 until all ten classes nearly tied. Now one measurement of diagonal edges, <i>T</i>, can make any class win. The first 52 features and the rounded image stay fixed.</p>
+<div class="grid">
+<div class="panel"><div class="label">MNIST 8709</div><canvas id="original" width="28" height="28" aria-label="Original digit 3"></canvas><small>Source</small></div>
+<div class="panel"><div class="label">Fitted image</div><canvas id="fitted" width="28" height="28" aria-label="Synthetic grayscale 3"></canvas><small>8 after rounding</small></div>
+<div class="panel"><div class="label">9 → 3 edit</div><canvas id="change" width="28" height="28" aria-label="Amplified pixel changes from the first to last measured example"></canvas><small>× 10,000,000</small></div>
+</div>
+<div class="sub"><label for="lambda"><b>Change in T</b> &nbsp; <output id="dt"></output></label><strong id="digit" class="result up" aria-live="polite"></strong></div>
+<input style="width:100%;margin:12px 0" id="lambda" type="range" min="-.135" max=".135" step="any" value="-.126">
+<div class="label">Jump to an FFT measurement</div>
+<div class="tags" id="jumps"></div>
+<div class="detail">
+<div><div class="label">The weight of T in each score</div><div id="scale"></div><small>The line marks −10 times the change in T. The closest slope wins. Each slope is the difference of two weights generated by the final bytes, v and ~.</small></div>
+<div><div class="label">Gap to second place</div><p class="val" id="compared"></p><p>Slide to see the mathematical prediction. The ten buttons also show measurements from running the NumPy program on fitted pixels.</p></div>
+</div>
+<p id="labnote">This is an engineered example. The fit changed 176 of 177 ink pixels after rounding. The subsequent ten inputs differ by at most 0.000023 gray levels in the numerical samples. Orange shows less ink and teal more. The plot uses the proof’s raw score scale. The images above stay fixed for comparison.</p>
+</section>
+<section id="pairs" hidden>
+<h2 id="title"></h2>
+<p id="intro"></p>
+<div class="sub" id="picker" hidden><label for="choose"><b>Choose a transition</b></label><select id="choose"></select><button id="next">Next pair →</button></div>
+<div class="tags" id="bits" hidden></div>
+<div class="grid" aria-live="polite">
+<div class="panel"><div id="name0" class="label">Minus</div><canvas id="im0" width="28" height="28"></canvas><div class="result" id="win0"></div><div class="val" id="g0"></div></div>
+<div class="panel"><div class="label" id="diff"></div><canvas id="im1" width="28" height="28"></canvas><div id="center" class="result"></div><small id="legend"></small></div>
+<div class="panel"><div id="name1" class="label">Plus</div><canvas id="im2" width="28" height="28"></canvas><div class="result" id="win1"></div><div class="val" id="g1"></div></div>
+</div>
+<div class="tools" id="drag">
+<label for="radius">Edit amplitude</label><input id="radius" type="range" min="0" max="1000" value="1000">
+<output id="amount"></output><button id="round" aria-pressed="false">Round to 8-bit</button>
+</div>
+<div class="detail"><div>
+<div class="label">Changes across 54 features</div>
+<div id="bars" aria-label="Feature changes"></div>
+<small id="explain"></small></div>
+<div><div class="label" id="summary"></div><p id="story"></p></div></div>
+<p id="note"></p>
+</section>
+<footer>MNIST training images 8709 and 5736 &nbsp; · &nbsp; Synthetic patterns &nbsp; · &nbsp; CC BY-SA 3.0
+<span>Based on M. Cranmer and @SolsticeEm73365</span></footer>
+</main>
+<script>
+const data=__MEASUREMENTS__;
+const $=id=>document.getElementById(id), set=(id,value)=>$(id).textContent=value;
+let tab=0, bits=255, rounded=false;
+const titles=['Can two readings of the same 3 disagree?','One fixed edit reaches every class pair','How many holes can disappear?'];
+const intro=[
+'These are equal and opposite changes to a deliberately selected MNIST 3. Both inputs round to the original image. Move the slider near its upper limit to see the decision change.',
+'Each background was designed for one pair of labels. Across the pair, the same 48 pixels change by one gray level each. The images contain synthetic dots, with identical row and column histograms.',
+'Each switch moves four bridges in one slot. Toggle the slots to create holes. All 256 patterns stay connected, and all give exactly the same feature vector.'
+];
+const keys=Object.keys(data.examples).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+for(const k of keys){let opt=document.createElement('option');opt.value=k;opt.textContent=k[1]+' → '+k[0];$('choose').appendChild(opt)}
+$('choose').value='39';
+for(let i=0;i<8;i++){let el=document.createElement('button');el.textContent='Slot '+(i+1);el.onclick=()=>{bits^=1<<i;update()};$('bits').appendChild(el)}
+for(let i=0;i<54;i++)$('bars').appendChild(document.createElement('i'));
+function draw(id,arr,signed=false){
+ const ctx=$(id).getContext('2d'), pix=ctx.createImageData(28,28);
+ arr.forEach((a,i)=>{
+  let f=Math.min(1,Math.abs(a)/255), ink=signed?(a>0?[0,111,104]:[196,62,21]):[25,40,67];
+  [251,248,239].forEach((v,k)=>pix.data[4*i+k]=(1-f)*v+f*ink[k]);pix.data[4*i+3]=255
+ });
+ ctx.putImageData(pix,0,0)
+}
+function interpolate(v,a){return v[1]+a*(v[2]-v[0])/2+a*a*((v[2]+v[0])/2-v[1])}
+function scores(o,a){return o.scores[0].map((_,i)=>interpolate(o.scores.map(v=>v[i]),a))}
+function sign(v){return v>0?'+':''}
+function update(){
+ let amp=rounded?0:+$('radius').value/1000;
+ const key=$('choose').value,o=tab===1?data.examples[key]:data.real;
+ let images=[],ts=[],wins=[],changes=0;
+ if(tab===2){
+   const x=data.base.slice();
+   for(let i=0;i<8;i++){
+     const on=!!(bits&(1<<i));$('bits').children[i].setAttribute('aria-pressed',on);
+     if(on)for(let j=0;j<4;j++){let p=28*(2+7*j)+3+3*i;x[p]=0;x[p+56]=255;changes++}
+   }
+   images=[data.base,x];
+   set('center',changes+' holes');set('summary','One feature vector');
+   set('story','The difference in local derivative products repeats every seven rows and has zero column sums. It cancels at all three vertical frequencies the program keeps.');
+   set('note','Holes count enclosed regions of background. Both standard choices of pixel connectivity agree. This construction uses synthetic patterns, so it cannot establish how often natural digits collide.');
+ }else{
+   if(tab===1)amp=1;
+   for(let side of [-1,1]){
+     let a=amp*side,s=scores(o,a);
+     images.push(o.m.map((x,i)=>x+a*o.u[i]));
+     ts.push(interpolate(o.T,a));
+     wins.push(s.indexOf(Math.min(...s)));
+   }
+   if(tab===0){
+     set('amount',(amp*.2366).toFixed(5)+' / 255');
+     set('center',amp===0?'No edit':'× 1,000');
+     set('summary','A deliberately close decision');
+     set('story','The original favors 3 over 9 by just 0.02503. The last two bytes add 2.52528 × T to that margin. Here even a small change in T can cross the boundary.');
+     set('note','Each endpoint keeps the original row and column sums and the same half-intensity silhouette. We selected #5736 for its small margin. Of 3,983 other 3s and 9s, only one allowed any switch at a quarter gray level under the same restrictions.');
+   }else{
+     set('center','48 pixels');set('summary','Lower slopes win as T rises');
+     set('story','The slope falls from '+data.beta[+key[1]].toFixed(4)+' to '+data.beta[+key[0]].toFixed(4)+'. Every pair has one possible direction as T increases. All 45 backgrounds keep the sign of T unchanged.');
+     set('note','The same edit moves T by +0.006409 on the unit-ink scale. Changing the background changes the starting scores. This experiment establishes reachability, not the frequency of these switches in handwriting.');
+   }
+ }
+ draw('im0',images[0]);draw('im2',images[1]);
+ draw('im1',images[1].map((v,i)=>(v-images[0][i])*[500,255,1][tab]),true);
+ set('diff',tab===0?'Signed edit':'Difference');set('legend','− orange   /   + teal');
+ for(let j=0;j<2;j++){
+   set('name'+j,tab===2?(j?'Edited':'Original'):(j?'Higher T':'Lower T'));
+   set('win'+j,'Reads '+(tab===2?9:wins[j]));
+   if(tab===2)set('g'+j,(j?changes:0)+' holes');
+   else if(tab===1)set('g'+j,'T '+ts[j].toFixed(6));
+   else{
+     const s=scores(o,amp*(2*j-1)),g=s[9]-s[3];
+     set('g'+j,sign(g)+g.toFixed(7));
+   }
+ }
+ const dt=tab===2?0:ts[1]-ts[0];
+ const h=tab===0?amp:tab===1?1:0;
+ [...$('bars').children].forEach((el,i)=>{el.style.height=(i<52?0:30*h)+'px';el.style.transform='translateY('+((i===52?1:-1)*15*h)+'px)'});
+ set('explain',dt===0?'No feature changes.':'Only features 53 and 54 move, by −'+dt.toFixed(6)+' and +'+dt.toFixed(6)+'. The scale is local to this example.');
+
+ if(tab===0)set('name0','− edit · margin');if(tab===0)set('name1','+ edit · margin');
+}
+function selectTab(n){
+ tab=n;
+ for(let i=0;i<4;i++)$('tab'+i).setAttribute('aria-pressed',n===i);
+ $('lab').hidden=n!==3;$('pairs').hidden=n===3;
+ if(n===3)return;
+ set('title',titles[n]);set('intro',intro[n]);
+
+ $('picker').hidden=n!==1;$('bits').hidden=n!==2;$('drag').hidden=n!==0;update();
+}
+for(let i=0;i<4;i++)$('tab'+i).onclick=()=>selectTab(i);
+$('choose').onchange=update;
+$('next').onclick=()=>{$('choose').selectedIndex=($('choose').selectedIndex+1)%45;update()};
+$('radius').oninput=update;
+$('round').onclick=()=>{rounded=!rounded;$('radius').disabled=rounded;$('round').setAttribute('aria-pressed',rounded);set('round',rounded?'Restore float':'Round to 8-bit');update()};
+const dial=data.dial;
+draw('original',dial.source);draw('fitted',dial.common);draw('change',dial.change,true);
+function changeT(index){
+ const controlled=index!==null;
+ const delta=controlled?-.1*data.beta[dial.winners[index]]:Number($('lambda').value);
+ if(controlled)$('lambda').value=delta;
+ const vals=data.beta.map(v=>.05*(v+10*delta)**2);
+ const ranking=vals.map((v,k)=>k).sort((i,j)=>vals[i]-vals[j]);
+ const k=ranking[0],next=ranking[1];
+ set('digit','Reads '+k);
+ set('dt',sign(delta)+delta.toFixed(6));
+ $('lambda').setAttribute('aria-valuetext','Change in T '+delta.toFixed(6)+', winner '+k);
+ $('scale').style.setProperty('--marker',100*(1.35-10*delta)/2.7+'%');
+ for(const [j,button] of [...$('jumps').children].entries()){
+   button.setAttribute('aria-pressed',index===j);
+   $('scale').children[j].classList.toggle('best',k===dial.winners[j]);
+ }
+ set('compared','Runner-up  '+next+'\nPredicted  '+(vals[next]-vals[k]).toFixed(7)+'\nFFT check  '+(controlled?dial.gaps[index][next].toFixed(7):'—'));
+}
+dial.winners.forEach((k,i)=>{
+ const button=document.createElement('button');button.textContent=k;button.onclick=()=>changeT(i);
+ button.setAttribute('aria-label','Select measurement for class '+k);
+ $('jumps').appendChild(button);
+ const row=document.createElement('div'),mark=document.createElement('i');
+ row.textContent=k;
+ mark.style.left=100*(data.beta[k]+1.35)/2.7+'%';
+ row.appendChild(mark);$('scale').appendChild(row);
+});
+$('lambda').oninput=()=>changeT(null);
+changeT(0);
+selectTab(3);
+</script></html>

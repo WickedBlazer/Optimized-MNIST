@@ -1,0 +1,14 @@
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{midnight}{HTML}{192843}
+\definecolor{sea}{HTML}{006965}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{16pt}
+\fancyhead[L]{\sffamily\small\bfseries MNIST \quad / \quad A READER'S GUIDE}
+\fancyhead[R]{\sffamily\small\color{sea}ONE SHAPE, TEN PREDICTIONS}
+\fancyfoot[L]{\sffamily\footnotesize The 147-byte program \quad / \quad 54 stored weights}
+\fancyfoot[R]{\sffamily\footnotesize\thepage}
+\let\prevsub\subsection
+\let\prevsubsub\subsubsection
+\renewcommand{\subsection}[1]{\prevsub{\textsf{#1}}}
+\renewcommand{\subsubsection}[1]{\prevsubsub{\textsf{\color{sea}#1}}}
+\AtBeginDocument{\color{midnight}}

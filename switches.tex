@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.83in,top=.83in,bottom=.83in,headheight=15pt,headsep=13pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{102539}
+\definecolor{sea}{HTML}{007469}
+\definecolor{rust}{HTML}{B54116}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries MNIST \quad / \quad ONE MEASUREMENT, TEN DECISIONS}
+\fancyhead[R]{\sffamily\small\color{sea}RESEARCH NOTE II}
+\fancyfoot[L]{\sffamily\footnotesize Fixed 147-byte program \enspace / \enspace 54 weight bytes}
+\fancyfoot[R]{\sffamily\footnotesize\thepage\quad / \quad 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\color{sea}\bfseries\large #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\auc}{\mathrm{AUC}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\linespread{1.045}\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleline{One shape, ten predictions}
+{\large\sffamily\color{sea}How much precision does one feature of the 147-byte MNIST program need?\par}
+
+Suppose we could turn one measurement of a handwritten digit up and down, holding the others still. The scores would trace ten lines. But the inputs to this program are pixels. Can a single continuous sequence of images actually trace those lines, with every class taking a turn as the winner?
+
+\lead{Yes, on an engineered example.} We construct a continuous family of real-valued images with the support and half-intensity silhouette of a training 3. The first 52 of 54 features, every row and column sum, the $xy$ moment, the squared norm and the rounded 8-bit image are constant. Only the difference of the final two features varies. The ten successive winners are
+\[
+\color{sea}\boldsymbol{9\ \longrightarrow\ 4\ \longrightarrow\ 2\ \longrightarrow\ 8\ \longrightarrow\ 5\
+\longrightarrow\ 0\ \longrightarrow\ 1\ \longrightarrow\ 7\ \longrightarrow\ 6\ \longrightarrow\ 3.}
+\]
+\centerline{\includegraphics[width=\linewidth]{pairs/dial.pdf}}
+{\small\textbf{Figure 1.} Bars give the intervals predicted from the last two bytes and the fitted intercepts. Dots show literal FFT checks. The signed change is the last sampled image minus the first. All samples round to the central image, classified as 8. The fit itself changed 176 of 177 nonzero pixels after rounding. The tiny differences come \emph{after} fitting.\par}
+
+\sub{Why that order?}
+In @SolsticeEm73365's variant of Miles Cranmer's program [1], byte $b_j$ gives weight $W_{kj}$ by raising it to $11+k$, taking the signed 64-bit result with wraparound and dividing by $2^{63}$. The smallest score wins. Write $I$ for raw ink in $[0,255]$ and $F$ for the selected real inverse FFT outputs multiplied by $4\cdot9072$. This scale simplifies integer checks. With $D=D_y-D_x$ from NumPy differences, $x$ the column, $y$ the row and $\rho_x$ half on endpoint columns and one otherwise, the known final triple is $(-2M,M-T,M+T)$ with
+\[
+ T=4\sqrt3\sum_{x,y}\rho_x\sin[2\pi(x/27+y/14)]\, I_{yx}(D^2I)_{yx}.
+\]
+The signed spatial weighting makes $T$ sensitive to where diagonal edges fall. Since $F_{52}$ fixes $M$, the last bytes \texttt{v} and \texttt{\textasciitilde} give a slope $\beta_k=W_{k,54}-W_{k,53}$ in $s_k=R_k(F_1,\ldots,F_{52})+\beta_kT$. As $T$ rises, a larger slope cannot displace a smaller one. The surprising part is that \emph{none} of the ten lines need be skipped.
+
+\sub{The cost of ignoring context}
+For the ten numerical samples the largest range at any pixel is $2.26\times10^{-5}$ gray levels or less. Even the sign of $T$ stays fixed. What makes tiny differences matter is where the other features put the decision boundaries. We show that an encoder observing only $T$ needs arbitrarily fine precision to handle every such context. A positive margin requirement turns this into a finite counting problem.
+\newpage
+
+\titleline{Making the required pixels exist}
+\sub{Choose the ten lines first}
+Let $m$ be the fitted image in Figure 1, $\lambda=T-T(m)$ and $\epsilon=0.05$. We realize a rectangle of images, $|\lambda|\le0.135$ and $|\tau|\le0.137$, with scores up to a common additive value
+\[
+  s_k\equiv\epsilon\beta_k^2+(\lambda+\tau)\beta_k
+  \equiv \epsilon\left(\beta_k+\frac{\lambda+\tau}{2\epsilon}\right)^2.
+\]
+Each fixed $\tau$ gives one curve with constant first 52 features. At $\tau=0$ the nearest slope to $-10\lambda$ wins. All ten distinct slopes lie in $(-1.35,1.35)$. At $\lambda=-0.1\beta_k$, class $k$ beats $j$ by $0.05(\beta_j-\beta_k)^2$. The smallest such gap exceeds $0.000246$. The maximal error across all 100 numerical comparisons was $1.8\times10^{-8}$ or less. The next argument certifies a continuum for the ideal real transform.
+
+\sub{Reduce the constraints}
+We fitted nine score differences close to zero by constrained least squares on the support of training image 8709. There, a blank two-pixel border permits centered differences. Group the outputs by the nine spatial frequencies. At each frequency the two transformed derivative columns are added or subtracted, followed by three row phases. In the subtracted triple the first input row vanishes, so the three outputs sum to zero. At spatial frequency zero both triples sum to zero since the first derivative is skew on this support, and each triple's last two entries agree by the cosine symmetry.
+
+Thus $F=Ef$ for 42 retained coordinates. Keep the first entry of each zero-frequency triple, all added triples elsewhere and two entries of each remaining subtracted triple. End $f$ with $F_{52},F_{54}$. Append the nonempty row and column sums (scaled by 512, dropping one redundant column), $xy$ moment and squared norm to get $G\in\mathbb R^{81}$. Define $\mathcal D z=(z_k-z_0)_{k=1}^9$ for score differences. Let $U$ be the first 40 columns of $\mathcal D WE$, $A$ a right inverse of $U$ and $g=\mathcal D s(m)$. Target a change $\Delta$ in $G$ given by
+\[
+  \Delta_{1:40}=A[\epsilon\mathcal D(\beta^2)+\tau\mathcal D\beta-g],
+  \qquad\Delta_{42}=\lambda,\qquad\text{all other entries zero}.
+\]
+This fixes $F_{52}$ even across curves. Within each curve $\Delta F_{53}=-\lambda$, giving the desired lines.
+
+\sub{Lift the targets to real images}
+For $J=G'(m)$ take a right inverse $Q$. The homogeneous quadratic part $G_2$ obeys $\|G_2(h)\|_\infty\le K\|h\|_\infty^2$ with $K=64\cdot177$ by the four stencil row sums and cosine bounds, $(8,4,4,4)\cdot(4,2,4,2)=64$. On the ball of radius $r=0.00025$ the equation
+\[
+    h=Q\big[\Delta-G_2(h)\big]
+\]
+has a unique fixed point of this map. The certificate gives $\|Q\|_\infty<0.094636$, $\|Q\Delta\|_\infty<0.00017231$, hence an image radius below $0.00023932$ and Lipschitz constant $2rK\|Q\|_\infty<0.537$. Uniform contraction gives continuity. The nearest rounding boundary is over $0.00141$ away. Multiplying by $J$ proves $G(m+h)=G(m)+\Delta$.
+
+\lead{Checking the numbers.} For either matrix $B=U,J$, a rational trial inverse $P$ gives a right inverse $P(BP)^{-1}$ of norm at most $\|P\|_\infty/(1-\|I-BP\|_\infty)$. The residuals are below $1.3\times10^{-14}$ and $6.3\times10^{-10}$ respectively. For $Q\Delta$ we bound the constant term by $3\times10^{-9}$ and the coefficients of $\epsilon,\tau,\lambda$ by $0.002142,0.00038821,0.00008932$. The reported total uses unrounded bounds. The FFT phases are multiples of $2\pi/756$, so one table of cosine enclosures with absolute error below $10^{-30}$ suffices.
+
+The same derivative bound gives $\|(G'(m+h)-J)Q\|_\infty<0.537$, so rank 81 persists. Locally on these 177 pixels, fixing all features and profiles leaves a smooth set of dimension $177-81=96$. Releasing only $T$ adds one dimension.
+\newpage
+
+\titleline{A precision law with side information}
+\sub{Who gets to see the other features?}
+Let a deterministic encoder send a message about $T$. A decoder receives this message, the first 52 features and even the rounded image. The goal is to reproduce the original strict winner, regardless of the true digit. Assume exact real arithmetic.
+
+\lead{If the encoder knows the context, ten symbols suffice.} It can send the winner. The single $\tau=0$ curve proves necessity since the decoder's other inputs are identical for its ten winners. This costs four bits in a fixed-length binary code.
+
+\lead{If the encoder sees only $T$, it must be injective on an interval.} Suppose two values $\lambda_1<\lambda_2$ have the same message. Choose the common context by setting
+\[
+ \tau=-\tfrac12(\lambda_1+\lambda_2)-\epsilon(\beta_0+\beta_1).
+\]
+Its absolute value is below $0.137$. Labels 0 and 1 have adjacent slopes, so their midpoint is an active decision boundary under the nearest-slope rule. The boundary lies between the chosen values of $\lambda$. Perturb $\tau$ slightly if necessary to avoid any ties at the endpoints. The winners lie on opposite sides of the boundary. Now every input to the decoder agrees and the required answers differ. The argument works for any pair in the entire interval, with a potentially different context for each pair.
+
+\sub{A sharp finite answer when small margins can be ignored}
+Restrict $\lambda,t$ to $[-b,b]$ with $b=0.006$ and set $\tau=-\epsilon(\beta_0+\beta_1)-t$. Then
+\[
+ s_0-s_1=d(\lambda-t),\qquad d=\beta_0-\beta_1=0.07017313\ldots
+\]
+Every other class lies more than $0.000632$ above the better of 0 and 1. This follows by checking $\lambda-t=-2b,0,2b$ since the differences are affine on each half. Hence for $0<\gamma\le bd=0.00042103\ldots$, the runner-up gap is at least $\gamma$ exactly when $|\lambda-t|\ge\gamma/d$. On this restricted family the minimum alphabet for a $T$-only encoder is
+\[
+ \boxed{\displaystyle M(\gamma)=1+\left\lfloor\frac{bd}{\gamma}\right\rfloor .}
+\]
+\lead{Lower bound.} Starting at $-b$, pack grid points spaced $2\gamma/d$ apart. Any two require different messages by placing $t$ halfway between them. The guarantee includes equality at the margin threshold.
+
+\lead{Upper bound.} Use $M(\gamma)$ equal-width bins. Their width is strictly less than $2\gamma/d$. Reconstruct the bin midpoint and compare it with the threshold $T(m)+t=-(R_0-R_1)/d$ available to the decoder. The error is too small to put a protected input on the wrong side. For $\gamma=10^{-5}$ the exact cost is 43 symbols, or six fixed bits.
+
+\sub{What the law measures}
+The cost grows by roughly one bit per halving of the protected margin. The small gaps here are constructed. On the earlier audit, a four-bit directional edge estimate preserved 19,946 of 20,000 ten-way decisions with the remaining contributions exact.
+
+The bit count concerns a scalar channel isolated from its context. It bounds neither the parameter string nor the computational cost. Finite images and floating-point implementations have finite alphabets. The worst-case guarantee and the empirical agreement answer different questions.
+\newpage
+
+\titleline{How often can handwriting switch?}
+\sub{An exhaustive small-budget test}
+Return to unmodified MNIST training images $m$. Compare real-valued $m\pm h$ in the pixel box. Require equal first 52 outputs, row and column sums, $xy$ moment and squared norm \emph{between endpoints}. All are linear restrictions $Bh=0$ since for each quadratic feature
+\[
+ F(m+h)-F(m-h)=2F'(m)h .
+\]
+A matched feature can differ from its midpoint value by $F(h)$. Saturated pixels cannot move. On all 3,983 training 3s and 9s at indices 40000--59999, exactly one midpoint admits different winners at $\|h\|_\infty\le1/4$. It is image 41507, switching between 5 and 3. Dropping the extra moment, norm and profile restrictions admits exactly one more, image 52994 between 9 and 3. All these endpoints round back to their midpoints.
+
+\lead{How exclusions were proved.} For any rival gap $m^\mathsf{T}Hm$ with symmetric $H$, subtract $2r\|Hm\|_1+r^2\sum|H_{ij}|$ on mutable coordinates, with $r=1/4$. Of $35{,}847$ comparisons, 19 required tightening. Replace $2Hm$ by $2Hm-B^\mathsf{T}\nu$ since $Bh=0$. Positive lower bounds exclude switches. For the exceptions, project numerical witnesses to exact constraints by a bounded right-inverse correction and check strict margins.
+
+\lead{A selected development 3.} Among 8,097 earlier training 3s and 9s, image 5736 minimized $\max(s_3,s_9)-\min_k s_k$. For this image the infimum radius permitting different 3 and 9 winners is strictly between $0.2346$ and $0.2367$ gray levels. The supplement gives the quadratic bound and the counterexample. This deliberate selection explains why the audit matters.
+
+\lead{Larger edits.} Maximize $\Delta T$ under the same restrictions with pixel bounds $0.99\min(m_i,255-m_i,|m_i-127.5|,38.25)$. This keeps the silhouette. The search moved $T$ by more than $10^{-7}$ in unit-ink study units on 3,798 images and found 52 changes of winner, two from 9 to 3. Without the feature constraints it found 302, including 23 from 9 to 3. These are achieved counts. Ordinary rounding generally broke feature isolation.
+
+\sub{What survives at eight bits?}
+A separate integer construction uses 24 spaced diagonal triples $(15,62,16)$ or their reversals. A fixed edit changes 48 pixels by one gray level and preserves each row and column histogram. The signed pattern cancels every retained feature except the last two. With a different fitted background per unordered class pair, the same edit realizes all 45 allowed transitions. These sparse arrays have no handwriting labels. See the supplement for the exact filter and witnesses.
+
+\sub{Evidence and limits}
+The audit indices were reused from our earlier study and may have been seen by the published model. The fitted 3 was selected in development. Its active-pixel RMS change from the source is 51 gray levels. The open question is how much precision is required on a realistic distribution of stroke variations. Prior work on controlled differentiation [2] and matched representations [3] motivates the question. Here quadratic structure allows exact feasibility tests for this particular implementation.
+
+{\small\textbf{Verification.} \texttt{pairs/dial.py} and \texttt{pairs/population.py} verify the bounds using integer and rational enclosures. To recover the earlier study's units, divide scores and features here by $4\sqrt3\cdot255^2$. The supplied notebook includes the numerical searches and literal FFT checks.\par}
+{\footnotesize [1] \link{https://x.com/MilesCranmer/status/2137236204248764563}{M. Cranmer} and \link{https://x.com/SolsticeEm73365/status/2137307196853739661}{@SolsticeEm73365}, MNIST byte golf. \quad [2] Wang \& Simoncelli, \link{https://doi.org/10.1167/8.12.8}{MAD competition}, 2008.\\
+{[3]} Feather et al., \link{https://doi.org/10.1038/s41593-023-01442-0}{Model metamers}, 2023. \quad MNIST by LeCun, Cortes \& Burges. Derived figure CC BY-SA 3.0.\par}
+\end{document}
