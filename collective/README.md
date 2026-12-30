@@ -2,7 +2,7 @@
 
 The easiest way to see what the letters mean is to **move the same stroke**. Moving it changes several Fourier measurements at once. A classifier can use three letters to set two coefficients, give useful information zero weight, or let a shift in one measurement cancel a shift in another. Which of these is happening can be tested.
 
-[Four-page note](reading.pdf) · [Source](reading.tex) · [Blackboard guide](GUIDE.md) · [Executed notebook](../collective.ipynb) · [Interactive 9](experiment.html) · [Draft reply](POST.md)
+[Four-page note](reading.pdf) · [Source](reading.tex) · [Offline illustrated guide](reader.html) · [Guide text](GUIDE.md) · [Executed notebook](../collective.ipynb) · [Interactive 9](experiment.html) · [Draft reply](POST.md)
 
 We started from [Miles Cranmer’s 154-byte program](https://x.com/MilesCranmer/status/2137236204248764563), [Solstice’s 147-byte variant](https://x.com/SolsticeEm73365/status/2137307196853739661) and [Mocz’s phase analysis](https://github.com/pmocz/noether/blob/d6966dc1896ae3275ab79eaa540943e68287d632/examples/mnist/tiny_mnist.py). This round tackles [how to test an explanation](https://github.com/WickedBlazer/Optimized-MNIST/issues/1) and [how to forecast the value of a repeated coordinate](https://github.com/WickedBlazer/Optimized-MNIST/issues/2).
 
@@ -81,9 +81,9 @@ Unless marked as training, development or validation, the empirical comparisons 
 
 The [protocol](PROTOCOL.md) distinguishes pilots, predictions and secondary studies. Uncertainty intervals are descriptive and conditional. The 19 layouts are fixed choices, and a finite search conflates expressive power with ease of optimization. The 190 jointly fitted keys address a different question from matching a byte-golf record.
 
-**Assessment — suitable for a short technical article.** The strongest objection is that a finite known dictionary and engineered probes make model identification much easier than explaining an unknown visual system. Agreed. The result worth defending is the precise line between recovering the function and predicting interventions on the implementation. The signed covariance tests then explain one way the letters cooperate on real data. They leave open why these particular strings were found, whether better rotations exist, and whether the same principles apply beyond this family. We make no priority claim.
+**Assessment — suitable for a short technical article.** The strongest objection is that a finite known dictionary and engineered probes make model identification much easier than explaining an unknown visual system. The result worth defending is the precise line between recovering the function and predicting interventions on the implementation. The signed covariance tests then explain one way the letters cooperate on real data. They leave open why these particular strings were found, whether better rotations exist, and whether the same principles apply beyond this family. We make no priority claim.
 
-[Earlier work and sources](../SOURCES.md) · [Independent review](review/REVIEW.md) · [Investigation log](../STATE.md)
+[Earlier work and sources](../SOURCES.md) · [Independent review](review/REVIEW.md) · [Run verification](VERIFICATION.md) · [Investigation log](../STATE.md)
 
 ## Reproduce
 
@@ -92,6 +92,8 @@ Use Linux x86-64, Python 3.12 with venv, g++ with C++17 and pdfLaTeX with the [r
 ~~~sh
 bash reproduce-collective.sh refit
 ~~~
+
+Download [reader.html](reader.html) and open it locally to read the illustrated guide and try the eraser offline. Rebuild this optional companion with `python -m collective.reader` and Pandoc 3.
 
 The script installs [pinned dependencies](../requirements.lock) in a dedicated environment, verifies the dataset archives, fits from scratch, scores all models, regenerates reports, tests, executes the notebook and rebuilds the paper. Allow several hours on a CPU. Run in a clean copy as generated outputs are replaced. Optimizer paths and floating-point ties can vary by hardware and libraries.
 
