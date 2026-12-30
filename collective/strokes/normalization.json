@@ -1,0 +1,3884 @@
+{
+ "summary": {
+  "cranmer": {
+   "n": 57,
+   "scales": {
+    "raw": {
+     "full": 49,
+     "frequency": 26,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.7864
+    },
+    "unit": {
+     "full": 50,
+     "frequency": 29,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.81545
+    },
+    "mass": {
+     "full": 53,
+     "frequency": 28,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.7716
+    },
+    "ink_squared": {
+     "full": 52,
+     "frequency": 27,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.757975
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 29,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.80405
+    },
+    "abs_first": {
+     "full": 47,
+     "frequency": 28,
+     "positive_keys": 1,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.810275
+    }
+   },
+   "norm_null": {
+    "raw": {
+     "mean_full": 26.0,
+     "mean_frequency": 26.0,
+     "range_gain": [
+      0,
+      0
+     ]
+    },
+    "unit": {
+     "mean_full": 26.0,
+     "mean_frequency": 26.0,
+     "range_gain": [
+      0,
+      0
+     ]
+    },
+    "matched": {
+     "mean_full": 28.625,
+     "mean_frequency": 29.0,
+     "range_gain": [
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "solstice": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 42,
+     "frequency": 22,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.783525
+    },
+    "unit": {
+     "full": 44,
+     "frequency": 25,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.80405
+    },
+    "mass": {
+     "full": 45,
+     "frequency": 23,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.755575
+    },
+    "ink_squared": {
+     "full": 45,
+     "frequency": 23,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.74345
+    },
+    "edge": {
+     "full": 48,
+     "frequency": 23,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.788425
+    },
+    "abs_first": {
+     "full": 43,
+     "frequency": 26,
+     "positive_keys": 1,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.79625
+    }
+   },
+   "norm_null": {
+    "raw": {
+     "mean_full": 21.75,
+     "mean_frequency": 22.0,
+     "range_gain": [
+      -1,
+      0
+     ]
+    },
+    "unit": {
+     "mean_full": 21.875,
+     "mean_frequency": 22.0,
+     "range_gain": [
+      -1,
+      0
+     ]
+    },
+    "matched": {
+     "mean_full": 25.0,
+     "mean_frequency": 25.0,
+     "range_gain": [
+      -1,
+      1
+     ]
+    }
+   }
+  },
+  "powers": {
+   "n": 540,
+   "scales": {
+    "raw": {
+     "full": 511,
+     "frequency": 294,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.8075425
+    },
+    "unit": {
+     "full": 497,
+     "frequency": 305,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.8316074999999999
+    },
+    "mass": {
+     "full": 497,
+     "frequency": 288,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.7754350000000001
+    },
+    "ink_squared": {
+     "full": 495,
+     "frequency": 287,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.7594825000000001
+    },
+    "edge": {
+     "full": 500,
+     "frequency": 302,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.8182449999999999
+    },
+    "abs_first": {
+     "full": 478,
+     "frequency": 294,
+     "positive_keys": 10,
+     "clean_accuracy": 0.9251425,
+     "mixed_accuracy": 0.8138125
+    }
+   },
+   "norm_null": {
+    "raw": {
+     "mean_full": 294.375,
+     "mean_frequency": 294.0,
+     "range_gain": [
+      -1,
+      2
+     ]
+    },
+    "unit": {
+     "mean_full": 291.0,
+     "mean_frequency": 295.375,
+     "range_gain": [
+      -7,
+      -2
+     ]
+    },
+    "matched": {
+     "mean_full": 303.125,
+     "mean_frequency": 305.0,
+     "range_gain": [
+      -6,
+      1
+     ]
+    }
+   }
+  },
+  "shuffled": {
+   "n": 540,
+   "scales": {
+    "raw": {
+     "full": 513,
+     "frequency": 314,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.800845
+    },
+    "unit": {
+     "full": 501,
+     "frequency": 329,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.830315
+    },
+    "mass": {
+     "full": 512,
+     "frequency": 315,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.7667200000000001
+    },
+    "ink_squared": {
+     "full": 512,
+     "frequency": 313,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.749225
+    },
+    "edge": {
+     "full": 512,
+     "frequency": 332,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.8151325
+    },
+    "abs_first": {
+     "full": 485,
+     "frequency": 320,
+     "positive_keys": 10,
+     "clean_accuracy": 0.918105,
+     "mixed_accuracy": 0.8146074999999999
+    }
+   },
+   "norm_null": {
+    "raw": {
+     "mean_full": 315.875,
+     "mean_frequency": 314.0,
+     "range_gain": [
+      0,
+      8
+     ]
+    },
+    "unit": {
+     "mean_full": 317.25,
+     "mean_frequency": 318.125,
+     "range_gain": [
+      -3,
+      2
+     ]
+    },
+    "matched": {
+     "mean_full": 336.25,
+     "mean_frequency": 329.0,
+     "range_gain": [
+      5,
+      10
+     ]
+    }
+   }
+  }
+ },
+ "keys": {
+  "solstice": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 42,
+     "frequency": 22,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.783525
+    },
+    "unit": {
+     "full": 44,
+     "frequency": 25,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.80405
+    },
+    "mass": {
+     "full": 45,
+     "frequency": 23,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.755575
+    },
+    "ink_squared": {
+     "full": 45,
+     "frequency": 23,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.74345
+    },
+    "edge": {
+     "full": 48,
+     "frequency": 23,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.788425
+    },
+    "abs_first": {
+     "full": 43,
+     "frequency": 26,
+     "clean_accuracy": 0.944475,
+     "mixed_accuracy": 0.79625
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 21,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 21,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 24,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 21,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 22,
+      "frequency": 22
+     },
+     "unit": {
+      "full": 22,
+      "frequency": 22
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 25
+     }
+    }
+   ]
+  },
+  "powers_8141": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 51,
+     "frequency": 26,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.78235
+    },
+    "unit": {
+     "full": 51,
+     "frequency": 28,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.804725
+    },
+    "mass": {
+     "full": 51,
+     "frequency": 26,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.744925
+    },
+    "ink_squared": {
+     "full": 51,
+     "frequency": 26,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.726575
+    },
+    "edge": {
+     "full": 51,
+     "frequency": 27,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.7904
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 27,
+     "clean_accuracy": 0.92575,
+     "mixed_accuracy": 0.78185
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 28
+     }
+    }
+   ]
+  },
+  "shuffled_8141": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 52,
+     "frequency": 40,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.820775
+    },
+    "unit": {
+     "full": 53,
+     "frequency": 38,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.8452
+    },
+    "mass": {
+     "full": 53,
+     "frequency": 38,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.783125
+    },
+    "ink_squared": {
+     "full": 53,
+     "frequency": 37,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.766325
+    },
+    "edge": {
+     "full": 53,
+     "frequency": 39,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.8266
+    },
+    "abs_first": {
+     "full": 52,
+     "frequency": 37,
+     "clean_accuracy": 0.9206,
+     "mixed_accuracy": 0.835925
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 38,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 39,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 40,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 39,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 39,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 40,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 40,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 39,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 40,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 38
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 40,
+      "frequency": 40
+     },
+     "unit": {
+      "full": 39,
+      "frequency": 39
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 38
+     }
+    }
+   ]
+  },
+  "powers_8142": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 50,
+     "frequency": 28,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.796475
+    },
+    "unit": {
+     "full": 47,
+     "frequency": 29,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.821225
+    },
+    "mass": {
+     "full": 46,
+     "frequency": 26,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.765
+    },
+    "ink_squared": {
+     "full": 47,
+     "frequency": 25,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.7509
+    },
+    "edge": {
+     "full": 47,
+     "frequency": 28,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.804475
+    },
+    "abs_first": {
+     "full": 44,
+     "frequency": 28,
+     "clean_accuracy": 0.9255,
+     "mixed_accuracy": 0.804525
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 29,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 29,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 27,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 27,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    }
+   ]
+  },
+  "shuffled_8142": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 50,
+     "frequency": 27,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.8192
+    },
+    "unit": {
+     "full": 49,
+     "frequency": 26,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.84755
+    },
+    "mass": {
+     "full": 50,
+     "frequency": 30,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.786325
+    },
+    "ink_squared": {
+     "full": 51,
+     "frequency": 29,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.768925
+    },
+    "edge": {
+     "full": 49,
+     "frequency": 28,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.8349
+    },
+    "abs_first": {
+     "full": 45,
+     "frequency": 27,
+     "clean_accuracy": 0.921225,
+     "mixed_accuracy": 0.82795
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 27,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 27,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 28,
+      "frequency": 27
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 26
+     }
+    }
+   ]
+  },
+  "powers_8143": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 51,
+     "frequency": 33,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.856025
+    },
+    "unit": {
+     "full": 52,
+     "frequency": 32,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.8738
+    },
+    "mass": {
+     "full": 52,
+     "frequency": 31,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.832375
+    },
+    "ink_squared": {
+     "full": 51,
+     "frequency": 30,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.818825
+    },
+    "edge": {
+     "full": 53,
+     "frequency": 34,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.86755
+    },
+    "abs_first": {
+     "full": 48,
+     "frequency": 33,
+     "clean_accuracy": 0.92405,
+     "mixed_accuracy": 0.85335
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 34,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 34,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 31,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    }
+   ]
+  },
+  "shuffled_8143": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 53,
+     "frequency": 33,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.7958
+    },
+    "unit": {
+     "full": 51,
+     "frequency": 33,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.84355
+    },
+    "mass": {
+     "full": 54,
+     "frequency": 34,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.755
+    },
+    "ink_squared": {
+     "full": 54,
+     "frequency": 35,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.7354
+    },
+    "edge": {
+     "full": 53,
+     "frequency": 36,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.818125
+    },
+    "abs_first": {
+     "full": 46,
+     "frequency": 32,
+     "clean_accuracy": 0.9183,
+     "mixed_accuracy": 0.83495
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 32,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 38,
+      "frequency": 33
+     }
+    }
+   ]
+  },
+  "powers_8144": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 51,
+     "frequency": 25,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.81085
+    },
+    "unit": {
+     "full": 48,
+     "frequency": 29,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.841875
+    },
+    "mass": {
+     "full": 48,
+     "frequency": 26,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.766525
+    },
+    "ink_squared": {
+     "full": 48,
+     "frequency": 26,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.746025
+    },
+    "edge": {
+     "full": 48,
+     "frequency": 28,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.8223
+    },
+    "abs_first": {
+     "full": 47,
+     "frequency": 28,
+     "clean_accuracy": 0.9245,
+     "mixed_accuracy": 0.828925
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 27,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 27,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 27
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 26,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 26,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 26,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 27
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 27
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    }
+   ]
+  },
+  "shuffled_8144": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 49,
+     "frequency": 25,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.77695
+    },
+    "unit": {
+     "full": 49,
+     "frequency": 26,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.8082
+    },
+    "mass": {
+     "full": 50,
+     "frequency": 25,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.7462
+    },
+    "ink_squared": {
+     "full": 49,
+     "frequency": 25,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.7307
+    },
+    "edge": {
+     "full": 51,
+     "frequency": 25,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.7913
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 28,
+     "clean_accuracy": 0.917325,
+     "mixed_accuracy": 0.7982
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 24,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 25,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 26,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 27,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 23,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 24,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 27,
+      "frequency": 25
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    }
+   ]
+  },
+  "powers_8145": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 52,
+     "frequency": 31,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.794925
+    },
+    "unit": {
+     "full": 50,
+     "frequency": 32,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.8131
+    },
+    "mass": {
+     "full": 50,
+     "frequency": 29,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.763
+    },
+    "ink_squared": {
+     "full": 50,
+     "frequency": 29,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.74755
+    },
+    "edge": {
+     "full": 50,
+     "frequency": 31,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.802975
+    },
+    "abs_first": {
+     "full": 47,
+     "frequency": 31,
+     "clean_accuracy": 0.92305,
+     "mixed_accuracy": 0.788325
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 30,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 31
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 32
+     }
+    }
+   ]
+  },
+  "shuffled_8145": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 52,
+     "frequency": 33,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.79695
+    },
+    "unit": {
+     "full": 51,
+     "frequency": 36,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.824875
+    },
+    "mass": {
+     "full": 49,
+     "frequency": 33,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.759725
+    },
+    "ink_squared": {
+     "full": 49,
+     "frequency": 33,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.741075
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 36,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.81195
+    },
+    "abs_first": {
+     "full": 49,
+     "frequency": 33,
+     "clean_accuracy": 0.9184,
+     "mixed_accuracy": 0.8051
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 33,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 34,
+      "frequency": 33
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 34
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    }
+   ]
+  },
+  "powers_8146": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 54,
+     "frequency": 31,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.828275
+    },
+    "unit": {
+     "full": 54,
+     "frequency": 33,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.854325
+    },
+    "mass": {
+     "full": 51,
+     "frequency": 30,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.791925
+    },
+    "ink_squared": {
+     "full": 50,
+     "frequency": 31,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.7733
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 32,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.844925
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 28,
+     "clean_accuracy": 0.925725,
+     "mixed_accuracy": 0.83125
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 32,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 31,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 32,
+      "frequency": 31
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    }
+   ]
+  },
+  "shuffled_8146": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 52,
+     "frequency": 29,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.792375
+    },
+    "unit": {
+     "full": 48,
+     "frequency": 31,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.824675
+    },
+    "mass": {
+     "full": 53,
+     "frequency": 28,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.759325
+    },
+    "ink_squared": {
+     "full": 53,
+     "frequency": 28,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.742275
+    },
+    "edge": {
+     "full": 51,
+     "frequency": 30,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.8078
+    },
+    "abs_first": {
+     "full": 48,
+     "frequency": 28,
+     "clean_accuracy": 0.919725,
+     "mixed_accuracy": 0.807275
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 29
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 31
+     }
+    }
+   ]
+  },
+  "powers_8147": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 51,
+     "frequency": 26,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.780325
+    },
+    "unit": {
+     "full": 51,
+     "frequency": 26,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.806525
+    },
+    "mass": {
+     "full": 52,
+     "frequency": 28,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.74885
+    },
+    "ink_squared": {
+     "full": 52,
+     "frequency": 27,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.735675
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 25,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.788075
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 27,
+     "clean_accuracy": 0.925025,
+     "mixed_accuracy": 0.79475
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 24,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 27,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 26,
+      "frequency": 26
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 25,
+      "frequency": 25
+     },
+     "matched": {
+      "full": 25,
+      "frequency": 26
+     }
+    }
+   ]
+  },
+  "shuffled_8147": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 51,
+     "frequency": 32,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.7625
+    },
+    "unit": {
+     "full": 49,
+     "frequency": 33,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.785425
+    },
+    "mass": {
+     "full": 48,
+     "frequency": 30,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.72385
+    },
+    "ink_squared": {
+     "full": 49,
+     "frequency": 30,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.70345
+    },
+    "edge": {
+     "full": 50,
+     "frequency": 33,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.78005
+    },
+    "abs_first": {
+     "full": 46,
+     "frequency": 32,
+     "clean_accuracy": 0.91425,
+     "mixed_accuracy": 0.756825
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 31,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 34,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 34,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 33
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 34,
+      "frequency": 33
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 33
+     }
+    }
+   ]
+  },
+  "powers_8148": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 50,
+     "frequency": 37,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.82475
+    },
+    "unit": {
+     "full": 50,
+     "frequency": 36,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.8446
+    },
+    "mass": {
+     "full": 49,
+     "frequency": 35,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.798175
+    },
+    "ink_squared": {
+     "full": 49,
+     "frequency": 35,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.7833
+    },
+    "edge": {
+     "full": 49,
+     "frequency": 35,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.83345
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 36,
+     "clean_accuracy": 0.9268,
+     "mixed_accuracy": 0.834
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 37,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 35,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 37,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 35,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 37,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 36,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 36,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 36,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 36,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 37,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 35,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 36,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 36,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 36
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 37,
+      "frequency": 37
+     },
+     "unit": {
+      "full": 35,
+      "frequency": 37
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 36
+     }
+    }
+   ]
+  },
+  "shuffled_8148": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 50,
+     "frequency": 28,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.786575
+    },
+    "unit": {
+     "full": 48,
+     "frequency": 32,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.8119
+    },
+    "mass": {
+     "full": 51,
+     "frequency": 30,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.754875
+    },
+    "ink_squared": {
+     "full": 50,
+     "frequency": 29,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.738225
+    },
+    "edge": {
+     "full": 50,
+     "frequency": 31,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.798575
+    },
+    "abs_first": {
+     "full": 49,
+     "frequency": 32,
+     "clean_accuracy": 0.916975,
+     "mixed_accuracy": 0.792925
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 29,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 29,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 30,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 32,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 29,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 30,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 30,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 33,
+      "frequency": 32
+     }
+    }
+   ]
+  },
+  "powers_8149": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 52,
+     "frequency": 29,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.79195
+    },
+    "unit": {
+     "full": 51,
+     "frequency": 31,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.83325
+    },
+    "mass": {
+     "full": 51,
+     "frequency": 27,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.7579
+    },
+    "ink_squared": {
+     "full": 51,
+     "frequency": 28,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.73895
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 31,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.812225
+    },
+    "abs_first": {
+     "full": 50,
+     "frequency": 30,
+     "clean_accuracy": 0.9243,
+     "mixed_accuracy": 0.823275
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 29,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 30,
+      "frequency": 29
+     },
+     "unit": {
+      "full": 29,
+      "frequency": 30
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 31
+     }
+    }
+   ]
+  },
+  "shuffled_8149": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 50,
+     "frequency": 35,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.822625
+    },
+    "unit": {
+     "full": 49,
+     "frequency": 40,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.854975
+    },
+    "mass": {
+     "full": 50,
+     "frequency": 35,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.7963
+    },
+    "ink_squared": {
+     "full": 50,
+     "frequency": 36,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.7811
+    },
+    "edge": {
+     "full": 49,
+     "frequency": 38,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.8402
+    },
+    "abs_first": {
+     "full": 49,
+     "frequency": 40,
+     "clean_accuracy": 0.9172,
+     "mixed_accuracy": 0.843325
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 35,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 35,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 35,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 36,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 35,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 35,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 36,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 36,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 36,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 36,
+      "frequency": 35
+     },
+     "unit": {
+      "full": 37,
+      "frequency": 36
+     },
+     "matched": {
+      "full": 39,
+      "frequency": 40
+     }
+    }
+   ]
+  },
+  "powers_8150": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 49,
+     "frequency": 28,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.8095
+    },
+    "unit": {
+     "full": 43,
+     "frequency": 29,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.82265
+    },
+    "mass": {
+     "full": 47,
+     "frequency": 30,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.785675
+    },
+    "ink_squared": {
+     "full": 46,
+     "frequency": 30,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.773725
+    },
+    "edge": {
+     "full": 46,
+     "frequency": 31,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.816075
+    },
+    "abs_first": {
+     "full": 42,
+     "frequency": 26,
+     "clean_accuracy": 0.926725,
+     "mixed_accuracy": 0.797875
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 31,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 28,
+      "frequency": 28
+     },
+     "unit": {
+      "full": 28,
+      "frequency": 28
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    }
+   ]
+  },
+  "shuffled_8150": {
+   "n": 54,
+   "scales": {
+    "raw": {
+     "full": 54,
+     "frequency": 32,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.8347
+    },
+    "unit": {
+     "full": 54,
+     "frequency": 34,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.8568
+    },
+    "mass": {
+     "full": 54,
+     "frequency": 32,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.802475
+    },
+    "ink_squared": {
+     "full": 54,
+     "frequency": 31,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.784775
+    },
+    "edge": {
+     "full": 54,
+     "frequency": 36,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.841825
+    },
+    "abs_first": {
+     "full": 51,
+     "frequency": 31,
+     "clean_accuracy": 0.91705,
+     "mixed_accuracy": 0.8436
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 34,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 35,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 31,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 37,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 32,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 32,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 33,
+      "frequency": 32
+     },
+     "unit": {
+      "full": 33,
+      "frequency": 32
+     },
+     "matched": {
+      "full": 36,
+      "frequency": 34
+     }
+    }
+   ]
+  },
+  "cranmer": {
+   "n": 57,
+   "scales": {
+    "raw": {
+     "full": 49,
+     "frequency": 26,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.7864
+    },
+    "unit": {
+     "full": 50,
+     "frequency": 29,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.81545
+    },
+    "mass": {
+     "full": 53,
+     "frequency": 28,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.7716
+    },
+    "ink_squared": {
+     "full": 52,
+     "frequency": 27,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.757975
+    },
+    "edge": {
+     "full": 52,
+     "frequency": 29,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.80405
+    },
+    "abs_first": {
+     "full": 47,
+     "frequency": 28,
+     "clean_accuracy": 0.945775,
+     "mixed_accuracy": 0.810275
+    }
+   },
+   "norm_null": [
+    {
+     "seed": 1258,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1259,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1260,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1261,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1262,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1263,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 29,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1264,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 30,
+      "frequency": 29
+     }
+    },
+    {
+     "seed": 1265,
+     "raw": {
+      "full": 26,
+      "frequency": 26
+     },
+     "unit": {
+      "full": 26,
+      "frequency": 26
+     },
+     "matched": {
+      "full": 28,
+      "frequency": 29
+     }
+    }
+   ]
+  }
+ }
+}

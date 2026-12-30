@@ -70,3 +70,18 @@ The three rounding columns count wrong character positions after rounding **the 
 The design is poorly conditioned and some scalar combinations lie close together. More observations help average out independent noise. These are results for this simple decoder and two keys. Other estimators could improve them. See [probe.json](probe.json) for raw digit-0 recovery, all noise levels and exact counts.
 
 Run from the repository root with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m collective.layout_fit.probe`.
+
+### Can we make recovery more stable?
+
+We tried a second decoder after seeing the sensitivity above. Estimate all still-unknown blocks, round only the coarsest ones to letters, subtract their predicted contribution, then solve for the rest. We fix ordinary slots first, followed by nonzero odd triples, the zero-frequency even pair, and finally the zero-frequency odd triple. Their approximate numbers of choices per axis rise from 93 to 897, 4,371 and 406,411. This ordering is a heuristic. Rounding a coarse estimate incorrectly can spoil later estimates.
+
+We kept the two keys and probe sets and drew **128 fresh noise samples** at each level. Both methods saw the same perturbations. Each cell gives exact recoveries for **one solve → four stages**, again observing just digit 1 minus digit 0.
+
+| Probe set | $10^{-6}$ | $10^{-5}$ | $10^{-4}$ |
+|---|---:|---:|---:|
+| Cranmer, 46 | 0 → 124 | 0 → 28 | 0 → 0 |
+| Cranmer, 4,096 | 10 → 128 | 1 → 126 | 0 → 32 |
+| Solstice, 43 | 0 → 58 | 0 → 5 | 0 → 0 |
+| Solstice, 4,096 | 31 → 127 | 3 → 50 | 0 → 2 |
+
+The staged decoder recovers both maps from Float32 gaps on the small selected sets. Float16 still loses both. Part of the apparent fragility of a single score gap comes from how we invert the measurements.

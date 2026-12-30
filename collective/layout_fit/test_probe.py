@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from collective.layout_fit.alphabet import ALL, PLAIN, coefficient, feature_rows, power
-from collective.layout_fit.probe import Decoder, canonical, design, multiplicity
+from collective.layout_fit.probe import Decoder, canonical, design, multiplicity, pack
 from seed import features, weights
 
 
@@ -33,21 +33,15 @@ class Tests(unittest.TestCase):
             rows[1, 9:12] = ord("k")
             rows[2, 4:6] = ord("r")
             rows[3, 1:3] = ord("y")
+            f = np.stack([features(i)[:d] for i in rng.normal(size=(72, 28, 28))])
             for j in (0, 1, 9):
                 w = np.array([[coefficient(a, j) / 2**63 for a in r] for r in rows])
-                u = np.stack(
-                    [w[:, 0], w[:, 1] + w[:, 2], 2 * w[:, 3] - w[:, 4] - w[:, 5]],
-                    axis=1,
+                packed = pack(w)
+                decoder = Decoder(j=j)
+                np.testing.assert_array_equal(decoder.decode(packed), canonical(rows))
+                np.testing.assert_array_equal(
+                    decoder.staged(design(f), f @ w.T), canonical(rows)
                 )
-                pieces = [u]
-                for k in range(6, 54, 6):
-                    pieces.extend(
-                        (w[:, k : k + 3], w[:, k + 3 : k + 5] - w[:, k + 5, None])
-                    )
-                packed = np.column_stack([*pieces, w[:, 54:]])
-                got = Decoder(j=j).decode(packed)
-                np.testing.assert_array_equal(got, canonical(rows))
-                f = np.stack([features(i)[:d] for i in rng.normal(size=(5, 28, 28))])
                 np.testing.assert_allclose(
                     design(f) @ packed.T, f @ w.T, atol=1e-11, rtol=0
                 )

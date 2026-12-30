@@ -1,0 +1,151 @@
+{
+  "mnist_rows": [
+    0,
+    1,
+    71
+  ],
+  "labels": [
+    5,
+    0,
+    7
+  ],
+  "ordinary_images": {
+    "max_score_feature_discrepancy": 1.0231815394945443e-12,
+    "arbitrary": {
+      "54": {
+        "rank": 43,
+        "terms": 648,
+        "independent_DC": 3,
+        "score_table_abs_bits": 89,
+        "recovered": 10
+      },
+      "57": {
+        "rank": 46,
+        "terms": 648,
+        "independent_DC": 3,
+        "score_table_abs_bits": 89,
+        "recovered": 10
+      }
+    },
+    "dc_intercept_zero": {
+      "54": {
+        "rank": 42,
+        "terms": 432,
+        "independent_DC": 2,
+        "recovered": 10
+      },
+      "57": {
+        "rank": 45,
+        "terms": 432,
+        "independent_DC": 2,
+        "recovered": 10
+      }
+    },
+    "two_images": {
+      "54": {
+        "dc_rows": [
+          [
+            -44913288,
+            22456644,
+            -5866364
+          ],
+          [
+            -61846004,
+            28555090,
+            -1453438
+          ]
+        ],
+        "primitive_null": [
+          301060741631,
+          664135026619,
+          237389985747
+        ],
+        "rank": 42,
+        "multiples_in_ordered_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "admissible_first_letters": 1
+      },
+      "57": {
+        "dc_rows": [
+          [
+            -44913288,
+            22456644,
+            -5866364
+          ],
+          [
+            -61846004,
+            28555090,
+            -1453438
+          ]
+        ],
+        "primitive_null": [
+          301060741631,
+          664135026619,
+          237389985747
+        ],
+        "rank": 45,
+        "multiples_in_ordered_differences": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "admissible_first_letters": 1
+      }
+    },
+    "precision": {
+      "54": [
+        {
+          "symbols": 93,
+          "maximum_row_l1": 2620154800,
+          "B": 48333325029101635469890002000,
+          "D": 669395448946772209041408,
+          "sufficient_fraction_bits": 10275,
+          "necessary_bits_per_score": 176
+        },
+        {
+          "symbols": 95,
+          "maximum_row_l1": 2620154800,
+          "B": 48333325029101635469890002000,
+          "D": 669395448946772209041408,
+          "sufficient_fraction_bits": 10275,
+          "necessary_bits_per_score": 177
+        }
+      ],
+      "57": [
+        {
+          "symbols": 93,
+          "maximum_row_l1": 2668637224,
+          "B": 49227667896702709204138316760,
+          "D": 669395448946772209041408,
+          "sufficient_fraction_bits": 10278,
+          "necessary_bits_per_score": 186
+        },
+        {
+          "symbols": 95,
+          "maximum_row_l1": 2668637224,
+          "B": 49227667896702709204138316760,
+          "D": 669395448946772209041408,
+          "sufficient_fraction_bits": 10278,
+          "necessary_bits_per_score": 187
+        }
+      ]
+    }
+  }
+}

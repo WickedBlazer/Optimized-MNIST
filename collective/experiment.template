@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a 9 become a 7?</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#152d36;font:17px/1.5 system-ui,sans-serif;margin:auto;padding:clamp(14px,4vw,54px);max-width:950px}
+header{border-top:5px solid #152d36}h1,h2{font:normal clamp(34px,6vw,61px)/1.03 Georgia,serif;letter-spacing:-.03em;margin:20px 0 14px}
+h2{font-size:clamp(25px,4vw,35px)}small,.rubric,footer{font-size:13px;line-height:1.5;color:#465f67}
+.rubric{letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-top:16px}p{margin:10px 0 19px;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(310px,1.22fr);gap:30px;align-items:start;margin:26px 0}
+.controls{background:#102b36;color:white;padding:16px 20px;border-radius:5px}
+canvas{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:crosshair;outline-offset:4px}
+label,.facts{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px}
+input{width:100%;height:27px;accent-color:#ffcd63;margin:3px 0 10px}
+button{border:1px solid #d0dbda;border-radius:4px;color:white;font:inherit;background:none;padding:3px 10px;cursor:pointer}button:hover{background:#31515e}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:15px 0}
+.target{font-size:16px}td,th{padding:10px 4px;text-align:right;border-bottom:1px solid #bdc7c6}th{font-size:13px;font-weight:600;color:#465f67}
+td:first-child,th:first-child{text-align:left}.target td:nth-child(2){font-weight:700;font-size:20px}.target td:last-child{width:24%;font-weight:650}
+.positive{color:#006759}.negative{color:#a1321d}code{font-family:ui-monospace,monospace;white-space:pre;font-weight:bold}
+strong{font-weight:700} .cut{background:#e5eae3}.zoom{padding:17px 18px;background:white;border-left:3px solid #c46c18;margin-bottom:14px}
+#parts{display:grid;gap:7px;font:16px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+.row{display:grid;grid-template-columns:84px 1fr 80px;gap:12px;align-items:center}
+.measure{background:linear-gradient(90deg,#e4e8e4 49.7%,#738589 49.7%,#738589 50.3%,#e4e8e4 50.3%);height:20px;position:relative}
+.bar{position:absolute;height:100%;top:0}.row span{text-align:right;font-variant-numeric:tabular-nums}
+footer{margin-top:32px;border-top:1px solid #9daead;padding-top:14px}
+a{color:inherit;text-decoration-color:#08766b;text-underline-offset:3px}
+@media(max-width:660px){.cols{grid-template-columns:1fr;gap:16px;margin:15px 0}.controls{padding:10px 15px}canvas{max-width:255px;margin:auto}
+body{font-size:16px}.target{font-size:14px}td,th{padding:7px 3px}.row{grid-template-columns:70px 1fr 65px;gap:7px}#parts{font-size:14px}.zoom{padding:10px 12px}}
+</style></head>
+<body><header><div class="rubric">A live experiment · Solstice’s 147-byte classifier</div>
+<h1>When does a 9 become a 7?</h1>
+<p>Erasing part of this loop changes the winner. So does switching off one signal inside the model. Did the eraser work through that signal?</p></header>
+<section class="cols"><div class="controls">
+<canvas width="560" height="560" id="image" tabindex="0" aria-label="A handwritten nine. Tap or use the arrow keys to move a five pixel eraser."></canvas>
+<label>Amount erased <strong id="amount"></strong></label><input type="range" min="0" max="100" value="100" id="slider" aria-label="Amount erased">
+<div class="facts"><span>Tap or drag to move</span><button id="reset">Reset</button></div>
+</div><div>
+<div class="rubric">One edit · five ways to score it</div>
+<table class="target"><thead><tr><th>What changes</th><th>Winner</th><th>9 over 7</th></tr></thead><tbody id="scores"></tbody></table>
+<div class="zoom" id="verdict" aria-live="polite"></div>
+<small>Positive favors 9. Negative favors 7. All ten digits compete, so a different digit can still win. The numbers use the same scale throughout.</small>
+</div></section>
+<h2>Follow the two letters</h2>
+<p>The last two characters <code>v~</code> multiply measurements <i>M − T</i> and <i>M + T</i>. Their weight difference controls the signal <i>T</i>, which responds to diagonal stroke energy in alternating bands. Change the pixels and both measurements can move.</p>
+<p><strong>Only T</strong> copies the change in that one signal into the original computation. <strong>Everything except T</strong> holds that signal at its original value while the other measurements follow the edit. <strong>Disable T</strong> sets it to zero on the original image, regardless of the eraser.</p>
+<h2>Where the change comes from</h2>
+<p>Each six-letter group reads a different spatial frequency. Its bar shows how much the whole group changes the 9-over-7 gap. The last bar includes <i>T</i> and the other five coordinates at its frequency.</p>
+<div id="parts"></div>
+<p id="total"></p>
+<small>The first group begins with a space. The extra spaces in the first line are actual weights. Swap <code>v~</code> to <code>~v</code> and the sign of <i>T</i> reverses. The repeated <code>ff</code> elsewhere removes a different contrast entirely.</small>
+<footer>MNIST training example 3770, selected for this demonstration. All scores are computed locally from the pixels and the original weight string. Internal substitutions need not correspond to an image. Data by LeCun, Cortes and Burges, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://github.com/WickedBlazer/Optimized-MNIST/tree/main/collective">Study and code</a>.</footer>
+<script>
+__ENGINE__
+const $=id=>document.getElementById(id);
+const canvas=$('image'), ctx=canvas.getContext('2d');
+let row=14,col=9;
+const signed=x=>(x>=.0005?'+':'')+(Math.abs(x)<.0005?0:x).toFixed(3).replace('-','−');
+const hue=x=>x>=0?'positive':'negative';
+function render(){
+ const amount=+$('slider').value/100;
+ $('amount').textContent=Math.round(amount*100)+'%';
+ const {z,modes,blocks}=cut(row,col,amount);
+ ctx.fillStyle='#102b36';ctx.fillRect(0,0,560,560);
+ z.forEach((v,p)=>{if(v>0){ctx.fillStyle='rgba(255,253,239,'+v+')';ctx.fillRect((p%28)*20,Math.floor(p/28)*20,20,20);}});
+ ctx.lineWidth=4;ctx.strokeStyle='#ffcd63';ctx.strokeRect((col-2)*20,(row-2)*20,100,100);
+ const labels=['Original','Erase pixels','Only T','Everything except T','Disable T'];
+ $('scores').innerHTML=modes.map((s,i)=>'<tr class="'+(i===1?'cut':'')+'"><td>'+labels[i]+'</td><td>'+winner(s)+'</td><td class="'+hue(gap(s))+'">'+signed(gap(s))+'</td></tr>').join('');
+ const delta=gap(modes[1])-gap(modes[0]),t=gap(modes[2])-gap(modes[0]);
+ const rest=delta-t;
+ const msg=Math.abs(delta)<.0005?'The eraser has essentially no net effect on this gap.':t*delta<0?'The signal pushes against the net change.':'The signal and the net change point the same way.';
+ $('verdict').textContent='T contributes '+signed(t)+'. The others contribute '+signed(rest)+'. '+msg;
+ const limit=Math.max(.001,...blocks.map(Math.abs));
+ $('parts').replaceChildren();
+ blocks.forEach((v,i)=>{
+  const r=document.createElement('div');r.className='row';
+  const size=Math.abs(v)/limit*49;
+  r.innerHTML='<code></code><div class="measure"><div class="bar" style="left:'+(v<0?50-size:50)+'%;width:'+size+'%;background:'+(v<0?'#b84b2e':'#0b776b')+'"></div></div><span class="'+hue(v)+'">'+signed(v)+'</span>';
+  r.firstElementChild.textContent=key.slice(6*i,6*i+6);
+  $('parts').appendChild(r);
+ });
+ $('total').textContent='All nine groups together change the gap by '+signed(delta)+'.';
+}
+function clamp(n){return Math.min(25,Math.max(2,n));}
+function move(e){
+ const b=canvas.getBoundingClientRect();
+ col=clamp(Math.floor((e.clientX-b.left)*28/b.width));
+ row=clamp(Math.floor((e.clientY-b.top)*28/b.height));
+ render();
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move(e);};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))move(e);};
+canvas.onkeydown=e=>{
+ const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d)return;
+ e.preventDefault();row=clamp(row+d[0]);col=clamp(col+d[1]);render();
+};
+$('slider').oninput=render;
+$('reset').onclick=()=>{row=14;col=9;$('slider').value=100;render();};
+render();
+</script></body></html>

@@ -1,0 +1,15 @@
+DC equality for arbitrary-border controls 0.0
+key b'+0GZe1hI-YUmra./_J&UyWxx=xq3f+2_e|#p&fw&0 &SsG-R.b%]Ho@9P'
+bar levels 117 213 max error 4.884981308350689e-15
+bar levels 1 255 max error 4.9960036108132044e-15
+bar levels 72 14 max error 7.077671781985373e-16
+slot2 5511 9825 between 12884 slot23 7850
+single 0 0
+unequal 48 b'NC' 0.29558383347754447 5869
+key b' u (:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~'
+bar levels 117 213 max error 5.551115123125783e-15
+bar levels 1 255 max error 6.106226635438361e-15
+bar levels 72 14 max error 7.216449660063518e-16
+slot2 7728 46 between 7684 slot23 8747
+single 0 0
+unequal 40 b'+z' 0.19794680869424464 7734

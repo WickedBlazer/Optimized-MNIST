@@ -1,0 +1,103 @@
+{
+  "det_mod_757": 338,
+  "cases": {
+    "Cranmer": {
+      "height": 266529472872283006213390,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 4.884981308350689e-15
+    },
+    "Solstice": {
+      "height": 106929135605374564315075,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 4.440892098500626e-15
+    },
+    "8141": {
+      "height": 256664198355430728700043,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 3.552713678800501e-15
+    },
+    "8142": {
+      "height": 233134577783929369437777,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 3.1086244689504383e-15
+    },
+    "8143": {
+      "height": 202061673309432378452749,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 5.329070518200751e-15
+    },
+    "8144": {
+      "height": 107677427731406724881783,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 2.6645352591003757e-15
+    },
+    "8145": {
+      "height": 252789741723243588981269,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 2,
+      "bar_error": 4.773959005888173e-15
+    },
+    "8146": {
+      "height": 125186241669303619763351,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 1.9984014443252818e-15
+    },
+    "8147": {
+      "height": 143386265168511644485896,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 2.6645352591003757e-15
+    },
+    "8148": {
+      "height": 64726511619379677265321,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 2.6645352591003757e-15
+    },
+    "8149": {
+      "height": 139813171119493321525966,
+      "gcd_X": 4,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 1.4432899320127035e-15
+    },
+    "8150": {
+      "height": 149870209840358570930993,
+      "gcd_X": 2,
+      "gcd_3X_plus_Y": 2,
+      "equivalent_strings": 4,
+      "bar_error": 5.329070518200751e-15
+    }
+  },
+  "edits": {
+    "Cranmer": [
+      5511,
+      9825,
+      12884,
+      7850
+    ],
+    "Solstice": [
+      7728,
+      46,
+      7684,
+      8747
+    ]
+  }
+}

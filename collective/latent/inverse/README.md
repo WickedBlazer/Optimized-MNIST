@@ -1,6 +1,6 @@
 # Which letter did the work?
 
-Nineteen placements of a three-pixel stroke determine Solstice's entire score function, including the effect of breaking **ff** at positions 23 and 24. But even all possible input images cannot tell us what happens if we zero position 2.
+In the ideal real-arithmetic model, nineteen placements of a three-pixel stroke determine Solstice’s entire score function, including the effect of breaking **ff** at positions 23 and 24. But even all possible input images cannot tell us what happens if we zero position 2.
 
 Take the first three letters in [Solstice's program](../../../golf/entries/solstice147.py). Here `·` stands for the space byte and `@` has a zero power column.
 
@@ -11,7 +11,11 @@ Take the first three letters in [Solstice's program](../../../golf/entries/solst
 
 The two strings give the **same ten scores on every image**, including images with ink at the edge. After the edit they disagree on 7,684 winners. Their different answers are both consistent with every possible observation of the original classifier. Seeing the source settles which experiment the programmer actually performed.
 
+**A floating-point caveat.** The equalities use exact sums after the prescribed signed integer wraparound. In literal NumPy the order of additions can move a near-tie by a few units of floating-point precision. In this environment an interpolation of training rows 0 and 1 at a deliberately chosen fraction 0.3713576670342844 makes Solstice and its swapped spelling return different winners. The 5-versus-3 gap is within $2\times10^{-13}$ of zero after dividing the literal scores by $2^{63}$. See [the exact command sequence](roundoff.py) and [machine-dependent observations](roundoff.json). This is a stress test on real-valued arrays. It gives no frequency estimate for byte images.
+
 ## What the stroke tells us
+
+The constructive numerical decoder uses all nine gaps. A [second proof](BAR_SCALAR.md) certifies uniqueness for these same targets from **only the exact digit 1 minus digit 0 gap** at each of the 19 positions. It uses irrationality of the Fourier cosines and the finite table of possible coefficients. Its precision assumption is stronger than ordinary numerical access.
 
 Assume the architecture, key length (54 or 57), printable alphabet and signed power table are known. Present the **same** horizontal bar $[A,B,A]$ on black at [19 specified locations](bar.py). Its center coordinates are known. The two positive brightness levels are hidden. Observe nine real score differences against digit 9 at each location, in the units of [the latent model](../model.py). The experiment uses $A=117/255$, $B=213/255$.
 
@@ -127,4 +131,3 @@ python -m unittest -v collective.latent.inverse.test_inverse
 ~~~
 
 The observations use the literal raw FFT score multiplied by $9072/(255^2\sqrt3\,2^{63})$ when the power columns are unscaled integers. Smaller scores win. All locations are zero-based pixel centers. Letter positions in prose start at one. No MNIST examples enter the proof or inversion. Training rows 0–39,999 are used only to count changed predictions. The programs themselves have earlier training histories.
-
