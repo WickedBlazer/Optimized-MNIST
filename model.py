@@ -39,3 +39,48 @@ def maps(a):
 
 def score(m, kernel=K):
     return m.reshape(len(m),-1) @ kernel.reshape(len(kernel),-1).T
+
+
+def moments(a):
+    """Return Z (exact), V (edge), trace, cross, ink and scores."""
+    exact, approx, t = maps(a)
+    phase = H*np.exp(1j*PHASE)
+    def project(q):
+        return (q*phase).sum(axis=(-2,-1))
+    z = project(exact[:,1]+exact[:,3]-2*exact[:,2])
+    np.testing.assert_allclose(z.imag,t,atol=2e-13)
+    trace = approx[:,1]+approx[:,3]
+    cross = -2*approx[:,2]
+    v = project(trace+cross)
+    return dict(z=z, v=v, trace=project(trace).imag, cross=project(cross).imag,
+                ink=-project(a*a).imag, scores=score(exact), edge_scores=score(approx))
+
+
+def shift(a,dy,dx):
+    """Zero-fill integer shift in the original frame, no wraparound."""
+    b = np.roll(a,(dy,dx),axis=(1,2))
+    if dy > 0:
+        b[:,:dy] = 0
+    if dy < 0:
+        b[:,dy:] = 0
+    if dx > 0:
+        b[:,:,:dx] = 0
+    if dx < 0:
+        b[:,:,dx:] = 0
+    return b
+
+
+def mirror(a,width):
+    """Reflect the most energetic interior square of each image horizontally."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    y,x = derivatives(a)
+    # Summed areas on integer pixel units avoid ties broken by roundoff.
+    energy = np.rint((y*y+x*x)*(2*255)**2).astype(np.int64)
+    windows = sliding_window_view(energy[:,3:-3,3:-3],(width,width),axis=(1,2))
+    strength = windows.sum(axis=(-2,-1))
+    r,c = np.unravel_index(strength.reshape(len(a),-1).argmax(1),strength.shape[1:])
+    i,j = np.indices((width,width))
+    idx = np.arange(len(a))[:,None,None], r[:,None,None]+3+i, c[:,None,None]+3+j
+    b = a.copy()
+    b[idx] = a[idx][:,:,::-1]
+    return b,r+3,c+3
