@@ -1,0 +1,10 @@
+.venv*/
+data/
+__pycache__/
+.cache/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+.ipynb_checkpoints/
