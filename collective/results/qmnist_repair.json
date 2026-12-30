@@ -1,0 +1,1124 @@
+{
+ "cranmer": {
+  "keys": [
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46224,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 47024,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46436,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46491,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46830,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 44875,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46342,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46512,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 46557,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47148,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47002,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 45024,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47045,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 46596,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44679,
+    "retrieved": 9,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 43552,
+    "retrieved": 3,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44179,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 42358,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44631,
+    "retrieved": 7,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44611,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45818,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45303,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 46723,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 44900,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45105,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 46222,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 42527,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 44668,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45979,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46092,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 44587,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45202,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46606,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45228,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45497,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46410,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45945,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42148,
+    "retrieved": 3,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 43033,
+    "retrieved": 1,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 41849,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 40967,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 41871,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 43648,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 45531,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46780,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47024,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46436,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47148,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46935,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 45691,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46329,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46891,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46549,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46224,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47148,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46935,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46982,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 45284,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47045,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46596,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47099,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 45819,
+    "retrieved": 9,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 44068,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 44242,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43030,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43879,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43998,
+    "retrieved": 3,
+    "hidden": 27
+   }
+  ],
+  "mean": {
+   "frequency": {
+    "dispersed": {
+     "total_hits": 20,
+     "total_hidden": 54,
+     "accuracy": 0.9170355555555556
+    },
+    "frequency": {
+     "total_hits": 8,
+     "total_hidden": 54,
+     "accuracy": 0.904988888888889
+    },
+    "half": {
+     "total_hits": 20,
+     "total_hidden": 162,
+     "accuracy": 0.8450533333333333
+    }
+   },
+   "full": {
+    "dispersed": {
+     "total_hits": 39,
+     "total_hidden": 54,
+     "accuracy": 0.93482
+    },
+    "frequency": {
+     "total_hits": 22,
+     "total_hidden": 54,
+     "accuracy": 0.9285177777777778
+    },
+    "half": {
+     "total_hits": 32,
+     "total_hidden": 162,
+     "accuracy": 0.8800333333333333
+    }
+   },
+   "pc6": {
+    "dispersed": {
+     "total_hits": 31,
+     "total_hidden": 54,
+     "accuracy": 0.9330266666666667
+    },
+    "frequency": {
+     "total_hits": 28,
+     "total_hidden": 54,
+     "accuracy": 0.9305888888888889
+    },
+    "half": {
+     "total_hits": 26,
+     "total_hidden": 162,
+     "accuracy": 0.8834533333333333
+    }
+   }
+  }
+ },
+ "solstice": {
+  "keys": [
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 47120,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46889,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46887,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 45683,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46807,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 47051,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 42951,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46144,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "full",
+    "correct": 46600,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47138,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47181,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 45962,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47239,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 46931,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 45392,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 44741,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47120,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "full",
+    "correct": 47182,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44959,
+    "retrieved": 6,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 43553,
+    "retrieved": 1,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 43434,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 43464,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 44367,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "full",
+    "correct": 42771,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 46651,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45209,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 46505,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 44713,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45697,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45712,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 40725,
+    "retrieved": 0,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 46415,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "frequency",
+    "correct": 45514,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46193,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46100,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 44356,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45292,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 46986,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45460,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 44476,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45371,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "frequency",
+    "correct": 45574,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42296,
+    "retrieved": 7,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42744,
+    "retrieved": 1,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42626,
+    "retrieved": 3,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42287,
+    "retrieved": 6,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 42462,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "frequency",
+    "correct": 41662,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47054,
+    "retrieved": 2,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47239,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46768,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 45844,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46807,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47051,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 42723,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 46208,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "frequency",
+    "model": "pc6",
+    "correct": 47117,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46687,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47040,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 45962,
+    "retrieved": 3,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47239,
+    "retrieved": 6,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46971,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 45711,
+    "retrieved": 1,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 46905,
+    "retrieved": 4,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47120,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "dispersed",
+    "model": "pc6",
+    "correct": 47175,
+    "retrieved": 5,
+    "hidden": 6
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 44443,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 42609,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43630,
+    "retrieved": 4,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 41528,
+    "retrieved": 5,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43941,
+    "retrieved": 2,
+    "hidden": 27
+   },
+   {
+    "kind": "half",
+    "model": "pc6",
+    "correct": 43443,
+    "retrieved": 4,
+    "hidden": 27
+   }
+  ],
+  "mean": {
+   "frequency": {
+    "dispersed": {
+     "total_hits": 18,
+     "total_hidden": 54,
+     "accuracy": 0.9106844444444444
+    },
+    "frequency": {
+     "total_hits": 15,
+     "total_hidden": 54,
+     "accuracy": 0.9047577777777778
+    },
+    "half": {
+     "total_hits": 24,
+     "total_hidden": 162,
+     "accuracy": 0.8469233333333333
+    }
+   },
+   "full": {
+    "dispersed": {
+     "total_hits": 32,
+     "total_hidden": 54,
+     "accuracy": 0.9308577777777778
+    },
+    "frequency": {
+     "total_hits": 22,
+     "total_hidden": 54,
+     "accuracy": 0.9247377777777778
+    },
+    "half": {
+     "total_hits": 24,
+     "total_hidden": 162,
+     "accuracy": 0.87516
+    }
+   },
+   "pc6": {
+    "dispersed": {
+     "total_hits": 33,
+     "total_hidden": 54,
+     "accuracy": 0.9351333333333333
+    },
+    "frequency": {
+     "total_hits": 26,
+     "total_hidden": 54,
+     "accuracy": 0.9262466666666667
+    },
+    "half": {
+     "total_hits": 21,
+     "total_hidden": 162,
+     "accuracy": 0.8653133333333333
+    }
+   }
+  }
+ }
+}

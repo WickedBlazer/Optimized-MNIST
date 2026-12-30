@@ -1,5 +1,15 @@
 # Inside a 147-byte MNIST classifier
 
+## Part VII · Can you read the letters from three pixels?
+
+[Four-page note](collective/reading.pdf) · [Worked example](collective/GUIDE.md) · [Both research questions and results](collective/README.md) · [Notebook](collective.ipynb) · [Offline stroke experiment](collective/experiment.html)
+
+Move a three-pixel bar to 19 positions and record nine normalized score gaps to two decimals at each one. For both published classifiers those observations determine the entire score function. They still leave two ways to predict what happens if you erase the second weight. We give an integer proof, test physical edits on 50,000 additional QMNIST digits, and refit 190 strings to quantify what a third direction buys.
+
+![One function, two outcomes when slot 2 is erased](collective/twins.png)
+
+Run `bash reproduce-collective.sh check` to test the saved results and execute the notebook, or select [full reproduction](collective/README.md#reproduce).
+
 ## Part VI · What does the third character buy?
 
 [Four-page note](redundancy/third.pdf) · [Worked example and proof](redundancy/README.md) · [Notebook](redundancy.ipynb) · [Two handwritten digits](redundancy/digits.png)

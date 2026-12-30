@@ -145,7 +145,7 @@ def nine_tex(record):
     return (
         "We chose the cut from 743 development 9s and selected this example to show a sign reversal. "
         f"Of the {n['correct']:,} QMNIST 9s Solstice recognized correctly, {switches:,} switched to 7 after the cut. "
-        f"Of those switches, {against:,} showed this reversal, {frozen:,} survived freezing $T$, "
+        f"In {against:,} switches the change in $T$ favored 9. Of all switches, {frozen:,} survived freezing $T$, "
         f"and changing $T$ alone reproduced {alone:,}.\n"
     )
 
@@ -181,7 +181,7 @@ def primary(records):
     return [
         "## Turning a stroke",
         (
-            "Rotate each image’s highest-energy 5 × 5 square of gradients 90° counterclockwise. "
+            "Rotate each image’s 5 × 5 pixel patch with highest summed gradient energy 90° counterclockwise. "
             "The original gap is the runner-up’s score minus the winner’s score. "
             "A switch counts as a hit only if the forecast identifies the new winner among all ten digits."
         ),
@@ -513,15 +513,17 @@ def render(mnist, qmnist):
     source = [(label, d["models"]["solstice"]) for label, d in records]
     q = source[-1][1]["quarter"]
     t = q["methods"]["transport"]
-    edge = q["methods"]["edge"]
+    scalar = q["methods"]["scalar"]
+    two = q["methods"]["two_plus_scalar"]
     border = max(max(d["fft_border_check"]["max_abs"].values()) for _, d in records)
     scores = max(max(d["fft_check"]["max_abs"].values()) for _, d in records)
     parts = [
         "# Predicting how a stroke edit changes a classifier’s decision",
         (
             f"On the additional QMNIST images, Solstice switched digits on **{q['switches']:,}** quarter-turns. "
-            f"Tracking local stroke directions predicted the exact replacement digit in **{t['exact_switched_hits']:,}** "
-            f"of these cases. Edge energy alone identified **{edge['exact_switched_hits']:,}**. "
+            f"Using ink, edge energy and interactions across the patch boundary predicted **{scalar['exact_switched_hits']:,}** "
+            f"replacement digits correctly. Adding two orientation measurements raised this to **{two['exact_switched_hits']:,}**. "
+            f"Tracking the full spatial pattern of orientations gave **{t['exact_switched_hits']:,}**. "
             "The target is the classifier’s decision after the edit. We have no human labels for the altered drawings."
         ),
         "[Protocol](LOCK.md) · [Derivation and limits](README.md) · [MNIST data](mnist.json) · [QMNIST data](qmnist.json)",
@@ -544,7 +546,7 @@ def render(mnist, qmnist):
             "also showed alternating responses in untrained keys."
         ),
         (
-            f"Across the four Fourier keys, all ten uncentered scores matched the inverse FFT to within {scores:.3g} "
+            f"Across the four Fourier keys and ten uncentered scores, maximum absolute differences from the inverse FFT were approximately {scores:.3g} "
             f"on clean and quarter-turned images and {border:.3g} on the separate border checks. "
             "Reproduce with `python -m collective.strokes.audit` followed by `python -m collective.strokes.report`."
         ),

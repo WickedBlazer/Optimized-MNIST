@@ -36,7 +36,7 @@ def rho(r):
     return f"{r['point']:.3f} {rng(r['paired_interval'])}"
 
 
-def sections(split, data, rows):
+def sections(split, data, rows, pred):
     p = []
     a = p.append
     name = "Validation" if split == "validation" else "Additional QMNIST"
@@ -76,7 +76,41 @@ def sections(split, data, rows):
         f"[All 171 comparisons]({split}_pairs.csv) give signed error differences A minus B, paired intervals and each inversion. "
         f"[Raw results]({split}.json) include all seed counts, bootstrap first-place frequencies, teacher discrepancies and scale checks.\n"
     )
-    a("### What did the third direction buy?\n")
+    a("### Where did the two predictions disagree?\n")
+    a(
+        "The following breakdown is a secondary diagnostic. It counts exact pairwise orderings. Spearman instead penalizes large differences in rank more heavily.\n"
+    )
+    a("| Pairs | D correct | Margins correct | Disagreements | Margins win | D wins |")
+    a("|---|---:|---:|---:|---:|---:|")
+    for family, subset in [
+        ("Across families", cross),
+        ("Inside a family", [r for r in rows if r["minimum_width"] == "forecast_tie"]),
+    ]:
+        opposed = [r for r in subset if int(r["predictors_disagree"])]
+        totals = [
+            sum(r[method] == "agrees" for r in subset)
+            for method in ("expected_squared_gap", "margin")
+        ]
+        wins = [
+            sum(r[method] == "agrees" for r in opposed)
+            for method in ("margin", "expected_squared_gap")
+        ]
+        a(
+            f"| {family} | {totals[0]}/{len(subset)} | {totals[1]}/{len(subset)} | {len(opposed)} | {wins[0]} | {wins[1]} |"
+        )
+    z = np.array([r["key_error"] for r in data["layouts"].values()])
+    a("\n### Did the predicted error rates match?\n")
+    a(
+        f"The observed error averaged {100 * z.mean():.3f}%. The same set of forecasts is applied on both splits. The margin calculation uses the validation labels. The error rates on the two samples differ.\n"
+    )
+    a("| Predictor | Mean forecast | Mean absolute error, points | Overestimates |")
+    a("|---|---:|---:|---:|")
+    for field in ("scalar_noise", "image_noise", "margin"):
+        values = np.array([r[field] for r in pred.values()])
+        a(
+            f"| {METHODS[field]} | {100 * values.mean():.3f}% | {100 * np.abs(values - z).mean():.3f} | {sum(values > z)}/19 |"
+        )
+    a("\n### What did the third direction buy?\n")
     a(
         "Mean **repeat minus triangle error**, in percentage points. Positive favors the triangle. Only the last two comparisons hold angle fixed.\n"
     )
@@ -287,7 +321,7 @@ def render(root=HERE):
         ]
     )
     for split, data in [("qmnist", q), ("validation", val)]:
-        p.extend(sections(split, data, csv_rows(root / (split + "_pairs.csv"))))
+        p.extend(sections(split, data, csv_rows(root / (split + "_pairs.csv")), pred))
     (root / "RESULTS.md").write_text("\n".join(p))
     plot(pred, sizes, q["layouts"], root)
 
