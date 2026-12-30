@@ -1,0 +1,140 @@
+{
+  "seeds": [
+    6301,
+    6302,
+    6303,
+    6304,
+    6305,
+    6306,
+    6307,
+    6308,
+    6309,
+    6310
+  ],
+  "starts": 24,
+  "steps": 70,
+  "target": 0.22,
+  "jitter": 0.015,
+  "fits": [
+    {
+      "kind": "full",
+      "seed": 6301,
+      "key": "'>kx&?oE?YMSra</_Z-?tIqqvzrd4KHqoqRsExU;_7A-fGW1Q-|R;6",
+      "loss": 0.7321323037849936
+    },
+    {
+      "kind": "frequency",
+      "seed": 6301,
+      "key": "iiit&&ud*?y-@a$o_Q&FnOXXSGRMbm@qjfas fO&ZtA_AG}]2$WR;A",
+      "loss": 0.4815859102350936
+    },
+    {
+      "kind": "full",
+      "seed": 6302,
+      "key": "QQf5K&hd&9M-+a%%_ZA.uKgk=5rc^}2qofSs&6w;Zz--Z8Ods)%q!k",
+      "loss": 0.80888420909132
+    },
+    {
+      "kind": "frequency",
+      "seed": 6302,
+      "key": "vZ[t&Yudb?z-@a$o_QKFnI<<mGjyf]sqMn-s fO&^2`_dGOM2$lq;A",
+      "loss": 0.46082175576991086
+    },
+    {
+      "kind": "full",
+      "seed": 6303,
+      "key": "''kxs?hISYy}r|y/_ZSFIO11SGrcb}sgea#H=6I;0p bMfORg-B];A",
+      "loss": 0.7812523237956208
+    },
+    {
+      "kind": "frequency",
+      "seed": 6303,
+      "key": "999t&&ud*?z-@a$o_QZFnIffmGR3xFbqjfao fO&tt`_dG}]2$l0;A",
+      "loss": 0.4366077411236801
+    },
+    {
+      "kind": "full",
+      "seed": 6304,
+      "key": "&*2J?&hI-YM-ra<%[Z[MbO&Avz{3fTH?ot#DEfI&ZzA_.fORs-Lq;'",
+      "loss": 0.7322258429344394
+    },
+    {
+      "kind": "frequency",
+      "seed": 6304,
+      "key": "iii(B]ud*?z-@aE'_ZZFnIffmGRr^[@qjfao@fO&Zt`_d8O;,$lS;F",
+      "loss": 0.4905490613628299
+    },
+    {
+      "kind": "full",
+      "seed": 6305,
+      "key": "7oM5[]h$-9M-ra$F_Z27JwMM[xqdb}sgy|#D:6I;Z4[=i8-E,WxR;o",
+      "loss": 0.7681602191784311
+    },
+    {
+      "kind": "frequency",
+      "seed": 6305,
+      "key": "@`vt&Aud*Vy-@a$o_Zj&,I||SGEd4W@qyfas fO&Zt`b|G}]2$bq;A",
+      "loss": 0.48194278773078814
+    },
+    {
+      "kind": "full",
+      "seed": 6306,
+      "key": "QZ65e]h-F9MOra$3_ZK;0I?/nG%dbKsqo0mHEeO&TpP}Mf-1QW|R;A",
+      "loss": 0.7649622396216458
+    },
+    {
+      "kind": "frequency",
+      "seed": 6306,
+      "key": "s2stA&ud*?y-@a$o_ZgFnOXXSGEMb}@qyfas@fO&Zt`td8O12$lq;A",
+      "loss": 0.4502115057931152
+    },
+    {
+      "kind": "full",
+      "seed": 6307,
+      "key": "-2-x??hI,YdWraz/_Z_7(KQQ=5q3f}HRou#s@fwFgs&-|bOR&W%q;6",
+      "loss": 0.774983131685669
+    },
+    {
+      "kind": "frequency",
+      "seed": 6307,
+      "key": "VVVtY&udb?z- a$o_ZgFnOBBS5 3xTbqjfas fO&^2WWW8}Rs$l=;A",
+      "loss": 0.4908447787026719
+    },
+    {
+      "kind": "full",
+      "seed": 6308,
+      "key": "'*)5'rBE*YM-ra</_Z-F<IR#vGc<kCHqo|R7 fw&}sA_k^Or2W%q;~",
+      "loss": 0.7471023075514486
+    },
+    {
+      "kind": "frequency",
+      "seed": 6308,
+      "key": "cc9t&&ud*?y-@a$o_QKFnOFFSGE3xF@qyfas@fO&Zt _d8}12$lR;A",
+      "loss": 0.45324540189095475
+    },
+    {
+      "kind": "full",
+      "seed": 6309,
+      "key": "-WkJ&&hE,YM-ra<'qgS3nIV|vogdV&HVo|WDNfw[^4&-YfOR&W%q;A",
+      "loss": 0.7936728696446048
+    },
+    {
+      "kind": "frequency",
+      "seed": 6309,
+      "key": "&&&t&&ud*?y-@a$o_Z{1nOAASG&Mfmbqjfao fO&Zt`b|G}]2$WR;A",
+      "loss": 0.466900389960055
+    },
+    {
+      "kind": "full",
+      "seed": 6310,
+      "key": "$)s5F&PI?Yy-raE$_Z)7#2AxvGr3_SsgeQ?sE6O[gz,t,8Odsw/q;~",
+      "loss": 0.793958290097135
+    },
+    {
+      "kind": "frequency",
+      "seed": 6310,
+      "key": "///tY&tI_?z- a$o_g&FnIccS5 dbm`qyfas fO&Zt`2j8O;2$lR;F",
+      "loss": 0.4820269356717128
+    }
+  ]
+}
