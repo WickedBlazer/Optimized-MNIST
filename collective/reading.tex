@@ -25,7 +25,7 @@
 \begin{document}
 \setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
 \heading{Reading a classifier with three pixels}
-Can we infer what a weight does by watching a classifier? For a 147-byte digit recognizer, three illuminated pixels at a time can reveal the entire score function. Yet even seeing the scores for \emph{every} image leaves the effect of erasing one particular weight undecided.
+Can we infer what a weight does by watching a classifier? For a 147-byte digit recognizer, moving a three-pixel bar to 19 positions can reveal the entire score function. Yet even seeing the scores for \emph{every} image leaves the effect of erasing one particular weight undecided.
 
 \sub{Two spellings of a handwritten 7}
 In \sol's variant of \cra's program, a string of 54 characters supplies all the weights. Each character picks ten numbers. Multiply those by one image measurement, sum across the string, and choose the digit with the \emph{lowest} score.
@@ -36,7 +36,7 @@ A dot stands for a space. The top two strings swap the second and third characte
 \[
         m\big(w(\ch{u})+w(\text{space})\big).
 \]
-Any observer can see the sum. Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
+The sum determines the contribution. Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
 
 \sub{How much is recoverable?}
 Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} pin down every letter past position 6. Only two pairs of interchangeable positions remain. This makes an edit at slot 23 predictable even while slot 2 stays ambiguous.
@@ -51,7 +51,7 @@ Place three pixels of brightness $[A,B,A]$ on black, with $A=117/255$ and $B=213
 \sub{Translation turns the scores into a short Fourier series}
 For byte $b$ the weights are $b^{11},\ldots,b^{20}$, each wrapped to signed 64 bits and divided by $2^{63}$. Subtract the last component from the others. Each of the 95 printable characters now names a known nine-vector. Write $a,b,c,d,e,f$ for six such vectors.
 
-Six consecutive slots read one frequency $(u,v)$, numbered $k=3u+v$. Solstice uses $k=0,\dots,8$. Cranmer adds the first three slots of $k=9$. Translating the bar to $(x_0,y_0)$ multiplies its complex coefficient $z_k$ by $e^{i\phi_k}$, where $\phi_k=2\pi(ux_0/54+vy_0/28)$. The observed vector is the sum of the real parts. Two blank layers protect the difference stencils. The chosen positions give rank 17 or 19 in the constant, cosine and sine columns. A linear solve separates the frequencies.
+Six consecutive slots read one frequency $(u,v)$, numbered $k=3u+v$. Solstice uses $k=0,\dots,8$. Cranmer adds the first three slots of $k=9$. Translating the bar to $(x_0,y_0)$ multiplies its complex coefficient $z_k$ by $e^{i\phi_k}$, where $\phi_k=2\pi(ux_0/54+vy_0/28)$. The observed vector is the sum of the real parts. Two blank layers protect the difference stencils. The chosen positions give rank 17 or 19 in the constant, cosine and sine columns. Solving this linear system separates the frequencies.
 
 \sub{A special equation fixes the brightnesses}
 At frequency $k=2$, direct evaluation of the gradient products gives
@@ -66,12 +66,18 @@ Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to s
 The key step is that one character selects an entire vector. A different character has to satisfy \emph{all} nine score gaps at once. Here is the calculation for one block.
 
 \sub{What three illuminated pixels measure}
-Write $I$ for the image. With NumPy's vertical and horizontal differences $D_y,D_x$, the four fields are $L=I(D_x-D_y)I$, $P=I(D_y+D_x)^2I$, $Q=I(D_y^2-D_x^2)I$ and $M=I(D_y-D_x)^2I$. At a horizontal phase increment $\psi=2\pi u/54$, their centered complex sums for the bar, before the common factor $2/\sqrt3$, are
+Write $I$ for the image. With NumPy's vertical and horizontal differences $D_y,D_x$, the four fields are $L=I(D_x-D_y)I$, $P=I(D_y+D_x)^2I$, $Q=I(D_y^2-D_x^2)I$ and $M=I(D_y-D_x)^2I$. Write $L_c,L_s$ for the cosine and sine sums of $L$, with half weight at the first and last columns, and likewise for the other fields. The six measurements come in two triples. For $\alpha=0,2\pi/3,4\pi/3$ they are, up to a common factor $2/\sqrt3$,
 \[
- L_c=-iAB\sin\psi,\qquad P_c=M_c=-B^2-\tfrac32 A^2\cos\psi,
- \qquad Q_c=-\tfrac12 A^2\cos\psi.
+  2L_c+P_c\cos\alpha-Q_s\sin\alpha,\qquad
+  Q_c\cos\alpha-M_s\sin\alpha.
 \]
-Here the subscript denotes centering on the bar. For example the two ends give $+AB/2$ and $-AB/2$ in $L$. They give $-3A^2/4$ each in $P$ and $M$, and the center gives $-B^2$. Substituting these sums in the three Fourier phases gives
+The second triple sums to zero. It reads two numbers along three axes. Each axis still has a separate letter, so the third axis gives a third choice of weight vector.
+
+For our bar, evaluate each sum relative to its center and use $\psi=2\pi u/54$. Then
+\[
+ L_c+iL_s=-iAB\sin\psi,\quad P_c=M_c=-B^2-\tfrac32 A^2\cos\psi,\quad Q_c=-\tfrac12 A^2\cos\psi.
+\]
+Here $P_s=Q_s=M_s=0$. For example, the two ends give $+AB/2$ and $-AB/2$ in $L$. They give $-3A^2/4$ each in $P$ and $M$, and the center gives $-B^2$. Substituting these sums in the three Fourier phases gives
 \begin{align*}
  -2\sqrt3\operatorname{Re}z_k &= R(2a-b-c)+S(2d-e-f),\\
  2\operatorname{Im}z_k &= R(f-e)+S(c-b)-U(a+b+c),\\
@@ -82,16 +88,20 @@ Use the second equation only at nonzero frequency. Set $d=e=f=0$ for the partial
 \sub{The finite check}
 List the $95\binom{96}{2}=433{,}200$ triples with an ordered first letter and unordered last two. Store $2a-b-c$. For every candidate in the first term, the first equation dictates the required value of the second. Look it up. Restore each possible ordering, then test the second equation. The \source{latent/inverse/exact.py}{certificate} rejects candidates by exact finite reduction. Every survivor is verified by an identity. A \source{latent/inverse/BAR_SCALAR.md}{second proof} needs only the exact digit-1 minus digit-0 gap at each position for these twelve targets.
 
-\textbf{Result.} Exactly the swaps $2\leftrightarrow3$ and $5\leftrightarrow6$ survive. At frequency zero both sine terms vanish. Their paired inputs are identical, including at the border. For a fixed overwrite the edited score function is determined exactly when every ambiguous pair with distinct letters is entirely overwritten or entirely spared. Touching just one member exposes an unknown vector times a feature that can be nonzero.
+\textbf{Result.} Exactly the swaps $2\leftrightarrow3$ and $5\leftrightarrow6$ survive. At zero frequency the sines vanish. Slots 2 and 3 both read $2L_c-P_c/2$, and 5 and 6 both read $-Q_c/2$, even for ink at the border. For a fixed overwrite the edited score function is determined exactly when every ambiguous pair with distinct letters is entirely overwritten or entirely spared. Touching just one member exposes an unknown vector times a feature that can be nonzero.
 
 \sub{A prediction we can check}
 Breaking the \ch{ff} at positions 23 and 24 by replacing letter 23 with \ch{@} changes 8,747 Solstice winners. Decoding from the bar predicted every edited winner on the 40,000 images. Keeping only the 19 original \emph{winning labels} leaves 40 unequal alternatives to \ch{ff}. One, \ch{+z}, disagrees with the original on 7,734 of the same images.
+
+\textbf{What if we can choose the digits?} With the other 52 characters known, three training examples chosen with knowledge of the answer suffice. Only \ch{ff} predicts 4, 3 and 5 on rows 34406, 23747 and 23546. Hide position 22 as well and \source{labels}{61 triples survive}. Even \ch{O8D} instead of \ch{-ff} gives all three answers with a larger minimum margin. What an experiment reveals depends on what else we know.
 \newpage
 
-\heading{When the pixels themselves change}
+\heading{What happens when we erase ink?}
 Knowing the function lets us separate two questions. What happens if we remove a signal from the computation? Does an edit to the handwriting work through that signal?
 \begin{center}\includegraphics[width=.86\linewidth]{strokes/nine.pdf}\end{center}
-Solstice's last two letters \ch{v\textasciitilde} measure two combinations of a shared component and a contrast $T=(f_{54}-f_{53})/2$. The latter responds to diagonal edges in alternating bands. Erasing part of the loop and setting $T$ to zero both produce 7. But transplanting only the erasure-induced change in $T$ \emph{helps 9} by 0.452. The other terms move the gap by $-12.209$.
+Solstice's last two letters \ch{v\textasciitilde} measure two combinations of a shared component and a contrast $T=(f_{54}-f_{53})/2$. The latter responds to diagonal edges in alternating bands. Erasing part of the loop and setting $T$ to zero both produce 7. Transplanting only the erasure-induced change in $T$ \emph{helps 9} by 0.452. The other terms move the gap by $-12.209$.
+
+The score is a signed sum of squared ink and squared differences of nearby pixels, since $2xy=x^2+y^2-(x-y)^2$. Near a stroke, retaining the orientation terms $g_y^2-g_x^2$ and $2g_xg_y$ of its local gradient predicts the new 9-over-7 gap as $-3.75$. Dropping both gives $+0.35$. The measured gap is $-3.93$.
 
 \input{nine-audit.tex}
 

@@ -8,8 +8,8 @@ from collective.margins import Moments
 from golf.features import basis
 
 
-def jacobian(x, d):
-    """Exact derivative of the normalized feature vector with respect to pixels."""
+def jacobian(x, d, *, freeze_norm=False):
+    """Differentiate normalized features. freeze_norm holds the denominator fixed."""
     a, b, c, e = basis(d).reshape(d, 4, 28, 28).transpose(1, 0, 2, 3)
     D = np.gradient(np.eye(28), axis=0)
     D2 = D @ D
@@ -22,6 +22,8 @@ def jacobian(x, d):
     length = np.linalg.norm(f, axis=1, keepdims=True)
     unit = (f / length)[:, :, None, None]
     h = forward + adjoint
+    if freeze_norm:
+        return h / length[:, :, None, None]
     return (h - unit * (h * unit).sum(1, keepdims=True)) / length[:, :, None, None]
 
 

@@ -57,6 +57,7 @@ def fields(a, b, w, scale="separate"):
         b = unit(b)
     elif scale == "common":
         size = (np.linalg.norm(a, axis=1) + np.linalg.norm(b, axis=1))[:, None] / 2
+        size = np.maximum(size, 1e-15)
         a = a / size
         b = b / size
     elif scale != "raw":
@@ -106,7 +107,9 @@ def matched(a, b, keys, scale):
     if scale == "separate":
         d = (unit(b) - unit(a)) / 2
     elif scale == "common":
-        d = (b - a) / (np.linalg.norm(a, axis=1) + np.linalg.norm(b, axis=1))[:, None]
+        d = (b - a) / np.maximum(
+            (np.linalg.norm(a, axis=1) + np.linalg.norm(b, axis=1))[:, None], 2e-15
+        )
     else:
         d = (b - a) / 2
     gram = d.T @ d

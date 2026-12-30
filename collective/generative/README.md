@@ -61,6 +61,8 @@ Every control lost at least 132 hits in each of the [eight draws](alignment.json
 
 Compared with the original signed model at 924.6 hits and 70.1% error reduction, **all 32 paired comparisons** lost at least 103 hits and at least 33 percentage points of error reduction. These [sign controls](polarity.json) act inside the proposed covariance model while all images stay fixed. They show why relative signs deserve attention even when every pairwise magnitude is available.
 
+**How much does the shared denominator matter?** [Two normalization controls](TANGENT.md) restricted variation to the plane tangent to the unit feature sphere. The best of these versions recovered 694 letters. Keeping signed motion and freezing only the denominator during differentiation recovered 908.25, compared with 924.625 for the usual derivative. The advantage of retaining gradient signs persisted even with the denominator frozen. All comparisons still supply measured means and within-frequency covariances.
+
 ## Method
 
 1. Compute the original features and divide every row by its norm. Use rows 0–19,999 to set the per-class means and the covariance of every six-feature block. Cranmer also has one three-feature block. Use rows 20,000–39,999 as a second estimate of the cross-frequency covariance, for checking predictions only. The keys themselves may have been fitted to those rows.
@@ -133,7 +135,7 @@ The full results include the [pilot](pilot.json), [eight-seed confirmation](conf
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
-python -m unittest collective.generative.test_generative collective.generative.test_donors
+python -m unittest collective.generative.test_generative collective.generative.test_donors collective.generative.test_tangent
 python -m collective.generative.study
 python -m collective.generative.confirm
 python -m collective.generative.white
@@ -142,6 +144,7 @@ python -m collective.generative.alignment
 python -m collective.generative.polarity
 python -m collective.generative.report
 python -m collective.generative.bridge
+python -m collective.generative.tangent
 ~~~
 
-The main runs took about 11 CPU minutes altogether here, using one BLAS thread. The confirmation and white-control runs took about three CPU minutes each. These are separate timings from the locked stroke audit and model fitting.
+The original runs through the bridge study took about 11 CPU minutes altogether here, using one BLAS thread. The confirmation and white-control runs took about three CPU minutes each. These are separate timings from the locked stroke audit and model fitting.

@@ -1,0 +1,1728 @@
+{
+  "n": 40000,
+  "closest": [
+    {
+      "letters": [
+        32,
+        96
+      ],
+      "distance": 0.022234764798058918
+    },
+    {
+      "letters": [
+        32,
+        64
+      ],
+      "distance": 0.11823103086819572
+    },
+    {
+      "letters": [
+        64,
+        96
+      ],
+      "distance": 0.12204140282668931
+    },
+    {
+      "letters": [
+        104,
+        119
+      ],
+      "distance": 0.7274605613859385
+    }
+  ],
+  "Solstice": {
+    "key_size": 54,
+    "slot": 23,
+    "target": "ff",
+    "correct": 37779,
+    "min_single": 1588,
+    "min_correct": 1695,
+    "has_two_correct": false,
+    "thresholds": {
+      "unique": {
+        "threshold": 0.05029561103310276,
+        "critical_row": 12544,
+        "higher_correct": 36198,
+        "witness": ",,",
+        "min_witness_margin_higher": 0.001849749757702912,
+        "disagreements_all": 286
+      },
+      "equal": {
+        "threshold": 0.054811043418617644,
+        "critical_row": 282,
+        "higher_correct": 35996,
+        "witness": " `",
+        "min_witness_margin_higher": 0.00022625246868268611,
+        "disagreements_all": 351
+      }
+    },
+    "free_previous": {
+      "strings": 18,
+      "pairs": 8,
+      "unequal_pairs": 3,
+      "best_unequal_triple": "OYt",
+      "best_unequal_margin": 0.008741545654114224
+    },
+    "bars": {
+      "n": 19,
+      "pairs": 91,
+      "unequal": 40
+    },
+    "three_free_previous": {
+      "strings": 61,
+      "pairs": 38,
+      "unequal_pairs": 23,
+      "best_unequal_triple": "O8D",
+      "best_unequal_margin": 0.03049272817497861
+    },
+    "short": [
+      {
+        "row": 9098,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.0005337026277452694,
+        "survivors": 1695,
+        "unequal": 1684
+      },
+      {
+        "row": 23434,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.036134240743814106,
+        "survivors": 15,
+        "unequal": 4
+      },
+      {
+        "row": 23747,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.01463767225835616,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "high": [
+      {
+        "row": 39926,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.07539018222655997,
+        "survivors": 2006,
+        "unequal": 1911
+      },
+      {
+        "row": 12544,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.05029561103310276,
+        "survivors": 199,
+        "unequal": 155
+      },
+      {
+        "row": 25281,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.05389060720631006,
+        "survivors": 39,
+        "unequal": 9
+      },
+      {
+        "row": 282,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.054811043418617644,
+        "survivors": 11,
+        "unequal": 1
+      },
+      {
+        "row": 28373,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.10967723715628341,
+        "survivors": 4,
+        "unequal": 0
+      },
+      {
+        "row": 37044,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.05399017322408417,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 8214,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.051021093450893784,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "adaptive": [
+      {
+        "row": 8678,
+        "observed": 8,
+        "digit": 1,
+        "margin": 0.03160638842082004,
+        "survivors": 1590,
+        "unequal": 1495
+      },
+      {
+        "row": 38080,
+        "observed": 9,
+        "digit": 2,
+        "margin": 0.020840887027212818,
+        "survivors": 384,
+        "unequal": 341
+      },
+      {
+        "row": 27122,
+        "observed": 3,
+        "digit": 2,
+        "margin": 0.02865776658666394,
+        "survivors": 65,
+        "unequal": 43
+      },
+      {
+        "row": 13703,
+        "observed": 2,
+        "digit": 3,
+        "margin": 0.040317838455172283,
+        "survivors": 16,
+        "unequal": 1
+      },
+      {
+        "row": 25954,
+        "observed": 6,
+        "digit": 5,
+        "margin": 0.003764308428512664,
+        "survivors": 3,
+        "unequal": 0
+      },
+      {
+        "row": 5188,
+        "observed": 9,
+        "digit": 5,
+        "margin": 0.00637192566674144,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "three": [
+      {
+        "row": 34406,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.014855364459727405,
+        "survivors": 2012,
+        "unequal": 2002
+      },
+      {
+        "row": 23747,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.01463767225835616,
+        "survivors": 743,
+        "unequal": 742
+      },
+      {
+        "row": 23546,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.03190268005476449,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "easy": [
+      {
+        "row": 22085,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.909168821486956,
+        "survivors": 8279,
+        "unequal": 8184
+      },
+      {
+        "row": 11008,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8752485258530915,
+        "survivors": 8279,
+        "unequal": 8184
+      },
+      {
+        "row": 6598,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8539072429639673,
+        "survivors": 8103,
+        "unequal": 8008
+      },
+      {
+        "row": 28377,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8457227744695408,
+        "survivors": 8103,
+        "unequal": 8008
+      },
+      {
+        "row": 11503,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.837767690080386,
+        "survivors": 8085,
+        "unequal": 7990
+      },
+      {
+        "row": 14274,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8335997446922033,
+        "survivors": 7695,
+        "unequal": 7600
+      },
+      {
+        "row": 25118,
+        "observed": 1,
+        "digit": 1,
+        "margin": 0.8240137548637954,
+        "survivors": 7346,
+        "unequal": 7251
+      },
+      {
+        "row": 25170,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8235362705422837,
+        "survivors": 7346,
+        "unequal": 7251
+      },
+      {
+        "row": 14031,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8141915593071202,
+        "survivors": 7346,
+        "unequal": 7251
+      },
+      {
+        "row": 14850,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.8095386304852331,
+        "survivors": 7346,
+        "unequal": 7251
+      },
+      {
+        "row": 20613,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.8021150953298506,
+        "survivors": 7242,
+        "unequal": 7147
+      },
+      {
+        "row": 14159,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8007447111761183,
+        "survivors": 7230,
+        "unequal": 7135
+      },
+      {
+        "row": 27335,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8004721719766871,
+        "survivors": 7230,
+        "unequal": 7135
+      },
+      {
+        "row": 4477,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.7944392542564005,
+        "survivors": 7230,
+        "unequal": 7135
+      },
+      {
+        "row": 27351,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7878362974647577,
+        "survivors": 7228,
+        "unequal": 7133
+      },
+      {
+        "row": 30253,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7795773388649561,
+        "survivors": 7228,
+        "unequal": 7133
+      },
+      {
+        "row": 25974,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.778479869032902,
+        "survivors": 7228,
+        "unequal": 7133
+      },
+      {
+        "row": 38236,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7782123618927131,
+        "survivors": 7184,
+        "unequal": 7089
+      },
+      {
+        "row": 22665,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.7765566756740778,
+        "survivors": 7184,
+        "unequal": 7089
+      }
+    ],
+    "hard": [
+      {
+        "row": 33956,
+        "observed": 8,
+        "digit": 8,
+        "margin": 2.0856650827294487e-05,
+        "survivors": 2459,
+        "unequal": 2391
+      },
+      {
+        "row": 13442,
+        "observed": 3,
+        "digit": 3,
+        "margin": 2.1388753317808096e-05,
+        "survivors": 814,
+        "unequal": 787
+      },
+      {
+        "row": 37887,
+        "observed": 9,
+        "digit": 9,
+        "margin": 4.695150622435751e-05,
+        "survivors": 124,
+        "unequal": 107
+      },
+      {
+        "row": 33362,
+        "observed": 7,
+        "digit": 7,
+        "margin": 7.761926729599189e-05,
+        "survivors": 17,
+        "unequal": 2
+      },
+      {
+        "row": 39639,
+        "observed": 0,
+        "digit": 0,
+        "margin": 8.462161377309485e-05,
+        "survivors": 11,
+        "unequal": 0
+      },
+      {
+        "row": 4024,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.00010777821450885794,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 19494,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.00011933057917945522,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 7719,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.00014988957197520358,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 22320,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.00016876499760321018,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 34196,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.0002517175030605223,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 5736,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.00025459408870665,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 14305,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0003082751504350778,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 37725,
+        "observed": 1,
+        "digit": 1,
+        "margin": 0.0003268066711568096,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 26785,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.00034892090492166794,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 32499,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.00035886373513333014,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 34989,
+        "observed": 0,
+        "digit": 0,
+        "margin": 0.00039136695189395665,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 26722,
+        "observed": 0,
+        "digit": 0,
+        "margin": 0.0004652362920097852,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 29189,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0004987884462811509,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 9098,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.0005337026277452694,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "top_three_quartiles": {
+      "n": 28335,
+      "threshold": 0.16855211014826843,
+      "pairs": 95,
+      "unequal": 6
+    },
+    "random": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1977,
+      "queries_to_unique_q10_q50_q90": [
+        161.9,
+        351.0,
+        659.0
+      ],
+      "at_limits": {
+        "3": {
+          "unique": 0,
+          "median_survive": 3254.0
+        },
+        "6": {
+          "unique": 0,
+          "median_survive": 1330.0
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 144.0
+        }
+      }
+    },
+    "random_correct": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1659,
+      "queries_to_unique_q10_q50_q90": [
+        300.0,
+        649.0,
+        1025.0
+      ],
+      "at_limits": {
+        "3": {
+          "unique": 0,
+          "median_survive": 3635.0
+        },
+        "6": {
+          "unique": 0,
+          "median_survive": 1588.5
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 193.5
+        }
+      }
+    }
+  },
+  "Cranmer": {
+    "key_size": 57,
+    "slot": 23,
+    "target": "xx",
+    "correct": 37831,
+    "min_single": 1509,
+    "min_correct": 1586,
+    "has_two_correct": false,
+    "thresholds": {
+      "unique": {
+        "threshold": 0.04028625169153083,
+        "critical_row": 1519,
+        "higher_correct": 36611,
+        "witness": "AA",
+        "min_witness_margin_higher": 0.0018878472845361705,
+        "disagreements_all": 268
+      },
+      "equal": {
+        "threshold": 0.05447339027712039,
+        "critical_row": 8031,
+        "higher_correct": 36081,
+        "witness": " `",
+        "min_witness_margin_higher": 0.0035445602092140094,
+        "disagreements_all": 299
+      }
+    },
+    "free_previous": {
+      "strings": 2612,
+      "pairs": 217,
+      "unequal_pairs": 155,
+      "best_unequal_triple": "r4F",
+      "best_unequal_margin": 0.0237076494054842
+    },
+    "bars": {
+      "n": 19,
+      "pairs": 104,
+      "unequal": 48
+    },
+    "three_free_previous": {
+      "strings": 686,
+      "pairs": 227,
+      "unequal_pairs": 150,
+      "best_unequal_triple": "R4<",
+      "best_unequal_margin": 0.027644962561389097
+    },
+    "short": [
+      {
+        "row": 21826,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.006113703580977403,
+        "survivors": 1586,
+        "unequal": 1570
+      },
+      {
+        "row": 27204,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.0004238548838272349,
+        "survivors": 12,
+        "unequal": 1
+      },
+      {
+        "row": 38331,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0004567883185198074,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "high": [
+      {
+        "row": 23434,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.04115807238007563,
+        "survivors": 1711,
+        "unequal": 1655
+      },
+      {
+        "row": 8663,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.048267475113482505,
+        "survivors": 102,
+        "unequal": 78
+      },
+      {
+        "row": 5248,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.041544769327393705,
+        "survivors": 24,
+        "unequal": 7
+      },
+      {
+        "row": 27753,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.04793939858160173,
+        "survivors": 10,
+        "unequal": 0
+      },
+      {
+        "row": 8031,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.05447339027712039,
+        "survivors": 5,
+        "unequal": 0
+      },
+      {
+        "row": 11930,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.12546464392719592,
+        "survivors": 3,
+        "unequal": 0
+      },
+      {
+        "row": 18228,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.05693568971076712,
+        "survivors": 2,
+        "unequal": 0
+      },
+      {
+        "row": 1519,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.04028625169153083,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "adaptive": [
+      {
+        "row": 28420,
+        "observed": 4,
+        "digit": 1,
+        "margin": 0.009150394249179683,
+        "survivors": 1539,
+        "unequal": 1510
+      },
+      {
+        "row": 11810,
+        "observed": 5,
+        "digit": 7,
+        "margin": 0.003214811549647756,
+        "survivors": 217,
+        "unequal": 188
+      },
+      {
+        "row": 13024,
+        "observed": 8,
+        "digit": 7,
+        "margin": 0.005675930489730918,
+        "survivors": 64,
+        "unequal": 37
+      },
+      {
+        "row": 31850,
+        "observed": 2,
+        "digit": 7,
+        "margin": 0.006823690617214884,
+        "survivors": 20,
+        "unequal": 5
+      },
+      {
+        "row": 13942,
+        "observed": 9,
+        "digit": 4,
+        "margin": 0.008991783232614736,
+        "survivors": 7,
+        "unequal": 0
+      },
+      {
+        "row": 5624,
+        "observed": 3,
+        "digit": 2,
+        "margin": 0.03266323330370485,
+        "survivors": 3,
+        "unequal": 0
+      },
+      {
+        "row": 974,
+        "observed": 3,
+        "digit": 9,
+        "margin": 0.0005268708623015761,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "three": [
+      {
+        "row": 11482,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.013324438422759322,
+        "survivors": 2655,
+        "unequal": 2642
+      },
+      {
+        "row": 33365,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.00996598852093089,
+        "survivors": 456,
+        "unequal": 453
+      },
+      {
+        "row": 6670,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.007712453325170399,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "easy": [
+      {
+        "row": 18551,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.992174811439553,
+        "survivors": 9021,
+        "unequal": 8926
+      },
+      {
+        "row": 27782,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.9919237854592349,
+        "survivors": 9021,
+        "unequal": 8926
+      },
+      {
+        "row": 27756,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.9408101149289966,
+        "survivors": 8903,
+        "unequal": 8808
+      },
+      {
+        "row": 16551,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.9297400537790197,
+        "survivors": 8903,
+        "unequal": 8808
+      },
+      {
+        "row": 16593,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.9251758059936894,
+        "survivors": 8903,
+        "unequal": 8808
+      },
+      {
+        "row": 14813,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.921882644887937,
+        "survivors": 8274,
+        "unequal": 8179
+      },
+      {
+        "row": 14274,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.9214387449218024,
+        "survivors": 7987,
+        "unequal": 7892
+      },
+      {
+        "row": 9086,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.9075995440170721,
+        "survivors": 7987,
+        "unequal": 7892
+      },
+      {
+        "row": 6598,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8991184778999394,
+        "survivors": 7881,
+        "unequal": 7786
+      },
+      {
+        "row": 22085,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8928992019830146,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 2,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8841280800088429,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 4410,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8840560090524264,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 27335,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8802319578984119,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 33493,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8659260563444711,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 36235,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8636296578954261,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 24200,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.8633774400697265,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 14671,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8580589438152852,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 8466,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8515665689565343,
+        "survivors": 7764,
+        "unequal": 7669
+      },
+      {
+        "row": 35306,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.849919646178562,
+        "survivors": 7764,
+        "unequal": 7669
+      }
+    ],
+    "hard": [
+      {
+        "row": 37680,
+        "observed": 5,
+        "digit": 5,
+        "margin": 7.852497606319897e-06,
+        "survivors": 3052,
+        "unequal": 3042
+      },
+      {
+        "row": 5136,
+        "observed": 9,
+        "digit": 9,
+        "margin": 4.01282006318171e-05,
+        "survivors": 413,
+        "unequal": 406
+      },
+      {
+        "row": 29834,
+        "observed": 5,
+        "digit": 5,
+        "margin": 4.806664101308922e-05,
+        "survivors": 306,
+        "unequal": 301
+      },
+      {
+        "row": 26405,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.00022913572651661607,
+        "survivors": 263,
+        "unequal": 258
+      },
+      {
+        "row": 10774,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.00031126291175737064,
+        "survivors": 54,
+        "unequal": 49
+      },
+      {
+        "row": 1341,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.00032289606370738966,
+        "survivors": 21,
+        "unequal": 20
+      },
+      {
+        "row": 10867,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.0003305053355473486,
+        "survivors": 12,
+        "unequal": 11
+      },
+      {
+        "row": 38457,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.00035038059416137024,
+        "survivors": 12,
+        "unequal": 11
+      },
+      {
+        "row": 19888,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.00037990559436984483,
+        "survivors": 10,
+        "unequal": 9
+      },
+      {
+        "row": 5964,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.0004061215590015488,
+        "survivors": 10,
+        "unequal": 9
+      },
+      {
+        "row": 27204,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.0004238548838272349,
+        "survivors": 9,
+        "unequal": 8
+      },
+      {
+        "row": 7136,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0004453084572816346,
+        "survivors": 2,
+        "unequal": 1
+      },
+      {
+        "row": 38331,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0004567883185198074,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 9340,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.0005323996238022488,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 24533,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.000552015076717205,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 903,
+        "observed": 0,
+        "digit": 0,
+        "margin": 0.0005783292153190844,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 26132,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.0005973597753559101,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 3536,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.0006027232712170205,
+        "survivors": 1,
+        "unequal": 0
+      },
+      {
+        "row": 8062,
+        "observed": 5,
+        "digit": 5,
+        "margin": 0.0006184040690928039,
+        "survivors": 1,
+        "unequal": 0
+      }
+    ],
+    "top_three_quartiles": {
+      "n": 28374,
+      "threshold": 0.1702500235299872,
+      "pairs": 100,
+      "unequal": 6
+    },
+    "random": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1968,
+      "queries_to_unique_q10_q50_q90": [
+        163.0,
+        376.5,
+        689.0
+      ],
+      "at_limits": {
+        "3": {
+          "unique": 0,
+          "median_survive": 3497.5
+        },
+        "7": {
+          "unique": 0,
+          "median_survive": 1148.5
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 160.0
+        }
+      }
+    },
+    "random_correct": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1521,
+      "queries_to_unique_q10_q50_q90": [
+        309.9,
+        707.5,
+        1025.0
+      ],
+      "at_limits": {
+        "3": {
+          "unique": 0,
+          "median_survive": 3910.0
+        },
+        "7": {
+          "unique": 0,
+          "median_survive": 1419.5
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 213.0
+        }
+      }
+    }
+  },
+  "Solstice_end": {
+    "key_size": 54,
+    "slot": 53,
+    "target": "v~",
+    "correct": 37779,
+    "min_single": 69,
+    "min_correct": 99,
+    "has_two_correct": true,
+    "thresholds": {
+      "unique": {
+        "threshold": 0.09494044876122176,
+        "critical_row": 12812,
+        "higher_correct": 34000,
+        "witness": "K~",
+        "min_witness_margin_higher": 0.011964096674709879,
+        "disagreements_all": 403
+      }
+    },
+    "free_previous": {
+      "strings": 56,
+      "pairs": 27,
+      "unequal_pairs": 27,
+      "best_unequal_triple": "L!g",
+      "best_unequal_margin": 0.0008767986392906879
+    },
+    "bars": {
+      "n": 19,
+      "pairs": 1,
+      "unequal": 1
+    },
+    "short": [
+      {
+        "row": 4803,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0007145089109799607,
+        "survivors": 3220,
+        "unequal": 3163
+      },
+      {
+        "row": 37887,
+        "observed": 9,
+        "digit": 9,
+        "margin": 4.695150622435751e-05,
+        "survivors": 1,
+        "unequal": 1
+      }
+    ],
+    "high": [
+      {
+        "row": 22721,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.09706281647558657,
+        "survivors": 721,
+        "unequal": 721
+      },
+      {
+        "row": 34522,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.10249503585580128,
+        "survivors": 238,
+        "unequal": 238
+      },
+      {
+        "row": 10690,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.09759668802623911,
+        "survivors": 70,
+        "unequal": 70
+      },
+      {
+        "row": 6284,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.11346235013826822,
+        "survivors": 22,
+        "unequal": 22
+      },
+      {
+        "row": 5624,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.1422827970660705,
+        "survivors": 13,
+        "unequal": 13
+      },
+      {
+        "row": 15848,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.12609894203419947,
+        "survivors": 5,
+        "unequal": 5
+      },
+      {
+        "row": 36526,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.17459354965086626,
+        "survivors": 4,
+        "unequal": 4
+      },
+      {
+        "row": 5942,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.11982714187596061,
+        "survivors": 3,
+        "unequal": 3
+      },
+      {
+        "row": 31248,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.10974115181107369,
+        "survivors": 2,
+        "unequal": 2
+      },
+      {
+        "row": 12812,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.09494044876122176,
+        "survivors": 1,
+        "unequal": 1
+      }
+    ],
+    "adaptive": [
+      {
+        "row": 10738,
+        "observed": 9,
+        "digit": 8,
+        "margin": 0.0009202373849580003,
+        "survivors": 369,
+        "unequal": 369
+      },
+      {
+        "row": 6284,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.11346235013826822,
+        "survivors": 114,
+        "unequal": 114
+      },
+      {
+        "row": 25962,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.091388448243728,
+        "survivors": 41,
+        "unequal": 41
+      },
+      {
+        "row": 3364,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.0014246330072936741,
+        "survivors": 9,
+        "unequal": 9
+      },
+      {
+        "row": 15450,
+        "observed": 3,
+        "digit": 6,
+        "margin": 0.010407539561909485,
+        "survivors": 2,
+        "unequal": 2
+      },
+      {
+        "row": 55,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.015031025367346573,
+        "survivors": 1,
+        "unequal": 1
+      }
+    ],
+    "easy": [
+      {
+        "row": 22085,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.909168821486956,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 11008,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8752485258530915,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 6598,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8539072429639673,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 28377,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8457227744695408,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 11503,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.837767690080386,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 14274,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8335997446922033,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 25118,
+        "observed": 1,
+        "digit": 1,
+        "margin": 0.8240137548637954,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 25170,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8235362705422837,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 14031,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8141915593071202,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 14850,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.8095386304852331,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 20613,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.8021150953298506,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 14159,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.8007447111761183,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 27335,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.8004721719766871,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 4477,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.7944392542564005,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 27351,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7878362974647577,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 30253,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7795773388649561,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 25974,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.778479869032902,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 38236,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.7782123618927131,
+        "survivors": 9025,
+        "unequal": 8930
+      },
+      {
+        "row": 22665,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.7765566756740778,
+        "survivors": 9025,
+        "unequal": 8930
+      }
+    ],
+    "hard": [
+      {
+        "row": 33956,
+        "observed": 8,
+        "digit": 8,
+        "margin": 2.0856650827294487e-05,
+        "survivors": 3990,
+        "unequal": 3990
+      },
+      {
+        "row": 13442,
+        "observed": 3,
+        "digit": 3,
+        "margin": 2.1388753317808096e-05,
+        "survivors": 340,
+        "unequal": 340
+      },
+      {
+        "row": 37887,
+        "observed": 9,
+        "digit": 9,
+        "margin": 4.695150622435751e-05,
+        "survivors": 7,
+        "unequal": 7
+      },
+      {
+        "row": 33362,
+        "observed": 7,
+        "digit": 7,
+        "margin": 7.761926729599189e-05,
+        "survivors": 4,
+        "unequal": 4
+      },
+      {
+        "row": 39639,
+        "observed": 0,
+        "digit": 0,
+        "margin": 8.462161377309485e-05,
+        "survivors": 4,
+        "unequal": 4
+      },
+      {
+        "row": 4024,
+        "observed": 7,
+        "digit": 7,
+        "margin": 0.00010777821450885794,
+        "survivors": 3,
+        "unequal": 3
+      },
+      {
+        "row": 19494,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.00011933057917945522,
+        "survivors": 2,
+        "unequal": 2
+      },
+      {
+        "row": 7719,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.00014988957197520358,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 22320,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.00016876499760321018,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 34196,
+        "observed": 9,
+        "digit": 9,
+        "margin": 0.0002517175030605223,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 5736,
+        "observed": 3,
+        "digit": 3,
+        "margin": 0.00025459408870665,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 14305,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0003082751504350778,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 37725,
+        "observed": 1,
+        "digit": 1,
+        "margin": 0.0003268066711568096,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 26785,
+        "observed": 6,
+        "digit": 6,
+        "margin": 0.00034892090492166794,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 32499,
+        "observed": 4,
+        "digit": 4,
+        "margin": 0.00035886373513333014,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 34989,
+        "observed": 0,
+        "digit": 0,
+        "margin": 0.00039136695189395665,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 26722,
+        "observed": 0,
+        "digit": 0,
+        "margin": 0.0004652362920097852,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 29189,
+        "observed": 8,
+        "digit": 8,
+        "margin": 0.0004987884462811509,
+        "survivors": 1,
+        "unequal": 1
+      },
+      {
+        "row": 9098,
+        "observed": 2,
+        "digit": 2,
+        "margin": 0.0005337026277452694,
+        "survivors": 1,
+        "unequal": 1
+      }
+    ],
+    "top_three_quartiles": {
+      "n": 28335,
+      "threshold": 0.16855211014826843,
+      "pairs": 41,
+      "unequal": 41
+    },
+    "random": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1998,
+      "queries_to_unique_q10_q50_q90": [
+        121.9,
+        220.0,
+        376.10000000000014
+      ],
+      "at_limits": {
+        "2": {
+          "unique": 0,
+          "median_survive": 8950.0
+        },
+        "6": {
+          "unique": 0,
+          "median_survive": 6580.0
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 1785.0
+        }
+      }
+    },
+    "random_correct": {
+      "draws": 2000,
+      "budget": 1024,
+      "complete": 1982,
+      "queries_to_unique_q10_q50_q90": [
+        205.9,
+        375.0,
+        664.0
+      ],
+      "at_limits": {
+        "2": {
+          "unique": 0,
+          "median_survive": 9008.0
+        },
+        "6": {
+          "unique": 0,
+          "median_survive": 7056.5
+        },
+        "19": {
+          "unique": 0,
+          "median_survive": 2497.0
+        }
+      }
+    }
+  }
+}
