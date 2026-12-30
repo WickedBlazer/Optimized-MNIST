@@ -1,0 +1,332 @@
+{
+  "prime": 999433,
+  "primitive_root": 155565,
+  "grid": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "eight": [
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "three": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "keys": {
+    "Cranmer": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 67,
+      "eight_rank": 68,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 25,
+      "visible_effective": 43,
+      "eight_condition_on_active_subspace": 218034.16521817064
+    },
+    "Solstice": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 64,
+      "eight_rank": 64,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 23,
+      "visible_effective": 41,
+      "eight_condition_on_active_subspace": 91231.99447468999
+    },
+    "Cranmer19K": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 68,
+      "eight_rank": 68,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 25,
+      "visible_effective": 43,
+      "eight_condition_on_active_subspace": 198184.61370250862
+    },
+    "Solstice19&": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 63,
+      "eight_rank": 64,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 23,
+      "visible_effective": 41,
+      "eight_condition_on_active_subspace": 75322.06865914546
+    },
+    "8141": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 272402.9697949772
+    },
+    "8142": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 155111.63969163952
+    },
+    "8143": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 164126.5215186861
+    },
+    "8144": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 123536.3821651351
+    },
+    "8145": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 148272.45714711613
+    },
+    "8146": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 132084.34212984965
+    },
+    "8147": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 64,
+      "eight_rank": 64,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 23,
+      "visible_effective": 41,
+      "eight_condition_on_active_subspace": 68764.5464806826
+    },
+    "8148": {
+      "equal_odd_positions": [
+        41
+      ],
+      "grid_rank": 64,
+      "eight_rank": 64,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 23,
+      "visible_effective": 41,
+      "eight_condition_on_active_subspace": 161123.81229572266
+    },
+    "8149": {
+      "equal_odd_positions": [
+        23
+      ],
+      "grid_rank": 64,
+      "eight_rank": 64,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 23,
+      "visible_effective": 41,
+      "eight_condition_on_active_subspace": 49376.21859136071
+    },
+    "8150": {
+      "equal_odd_positions": [],
+      "grid_rank": 66,
+      "eight_rank": 66,
+      "after_one_diagonal_at_fixed_F": 9,
+      "after_three_at_fixed_F": 24,
+      "visible_effective": 42,
+      "eight_condition_on_active_subspace": 224537.63491024965
+    }
+  },
+  "position_19": {
+    "Cranmer": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "&",
+        "9",
+        "P"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 68
+    },
+    "Solstice": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "&"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 64
+    },
+    "8141": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8142": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8143": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "|"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8144": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8145": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "&"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8146": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    },
+    "8147": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "N"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 64
+    },
+    "8148": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 64
+    },
+    "8149": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "E"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 64
+    },
+    "8150": {
+      "evaluated": 95,
+      "alias_symbols": [
+        "|"
+      ],
+      "special_zero": "@",
+      "full_rank_except_zero": 66
+    }
+  }
+}
