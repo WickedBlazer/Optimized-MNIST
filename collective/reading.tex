@@ -1,0 +1,102 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.86in,top=.86in,bottom=.85in,headheight=15pt,headsep=14pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{122E40}
+\definecolor{sea}{HTML}{006A5E}
+\definecolor{mid}{HTML}{435F72}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea,pdftitle={Reading a classifier with three pixels}]{hyperref}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries MNIST \quad / \quad WHAT THE LETTERS DO}
+\fancyhead[R]{\sffamily\small\color{sea}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{mid} Observations, weights and interventions \quad / \quad \href{https://github.com/WickedBlazer/Optimized-MNIST/tree/main/collective}{Code, data and proofs}}
+\fancyfoot[R]{\sffamily\footnotesize\thepage\quad / \quad 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\color{sea}\bfseries\large #1\par}\nobreak}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\source}[2]{\link{https://github.com/WickedBlazer/Optimized-MNIST/tree/main/collective/#1}{#2}}
+\newcommand{\smallnote}[1]{\par{\footnotesize\color{mid}#1\par}}
+\newcommand{\ch}[1]{\texttt{#1}}
+\newcommand{\sol}{\link{https://x.com/SolsticeEm73365/status/2137307196853739661}{Solstice}}
+\newcommand{\cra}{\link{https://x.com/MilesCranmer/status/2137236204248764563}{Miles Cranmer}}
+\begin{document}
+\setlength\abovedisplayskip{4pt}\setlength\belowdisplayskip{4pt}
+\heading{Reading a classifier with three pixels}
+Can we infer what a weight does by watching a classifier? For a 147-byte digit recognizer, three illuminated pixels at a time can reveal the entire score function. Yet even seeing the scores for \emph{every} image leaves the effect of erasing one particular weight undecided.
+
+\sub{Two spellings of a handwritten 7}
+In \sol's variant of \cra's program, a string of 54 characters supplies all the weights. Each character picks ten numbers. Multiply those by one image measurement, sum across the string, and choose the digit with the \emph{lowest} score.
+\begin{center}\includegraphics[width=.965\linewidth]{twins.pdf}\end{center}
+A dot stands for a space. The top two strings swap the second and third characters. The bottom two replace character 2 with \ch{@}, whose weights are all zero. The drawing is training example 16871, chosen for a large margin in both outcomes.
+
+\textbf{Why the swap is invisible.} Measurements 2 and 3 coincide on every image. If their common value is $m$, and $w$ maps a character to its ten weights, the contribution is
+\[
+        m\big(w(\ch{u})+w(\text{space})\big).
+\]
+Any observer can see the sum. Overwriting one slot asks which summand sat there. On the first 40,000 training images the original spelling changes \textbf{7,728} winners after that edit. The other spelling changes \textbf{46}. The edited models disagree on 7,684 images.
+
+\sub{How much is recoverable?}
+Fix the published feature extractor, score units and character table, then hide the string. For both published models and ten new fits, \textbf{19 placements of a tiny stroke} pin down every letter past position 6. Only two pairs of interchangeable positions remain. This makes an edit at slot 23 predictable even while slot 2 stays ambiguous.
+\smallnote{All identities use ideal real arithmetic after signed integer wraparound. An engineered near-tie can distinguish the spellings through floating-point roundoff alone (p. 4). Access to the source resolves the spelling. Images throughout use MNIST by Y. LeCun, C. Cortes and C. J. C. Burges, adapted under \link{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}.}
+\newpage
+
+\heading{How the stroke reads the string}
+Place three pixels of brightness $[A,B,A]$ on black, with $A=117/255$ and $B=213/255$. The decoder knows the shape and positions. It has to find both positive brightnesses as well as the letters. For each position we give it the score gaps against digit 9.
+\begin{center}\includegraphics[width=.964\linewidth]{responses.pdf}\end{center}
+\smallnote{Solstice's responses. The highlighted placement gives column 2. Color intensity tracks gap magnitude on a common scale. Only one bar appears in each actual input. The weights were fitted to handwriting. No digits are required to read them.}
+
+\sub{Translation turns the scores into a short Fourier series}
+For byte $b$ the weights are $b^{11},\ldots,b^{20}$, each wrapped to signed 64 bits and divided by $2^{63}$. Subtract the last component from the others. Each of the 95 printable characters now names a known nine-vector. Write $a,b,c,d,e,f$ for six such vectors.
+
+Six consecutive slots read one frequency $(u,v)$, numbered $k=3u+v$. Solstice uses $k=0,\dots,8$. Cranmer adds the first three slots of $k=9$. Translating the bar to $(x_0,y_0)$ multiplies its complex coefficient $z_k$ by $e^{i\phi_k}$, where $\phi_k=2\pi(ux_0/54+vy_0/28)$. The observed vector is the sum of the real parts. Two blank layers protect the difference stencils. The chosen positions give rank 17 or 19 in the constant, cosine and sine columns. A linear solve separates the frequencies.
+
+\sub{A special equation fixes the brightnesses}
+At frequency $k=2$, direct evaluation of the gradient products gives
+\[
+ 2\operatorname{Im}z_2=(2B^2+3A^2)(f-e)+A^2(c-b).
+\]
+Both differences come from a table of $\binom{95}{2}=4{,}465$ directions up to sign. Project them perpendicular to the observation. The correct two must now be collinear. In each of the twelve cases exactly one pair works. Solving for the two multipliers recovers $A$ and $B$.
+\smallnote{Units here and in the figures are the raw FFT scores of byte images multiplied by $9072/(255^2\sqrt{3}\,2^{63})$ with unscaled signed weights. The location list and the rank and projection certificates are in the \source{latent/inverse}{inverse study}.}
+\newpage
+
+\heading{From Fourier coefficients to letters}
+The key step is that one character selects an entire vector. A different character has to satisfy \emph{all} nine score gaps at once. Here is the calculation for one block.
+
+\sub{What three illuminated pixels measure}
+Write $I$ for the image. With NumPy's vertical and horizontal differences $D_y,D_x$, the four fields are $L=I(D_x-D_y)I$, $P=I(D_y+D_x)^2I$, $Q=I(D_y^2-D_x^2)I$ and $M=I(D_y-D_x)^2I$. At a horizontal phase increment $\psi=2\pi u/54$, their centered complex sums for the bar, before the common factor $2/\sqrt3$, are
+\[
+ L_c=-iAB\sin\psi,\qquad P_c=M_c=-B^2-\tfrac32 A^2\cos\psi,
+ \qquad Q_c=-\tfrac12 A^2\cos\psi.
+\]
+Here the subscript denotes centering on the bar. For example the two ends give $+AB/2$ and $-AB/2$ in $L$. They give $-3A^2/4$ each in $P$ and $M$, and the center gives $-B^2$. Substituting these sums in the three Fourier phases gives
+\begin{align*}
+ -2\sqrt3\operatorname{Re}z_k &= R(2a-b-c)+S(2d-e-f),\\
+ 2\operatorname{Im}z_k &= R(f-e)+S(c-b)-U(a+b+c),\\
+ S&=A^2\cos\psi,\quad R=2B^2+3S,\quad U=8AB\sin\psi/\sqrt3 .
+\end{align*}
+Use the second equation only at nonzero frequency. Set $d=e=f=0$ for the partial block.
+
+\sub{The finite check}
+List the $95\binom{96}{2}=433{,}200$ triples with an ordered first letter and unordered last two. Store $2a-b-c$. For every candidate in the first term, the first equation dictates the required value of the second. Look it up. Restore each possible ordering, then test the second equation. The \source{latent/inverse/exact.py}{certificate} rejects candidates by exact finite reduction. Every survivor is verified by an identity. A \source{latent/inverse/BAR_SCALAR.md}{second proof} needs only the exact digit-1 minus digit-0 gap at each position for these twelve targets.
+
+\textbf{Result.} Exactly the swaps $2\leftrightarrow3$ and $5\leftrightarrow6$ survive. At frequency zero both sine terms vanish. Their paired inputs are identical, including at the border. For a fixed overwrite the edited score function is determined exactly when every ambiguous pair with distinct letters is entirely overwritten or entirely spared. Touching just one member exposes an unknown vector times a feature that can be nonzero.
+
+\sub{A prediction we can check}
+Breaking the \ch{ff} at positions 23 and 24 by replacing letter 23 with \ch{@} changes 8,747 Solstice winners. Decoding from the bar predicted every edited winner on the 40,000 images. Keeping only the 19 original \emph{winning labels} leaves 40 unequal alternatives to \ch{ff}. One, \ch{+z}, disagrees with the original on 7,734 of the same images.
+\newpage
+
+\heading{When the pixels themselves change}
+Knowing the function lets us separate two questions. What happens if we remove a signal from the computation? Does an edit to the handwriting work through that signal?
+\begin{center}\includegraphics[width=.86\linewidth]{strokes/nine.pdf}\end{center}
+Solstice's last two letters \ch{v\textasciitilde} measure two combinations of a shared component and a contrast $T=(f_{54}-f_{53})/2$. The latter responds to diagonal edges in alternating bands. Erasing part of the loop and setting $T$ to zero both produce 7. But transplanting only the erasure-induced change in $T$ \emph{helps 9} by 0.452. The other terms move the gap by $-12.209$.
+
+\input{nine-audit.tex}
+
+\sub{What the experiment requires}
+The proof concerns twelve target strings in a known family. A \source{latent/inverse/decode.py}{numerical decoder} recovers both published maps after rounding the nine normalized gaps per location to 0.001. At 0.01 it fails. Floating-point sums can also break an exact swap identity at margins around $10^{-13}$. How few finite-precision observations will reliably recover predictions of real edits remains open.
+
+\smallnote{The calculation builds on \link{https://github.com/pmocz/noether/blob/d6966dc1896ae3275ab79eaa540943e68287d632/examples/mnist/tiny_mnist.py}{Mocz's phase decomposition}. The spatial maps use squared ink and neighbor differences. The signal transplant follows the logic of \link{https://github.com/atticusg/InterchangeInterventions/blob/c6173735a5ffa4408702d81fc51636fdd659bf2c/causal_model.py\#L171-L176}{Geiger's interchange interventions}. The \source{strokes}{stroke study} reports controls and transfer. Published models may have seen the training rows. The standard test set was excluded from this round.}
+\end{document}

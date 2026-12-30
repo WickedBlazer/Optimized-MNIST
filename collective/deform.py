@@ -124,11 +124,12 @@ def matched(a, b, keys, scale):
 
 
 def learned():
-    files = [("synthesis", "kind"), ("refit/keys", "book")]
+    files = [("synthesis", "kind"), ("refit/keys", "book"), ("motion", "kind")]
     keys = {}
     for file, tag in files:
         for r in json.loads((HERE / (file + ".json")).read_text())["fits"]:
             keys.setdefault(r[tag], []).append(r["key"])
+    assert all(len(values) == 10 for values in keys.values())
     return keys
 
 

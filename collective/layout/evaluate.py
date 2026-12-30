@@ -10,6 +10,7 @@ import numpy as np
 from scipy.stats import rankdata
 
 from collective.data import extra, mnist
+from collective.layout.alignment import diagnose
 from collective.layout.forecast import BASIS
 from collective.layout.maps import LAYOUTS, SEEDS, program
 from collective.margins import POWER, ids, unit
@@ -182,7 +183,7 @@ def gains(z, t):
     return float(scale), float(square.mean())
 
 
-def table(x, y, teacher, forecasts, fits):
+def table(x, y, teacher, forecasts, fits, groups=None):
     t = x @ teacher @ BASIS.T
     results = {}
     errors = []
@@ -198,7 +199,19 @@ def table(x, y, teacher, forecasts, fits):
             if field == "key":
                 errors.append(misses)
                 scale, mse = gains(logits @ BASIS.T, t)
+                analysis = diagnose(
+                    x @ teacher,
+                    logits,
+                    y,
+                    forecasts[name]["gain"],
+                    groups,
+                    observed_gain=scale,
+                )
+                np.testing.assert_allclose(
+                    analysis["least_squares"]["distortion"], mse, rtol=1e-10
+                )
                 rec.update(
+                    alignment=analysis,
                     observed_scale=scale,
                     observed_squared_gap=mse,
                     misses=misses.sum(1).tolist(),
@@ -212,7 +225,7 @@ def table(x, y, teacher, forecasts, fits):
 
 
 def run(split, x, y, teacher, forecasts, fits, groups=None):
-    errors, rows = table(x, y, teacher, forecasts, fits)
+    errors, rows = table(x, y, teacher, forecasts, fits, groups)
     obs = errors.mean((1, 2))
     boot = resample(errors, groups)
     ranks = rankdata(obs)
@@ -223,6 +236,20 @@ def run(split, x, y, teacher, forecasts, fits, groups=None):
             first_fraction=float(np.mean(boot[:, i] == boot.min(1))),
         )
     stats = summary(errors, groups, boot, forecasts)
+
+    def omit(i):
+        m = [r["margin_rank"] for j, r in enumerate(forecasts.values()) if j != i]
+        d = [
+            r["expected_squared_gap_rank"]
+            for j, r in enumerate(forecasts.values())
+            if j != i
+        ]
+        sample = np.delete(obs, i)[None]
+        return float((rank_corr(m, sample) - rank_corr(d, sample))[0])
+
+    stats["margin_minus_distortion_excluding"] = {
+        name: omit(i) for i, name in enumerate(NAMES)
+    }
     for key in (
         "observed_squared_gap",
         "initial_key_error",
@@ -245,6 +272,15 @@ def run(split, x, y, teacher, forecasts, fits, groups=None):
             ),
         }
     comparisons = pairs(errors, groups, boot, forecasts)
+    for pair in comparisons:
+        a, b = (forecasts[pair[k]] for k in ("a", "b"))
+        diff = np.subtract(a["margin_replicates"], b["margin_replicates"])
+        pair["scrambles_favor_a"] = int((diff < 0).sum())
+        pair["predictors_disagree"] = int(
+            (a["margin_rank"] - b["margin_rank"])
+            * (a["expected_squared_gap_rank"] - b["expected_squared_gap_rank"])
+            < 0
+        )
     stats["inversions"] = {
         k: sum(r[k] == "inversion" for r in comparisons) for k in METHODS
     }

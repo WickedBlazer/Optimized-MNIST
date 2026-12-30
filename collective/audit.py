@@ -84,6 +84,11 @@ def synergy(f, y, groups, learned, draws=6, seed=52340):
             "mean": {k: float(v.mean()) for k, v in columns.items()},
             "intact_model_advantage_by_seed": interval(gap.mean(0)),
         }
+        for a, b in [("motion", "wrong"), ("motion", "frequency"), ("full", "motion")]:
+            effect = columns[a] - columns[b]
+            out[mode][a + "_minus_" + b] = {"seeds": interval(effect.mean(0))}
+            if mode == "intact":
+                out[mode][a + "_minus_" + b]["data"] = interval(effect.mean(1), groups)
         # A writer bootstrap for mixtures would have to reconstruct the donors.
         if mode == "intact":
             out[mode]["intact_model_advantage_by_image_group"] = interval(

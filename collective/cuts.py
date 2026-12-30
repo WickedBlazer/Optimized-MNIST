@@ -156,6 +156,18 @@ def audit(f, y, code, pred, n=4, seed=97661):
     rng = np.random.default_rng(seed)
     obs = np.stack([measure_cuts(x, y, w, same_digit(y, rng)) for _ in range(n)])
     summed = obs.mean(0)
+    from collective.generative.donors import exact_ranks
+
+    truth = exact_ranks(x, y, w)
+    exact = {
+        name: {
+            "rank": corr(r, truth),
+            "mae": float(np.mean(np.abs(truth - r)))
+            if name not in {"size", "noise", "energy"}
+            else None,
+        }
+        for name, r in pred["ranks"].items()
+    }
     effects = []
     for _ in range(n):
         models = rearrange(x, y, rng)
@@ -168,5 +180,7 @@ def audit(f, y, code, pred, n=4, seed=97661):
         "recombine": effects,
         "all": summed.tolist(),
         "checks": compare(pred, summed),
+        "exact_mean_rank": truth.tolist(),
+        "exact_checks": exact,
         "replicate_rank_corr": [corr(pred["ranks"]["normal"], r[:, 0]) for r in obs],
     }
