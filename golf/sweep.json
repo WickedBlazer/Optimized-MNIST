@@ -1,0 +1,38 @@
+{
+  "pair146": {
+    "training_hits": 55936,
+    "searched": 93,
+    "key": "&hISYU-ra./QZ0lJ-66Sx{3*}skoYRs&kw;tu&SsG}].W%=N~"
+  },
+  "triple147": {
+    "training_hits": 56704,
+    "searched": 810,
+    "key": "`u@(:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%=v~"
+  },
+  "gamma": {
+    "1.0": {
+      "solstice": 56687,
+      "ajanraj": 56703
+    },
+    "0.9": {
+      "solstice": 56712,
+      "ajanraj": 56728
+    },
+    "0.8": {
+      "solstice": 56745,
+      "ajanraj": 56749
+    },
+    "0.7": {
+      "solstice": 56726,
+      "ajanraj": 56727
+    },
+    "0.6": {
+      "solstice": 56691,
+      "ajanraj": 56687
+    },
+    "0.5": {
+      "solstice": 56653,
+      "ajanraj": 56643
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Inside a 147-byte MNIST classifier
 
+## Part IV · 95.38% in 151 bytes
+
+[Run the complete NumPy program](golf/entries/gamma151.py) · [Read the results and reproduction steps](golf/README.md) · [Check all seven entries](golf/results.json)
+
+Raising pixel intensities to the power 0.8 before taking gradients gave seven additional correct test predictions with each of two published weight strings. With ajanraj’s key the program got 9,538 of 10,000 correct, three bytes shorter and 27 more correct than Cranmer’s original. The 146-byte attempt reached 93.98%.
+
 ## Part III · Faster predictions and smaller weight files
 
 The [new experiment](reduction/README.md) folds 54 features into 43, then computes scores directly from neighboring pixels. Its 45-byte binary key preserves every MNIST prediction of the 147-byte program. After setup it ran about 12× faster here. A separately trained model scored 97.06% with 105 bytes of two-bit weights. Both require additional code. The shortest complete programs we tried fell below 95%.

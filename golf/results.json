@@ -1,0 +1,226 @@
+{
+  "cranmer154": {
+    "bytes": 154,
+    "sha256": "fc5c9c26a0b8a3070219a59473ef96804cbcdb145dfe48d835455f2bad2e5b39",
+    "correct": 9511,
+    "prediction_sha256": "acb4d3bee83103f9416531a1b8737912e84c85a869e3886db05356c930c6eae4",
+    "vs": {
+      "cranmer154": {
+        "changed": 0,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "solstice147": {
+        "changed": 453,
+        "fixed": 187,
+        "lost": 202,
+        "net": -15
+      },
+      "ajanraj147": {
+        "changed": 453,
+        "fixed": 184,
+        "lost": 204,
+        "net": -20
+      },
+      "control151": {
+        "changed": 464,
+        "fixed": 187,
+        "lost": 209,
+        "net": -22
+      }
+    }
+  },
+  "solstice147": {
+    "bytes": 147,
+    "sha256": "22345f8d748d5aeabf18893c5cd561295b8d480273e78e7b5d595b988540937a",
+    "correct": 9526,
+    "prediction_sha256": "fc62bc2e3b838b7c9b22eb5fa34b3a8a2186e9efe0da434d97d7f94da109b7c1",
+    "vs": {
+      "cranmer154": {
+        "changed": 453,
+        "fixed": 202,
+        "lost": 187,
+        "net": 15
+      },
+      "solstice147": {
+        "changed": 0,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "ajanraj147": {
+        "changed": 13,
+        "fixed": 1,
+        "lost": 6,
+        "net": -5
+      },
+      "control151": {
+        "changed": 39,
+        "fixed": 14,
+        "lost": 21,
+        "net": -7
+      }
+    }
+  },
+  "ajanraj147": {
+    "bytes": 147,
+    "sha256": "3d03af81bce495f6170875359bc1ad68e6980ff3d258e59769072d99c301a1bc",
+    "correct": 9531,
+    "prediction_sha256": "44aa74082019f8835dc0c8040439867750c8bab2332550b0db0b089b4046ab36",
+    "vs": {
+      "cranmer154": {
+        "changed": 453,
+        "fixed": 204,
+        "lost": 184,
+        "net": 20
+      },
+      "solstice147": {
+        "changed": 13,
+        "fixed": 6,
+        "lost": 1,
+        "net": 5
+      },
+      "ajanraj147": {
+        "changed": 0,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0
+      },
+      "control151": {
+        "changed": 52,
+        "fixed": 20,
+        "lost": 22,
+        "net": -2
+      }
+    }
+  },
+  "pair146": {
+    "bytes": 146,
+    "sha256": "d206ce2ac41c67cda979b1a518abd20f6237944c3c57c906caad3c8c69a613b1",
+    "correct": 9398,
+    "prediction_sha256": "29d4d56cf69dde4276b2cbddc3523257b77ecc3afaa13bd3ddccc74bf4565bef",
+    "vs": {
+      "cranmer154": {
+        "changed": 589,
+        "fixed": 199,
+        "lost": 312,
+        "net": -113
+      },
+      "solstice147": {
+        "changed": 447,
+        "fixed": 137,
+        "lost": 265,
+        "net": -128
+      },
+      "ajanraj147": {
+        "changed": 444,
+        "fixed": 132,
+        "lost": 265,
+        "net": -133
+      },
+      "control151": {
+        "changed": 458,
+        "fixed": 138,
+        "lost": 273,
+        "net": -135
+      }
+    }
+  },
+  "triple147": {
+    "bytes": 147,
+    "sha256": "9715b5e804a847e697ddaf8cdff8071e3716fc1de1aeb394fb5930774ac1b34c",
+    "correct": 9528,
+    "prediction_sha256": "01ce8e2cbc143cb9e251fa0f4328211e3c790429648c0bcd443298e14c4e5be0",
+    "vs": {
+      "cranmer154": {
+        "changed": 456,
+        "fixed": 202,
+        "lost": 185,
+        "net": 17
+      },
+      "solstice147": {
+        "changed": 80,
+        "fixed": 31,
+        "lost": 29,
+        "net": 2
+      },
+      "ajanraj147": {
+        "changed": 71,
+        "fixed": 25,
+        "lost": 28,
+        "net": -3
+      },
+      "control151": {
+        "changed": 99,
+        "fixed": 38,
+        "lost": 43,
+        "net": -5
+      }
+    }
+  },
+  "control151": {
+    "bytes": 151,
+    "sha256": "be384d6ae9f994f048f2ac034f94b2ab5987b295d204a23ddb6902f41f419a3d",
+    "correct": 9533,
+    "prediction_sha256": "e3498a20738b5517688052111774d49e59052afac238d44d7ba2878d97b21a24",
+    "vs": {
+      "cranmer154": {
+        "changed": 464,
+        "fixed": 209,
+        "lost": 187,
+        "net": 22
+      },
+      "solstice147": {
+        "changed": 39,
+        "fixed": 21,
+        "lost": 14,
+        "net": 7
+      },
+      "ajanraj147": {
+        "changed": 52,
+        "fixed": 22,
+        "lost": 20,
+        "net": 2
+      },
+      "control151": {
+        "changed": 0,
+        "fixed": 0,
+        "lost": 0,
+        "net": 0
+      }
+    }
+  },
+  "gamma151": {
+    "bytes": 151,
+    "sha256": "61aa895d01319e5b6b853e8cfbe360dd21987f399bc61432a276c8fa07074a3b",
+    "correct": 9538,
+    "prediction_sha256": "9b2c04752b27ea1fcc77455ede4f8be70cd3cd9273f0e2b802271d25b8b52e8d",
+    "vs": {
+      "cranmer154": {
+        "changed": 462,
+        "fixed": 211,
+        "lost": 184,
+        "net": 27
+      },
+      "solstice147": {
+        "changed": 49,
+        "fixed": 26,
+        "lost": 14,
+        "net": 12
+      },
+      "ajanraj147": {
+        "changed": 42,
+        "fixed": 22,
+        "lost": 15,
+        "net": 7
+      },
+      "control151": {
+        "changed": 14,
+        "fixed": 7,
+        "lost": 2,
+        "net": 5
+      }
+    }
+  }
+}
