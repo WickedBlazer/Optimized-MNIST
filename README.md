@@ -1,5 +1,11 @@
 # Inside a 147-byte MNIST classifier
 
+## Part VI · What does the third character buy?
+
+[Four-page note](redundancy/third.pdf) · [Worked example and proof](redundancy/README.md) · [Notebook](redundancy.ipynb) · [Two handwritten digits](redundancy/digits.png)
+
+Three features add to zero on every image. Their weights still matter. The third letter changes two effective coefficients at once. We gave both versions three weight characters and refit one group at a time in Cranmer’s original program. Using three distinct directions beat repeating a direction in six of eight groups, with one tie and one reversal. These are training results with the surrounding weights fixed.
+
 ## Part V · Folding three measurements into one
 
 [149-byte program](folding/entries/fold149.py) · [Derivation, training and tests](folding/README.md) · [146-byte experiment](folding/entries/rivals146.py)

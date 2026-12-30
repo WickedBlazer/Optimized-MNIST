@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.87in,top=.85in,bottom=.85in,headheight=15pt,headsep=15pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142B40}
+\definecolor{sea}{HTML}{006C61}
+\usepackage[colorlinks,urlcolor=sea,linkcolor=sea,pdftitle={What does the third character buy?}]{hyperref}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries MNIST \quad / \quad THE GEOMETRY OF PRINTABLE WEIGHTS}
+\fancyhead[R]{\sffamily\small\color{sea}RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize Cranmer's 154-byte classifier \quad / \quad 57 weight characters}
+\fancyfoot[R]{\sffamily\footnotesize\thepage\quad / \quad 4}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\newcommand{\heading}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\color{sea}\bfseries\large #1\par}\nobreak}
+\newcommand{\link}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\key}[1]{\texttt{#1}}
+\begin{document}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\heading{What does the third character buy?}
+In \link{https://x.com/MilesCranmer/status/2137236204248764563}{Miles Cranmer's classifier}, two measurements determine a third exactly. The third still gives a tiny program a useful place to put a weight. Can we tell when that matters?
+
+\begin{center}\includegraphics[width=.756\linewidth]{digits.pdf}\end{center}
+The classifier gives each digit a score. Lowest wins. Each character selects ten weights by raising its ASCII number to powers 11 through 20 with signed 64-bit wraparound. Call the three vectors $u,v,w$. Since $c=-a-b$,
+\[
+     au+bv+cw = a(u-w)+b(v-w).
+\]
+With unrestricted weights we could store the two differences directly. In the printable alphabet there are only 95 choices per vector. The third character lets him subtract the \emph{same} vector from both. His three letters therefore select two edges of a triangle.
+
+\textbf{Is it just the extra character?} We also gave the alternative three characters, placing two on one measurement. On this block the best such choice got 174 fewer training images right. The next pages explain the geometry, test all eight nonzero frequencies and show what changes if we allow arbitrary rotations.
+
+{\footnotesize MNIST images by Y. LeCun, C. Cortes and C. J. C. Burges. Recolored figure under \link{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}.\par}
+\newpage
+\heading{Why 120 degrees helps}
+\sub{The image supplies two coordinates}
+The second NumPy gradient acts across the two derivative channels as well as the two spatial axes. In the odd channel of the inverse FFT, two identical fields subtract to zero. Only the other two rows of the three-row transform remain. As \link{https://github.com/pmocz/noether/blob/d6966dc1896ae3275ab79eaa540943e68287d632/examples/mnist/tiny_mnist.py}{Philip Mocz shows in Noether}, the cube roots of unity give the three outputs
+\[
+     a=A,\quad b=-A/2-\sqrt3\,B/2,\quad c=-A/2+\sqrt3\,B/2.
+\]
+Here $A$ is a cosine response and $B$ a sine response of the differenced fields, with a common normalization. The three measurements are projections $d_i\cdot x$ of $x=(A,B)$ onto unit directions $120^\circ$ apart. Their sum vanishes on every image. No border assumption enters.
+
+\sub{The letters set the range of a digit comparison}
+Choose a rival and a true digit. For a single letter the rival's weight minus the true digit's weight has a finite range of width $D$. Hold $x$ fixed. Choosing each letter independently makes the largest possible score gap minus the smallest exactly
+\[
+                  W(x)=D\sum_{i=1}^3|d_i\cdot x|.
+\]
+Each slot can reach either endpoint. Intermediate values can be missing.
+
+\centerline{\includegraphics[width=.75\linewidth]{ranges.pdf}}
+{\small Each dot gives the two coefficients of the 5-versus-6 gap for one of 3,600 sampled strings. We center the scalar weight interval and scale it to width one. Outlines are exact convex hulls. An arrow measures the smallest projection width.\par}
+
+\textbf{Optimality.} Among three unit directions, the Fourier choice maximizes $\min_{\|x\|=1} W(x)$. Order the three axes modulo $\pi$ and let their cyclic gaps be $g_i$, with sum $\pi$. At inputs perpendicular to each axis, the average of the three widths is
+\[
+             \frac{2D}{3}\sum_i\sin g_i \ \le\ \sqrt3\,D
+\]
+by concavity of sine. The minimum is at most this average. Equal spacing attains it. Between consecutive perpendiculars the sum of absolute cosines is concave, so a minimum occurs at an endpoint. Duplicating one of the original axes gives $\sqrt3 D/2$ there in the weakest direction.
+
+The range covers one comparison at a time. All ten digits must share the same letters.
+\newpage
+\heading{A controlled test at equal weight length}
+\sub{Two images force incompatible choices}
+For training image 8488, a 6, the other 54 terms favor 5 over 6 by 26.15. The three contributions to the score of 5 minus that of 6 from \key{]Ho} are $+16.39,+14.68,+0.21$. The final gap is $+5.14$. If we retain only $a,c$, even the best two letters give $-5.75$. With $b,c$ the best gap is $-2.70$. Thus the 6 needs $a,b$. On image 9346, a 9, that pair loses to 7 by at least $3.11$. Both examples were chosen after searching training data.
+
+For these numbers we divide intensities by 255, multiply features by $9072/\sqrt3$ and divide signed weights by $2^{63}$. The common scaling preserves the winners. For the three deletion choices in page order, a single rival proves at least 9, 33 and 49 original training hits impossible respectively, even allowing different letters per image.
+
+\sub{Where should the third letter go?}
+We change one triple at a time, restoring the original key between searches. Compare one letter on each phase against three letters on any two of the same phases, with the third repeating either. The second family gets independent signs for free. It has $3\cdot2\cdot3\cdot2=36$ layouts after commuting the doubled terms. Each layout has $95^3$ strings, including quote and backslash as raw choices. Escaping, signs and indexing could cost source bytes. Our comparison fixes only the number of weight characters.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+First feature&10&16&22&28&34&40&46&52\\\midrule
+All three&56,731&56,731&56,731&56,731&56,731&56,731&56,731&56,731\\
+Repeat one&56,560&56,529&56,731&56,663&56,661&56,734&56,652&56,557\\
+Difference&$+171$&$+202$&0&$+68$&$+70$&$-3$&$+79$&$+174$\\\bottomrule
+\end{tabular}
+\end{center}
+The three-phase layout wins six comparisons, ties one and loses one. The eight groups are the odd-channel triples at nonzero spatial frequencies. At zero frequency the sine response vanishes, so the input is one-dimensional. Each count is the best fit on the same 60,000 training images. At 52 the winning repeat is $a(w_{\key{]}}-w_{\key{o}})-b\,w_{\key{e}}$. Two unsigned letters reach 56,353. At 22, \key{Wxx} already equals $a(w_{\key{W}}-w_{\key{x}})$. At 40, a space affects only digits 0 and 1. Moving it from the third phase to the second improves the fit by three.
+
+\sub{How the search rules out a better string}
+Fix one rival per image. Its score minus the truth is $g+aP+bQ$ for candidate slopes $P,Q$. Round each slope to the nearest multiple of $1/q$ and add $(|a|+|b|)/(2q)+10^{-8}$ to favor the truth. A strictly negative result still forces an error. Tabulating these counts by digit pair gives an error lower bound for every string. All candidates that could tie or beat the incumbent receive a full ten-way check without rounding. We used $q=16$, or 64 at feature 22. This is a floating-point search with a safety allowance.
+
+\textbf{Scope.} These comparisons favor the original context. The other 54 characters come from a program using all three phases. A joint refit could behave differently. The counts measure in-sample fit. We did not use test images in this experiment.
+\newpage
+\heading{Can two rotated features do it?}
+Let $w_s$ contain the signed 64-bit powers $s^{11},\ldots,s^{20}$ after wraparound. Subtract its last component from the first nine to obtain $v_s\in\mathbb Z^9$. This preserves every digit comparison. For the 95 printable characters only \key{@} gives zero. For three distinct characters define
+\[
+        P_{ijk}=\operatorname{span}_{\R}\{v_i-v_k,\ v_j-v_k\}.
+\]
+Changing the two input coordinates by any invertible matrix leaves this output plane unchanged. Two ordinary letters can span only a plane $P_{ij\key{@}}$. Can a triangle without \key{@} give the same plane?
+
+\sub{A finite certificate for the actual power table}
+\textbf{No.} All $\binom{95}{3}=138{,}415$ triangles give different planes. Two planes share a line exactly when the triangles share an edge. That line is the direction of the edge.
+
+\textit{Verification.} Work modulo 61 after the signed wrap. Each triangle has rank two there. For columns $u,v$ of a plane, normalize the first nonzero entry of $u+t v$ for each of the 61 values of $t$, and of $v$. The check rejects a zero vector. Sort all normalized directions and count multiplicities $m$. There are 4,465 directions used 93 times and 8,166,485 used once. Therefore
+\[
+       \sum \binom{m}{2}=\binom{95}{2}\binom{93}{2}=19{,}101{,}270 .
+\]
+Pairs sharing an edge already force this many incidences. There is no room for another intersection or a coincident plane. Reduction modulo a prime cannot raise the rank of an integer matrix. Applying that fact to the two or four generators lifts every needed lower bound on rank to the reals.
+
+In particular, any two printable vectors generate one of just $\binom{94}{2}=4{,}371$ possible planes, or less than a plane. Seven of the eight original nonzero-frequency odd triples, including \key{]Ho}, use three distinct letters with no \key{@}. For each, two printable letters fail to reproduce the full map of score differences even with arbitrary linear mixing of the two inputs.
+
+\sub{What size dictionary could replace the triangles?}
+Suppose a fixed dictionary may contain arbitrary output directions. For each triple choose two directions and mix the input coordinates freely. To cover \emph{all} the planes exactly requires at least \textbf{4,418 directions}, and that suffices.
+
+A direction serving two different planes must be a shared edge. Replace any single-use direction by an edge of its triangle independent of the other chosen direction. Distinct edges have distinct directions by the intersection check. We now need two edges of each triangle. Two omitted edges cannot meet, so at most $\lfloor95/2\rfloor$ edges can be omitted. Conversely remove a maximum matching. Every triangle retains two independent edges, giving $\binom{95}{2}-47=4{,}418$ directions. This is a bound for an entire family of score maps. Individual predictions can survive much larger changes.
+
+{\small\textbf{Context and open question.} \link{https://github.com/paul-tian/mnist-154/tree/b915b1af269b2d21a078763866fa603d7c5f8489/experiments/basis46}{paul-tian} already tested a reduced basis and measured how folded weights can fall outside the alphabet. The plane test permits arbitrary changes of basis within a block. Can a jointly trained two-coordinate decoder close the gap at the same total source length? \link{https://github.com/WickedBlazer/Optimized-MNIST/tree/main/redundancy}{Code, counts and reproduction}.\par}
+\end{document}

@@ -1,0 +1,813 @@
+{
+  "dataset": "MNIST training",
+  "size": 60000,
+  "grid_steps_per_unit": 16,
+  "results": {
+    "shared": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 1,
+      "correct": 56731,
+      "keys": [
+        "]Ho"
+      ]
+    },
+    "two_52_53": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "strings": 9025,
+      "fully_scored": 10,
+      "correct": 56179,
+      "keys": [
+        "];"
+      ]
+    },
+    "two_52_54": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 9025,
+      "fully_scored": 2,
+      "correct": 56353,
+      "keys": [
+        "]e"
+      ]
+    },
+    "two_53_54": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 9025,
+      "fully_scored": 1,
+      "correct": 56335,
+      "keys": [
+        "Ho"
+      ]
+    },
+    "minus_52_53": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 31,
+      "correct": 56447,
+      "keys": [
+        "]No"
+      ]
+    },
+    "plus_52_53": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 253,
+      "correct": 56309,
+      "keys": [
+        "SN]",
+        "]NS"
+      ]
+    },
+    "minus_52_54": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 19,
+      "correct": 56516,
+      "keys": [
+        "]eH"
+      ]
+    },
+    "plus_52_54": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 28,
+      "correct": 56517,
+      "keys": [
+        "Re]",
+        "]eR"
+      ]
+    },
+    "minus_53_52": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 123,
+      "correct": 56452,
+      "keys": [
+        "p]k"
+      ]
+    },
+    "plus_53_52": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 66,
+      "correct": 56494,
+      "keys": [
+        "N]u",
+        "u]N"
+      ]
+    },
+    "minus_53_54": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 45,
+      "correct": 56506,
+      "keys": [
+        "HoF"
+      ]
+    },
+    "plus_53_54": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 93,
+      "correct": 56427,
+      "keys": [
+        "Hov",
+        "voH"
+      ]
+    },
+    "minus_54_52": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 71,
+      "correct": 56389,
+      "keys": [
+        "o]H"
+      ]
+    },
+    "plus_54_52": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 146,
+      "correct": 56354,
+      "keys": [
+        "e]e",
+        "P]e",
+        "e]P"
+      ]
+    },
+    "minus_54_53": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 51,
+      "correct": 56344,
+      "keys": [
+        "oH0"
+      ]
+    },
+    "plus_54_53": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 82,
+      "correct": 56336,
+      "keys": [
+        "`Ho",
+        "oH`"
+      ]
+    },
+    "signed_+52_-53_+52": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 18,
+      "correct_below": 56517
+    },
+    "signed_+52_-53_-52": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 11,
+      "correct": 56557,
+      "keys": [
+        "]eo"
+      ]
+    },
+    "signed_-52_+53_-52": {
+      "layout": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 2,
+      "correct_below": 56557
+    },
+    "signed_-52_-53_-52": {
+      "layout": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_+52_-54_+52": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 1,
+      "correct_below": 56557
+    },
+    "signed_+52_-54_-52": {
+      "layout": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_-52_+54_-52": {
+      "layout": [
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 2,
+      "correct_below": 56557
+    },
+    "signed_-52_-54_-52": {
+      "layout": [
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_+53_-52_+53": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 8,
+      "correct_below": 56557
+    },
+    "signed_+53_-52_-53": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 8,
+      "correct_below": 56557
+    },
+    "signed_-53_+52_-53": {
+      "layout": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 28,
+      "correct_below": 56557
+    },
+    "signed_-53_-52_-53": {
+      "layout": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 14,
+      "correct_below": 56557
+    },
+    "signed_+53_-54_+53": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 2,
+      "correct_below": 56557
+    },
+    "signed_+53_-54_-53": {
+      "layout": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 3,
+      "correct_below": 56557
+    },
+    "signed_-53_+54_-53": {
+      "layout": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 14,
+      "correct_below": 56557
+    },
+    "signed_-53_-54_-53": {
+      "layout": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 14,
+      "correct_below": 56557
+    },
+    "signed_+54_-52_+54": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_+54_-52_-54": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_-54_+52_-54": {
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_-54_-52_-54": {
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_+54_-53_+54": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 2,
+      "correct_below": 56557
+    },
+    "signed_+54_-53_-54": {
+      "layout": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 4,
+      "correct_below": 56557
+    },
+    "signed_-54_+53_-54": {
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    },
+    "signed_-54_-53_-54": {
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "strings": 857375,
+      "fully_scored": 0,
+      "correct_below": 56557
+    }
+  }
+}

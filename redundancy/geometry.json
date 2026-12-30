@@ -1,0 +1,110 @@
+{
+  "certificate": {
+    "modulus": 61,
+    "triples": 138415,
+    "shared_lines": 4465,
+    "planes_per_shared_line": 93,
+    "single_use_lines": 8166485,
+    "pair_incidences": 19101270
+  },
+  "printable": {
+    "alphabet": 95,
+    "fixed_pair_maps": 9025,
+    "triple_maps": 857281,
+    "planes": 138415,
+    "two_letter_planes": 4371,
+    "minimum_dictionary": 4418
+  },
+  "without_quote_and_backslash": {
+    "alphabet": 93,
+    "fixed_pair_maps": 8649,
+    "triple_maps": 804265,
+    "planes": 129766,
+    "two_letter_planes": 4186,
+    "minimum_dictionary": 4232
+  },
+  "Cranmer": {
+    "10": {
+      "key": "YUm",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "16": {
+      "key": "/_J",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "22": {
+      "key": "Wxx",
+      "rank": 1,
+      "needs_three_columns": false
+    },
+    "28": {
+      "key": "3f+",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "34": {
+      "key": "|#p",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "40": {
+      "key": "&0 ",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "46": {
+      "key": "G-R",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "52": {
+      "key": "]Ho",
+      "rank": 2,
+      "needs_three_columns": true
+    }
+  },
+  "Solstice": {
+    "10": {
+      "key": "Y!W",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "16": {
+      "key": "/QZ",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "22": {
+      "key": "-ff",
+      "rank": 1,
+      "needs_three_columns": false
+    },
+    "28": {
+      "key": "3*}",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "34": {
+      "key": "QS+",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "40": {
+      "key": "O0z",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "46": {
+      "key": "G}]",
+      "rank": 2,
+      "needs_three_columns": true
+    },
+    "52": {
+      "key": "Sv~",
+      "rank": 2,
+      "needs_three_columns": true
+    }
+  }
+}
