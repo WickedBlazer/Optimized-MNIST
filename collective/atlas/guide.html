@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How a 3 becomes a 7 · Reading 54 weights</title>
+    <style>
+      :root {
+        --paper: #fbf9f3;
+        --ink: #162e35;
+        --sub: #486064;
+        --line: #c8d1c9;
+        --wash: #efefe6;
+        --a: #007263;
+        --b: #b54326;
+        --violet: #5a4195;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1120px, 91vw);
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+      h1 {
+        font-size: clamp(42px, 5.6vw, 76px);
+        margin: 22px 0 12px;
+      }
+      h2 {
+        font-size: clamp(34px, 4vw, 54px);
+        margin: 10px 0 13px;
+      }
+      h3 {
+        font-size: 30px;
+      }
+      p {
+        max-width: 76ch;
+      }
+      b,
+      strong {
+        font-weight: 690;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+        font-size: 0.96em;
+        letter-spacing: 0;
+        font-weight: 600;
+      }
+      code {
+        color: var(--violet);
+      }
+      a {
+        color: var(--a);
+        text-underline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: transparent;
+        border: 1px solid #93a7a2;
+        padding: 9px 15px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        background: #dfe9e4;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      :focus-visible {
+        outline: 3px solid #7855c0;
+        outline-offset: 3px;
+      }
+      select {
+        padding-right: 10px;
+      }
+      .a {
+        color: var(--a);
+      }
+      .b {
+        color: var(--b);
+      }
+      .v {
+        color: var(--violet);
+      }
+      .muted,
+      small {
+        color: var(--sub);
+      }
+      small,
+      .small {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .eyebrow,
+      nav {
+        font: 700 12.5px/1.3 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 23px 0 18px;
+        border-bottom: 1px solid var(--ink);
+      }
+      nav strong {
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-grid;
+        grid-template-columns: repeat(3, 5px);
+        gap: 2px;
+      }
+      .brand i {
+        height: 5px;
+        background: var(--a);
+      }
+      .brand i:nth-child(2n) {
+        background: var(--b);
+      }
+      .brand i:nth-child(5) {
+        visibility: hidden;
+      }
+      .intro {
+        font-size: clamp(17px, 1.7vw, 21px);
+        color: var(--sub);
+        max-width: 88ch;
+      }
+      .lead {
+        padding-bottom: 26px;
+      }
+      #top {
+        padding-bottom: 18px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.16fr 1fr;
+        align-items: center;
+        border-block: 1px solid var(--line);
+        padding: 27px 0;
+        gap: 5%;
+      }
+      .drawings {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8%;
+        text-align: center;
+        position: relative;
+      }
+      .bridge {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+        font-size: 24px;
+        line-height: 1;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        aspect-ratio: 1;
+      }
+      figcaption {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      .drawings canvas {
+        margin: 10px auto;
+        width: 100%;
+        border: 1px solid var(--line);
+      }
+      .prediction {
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: 650;
+      }
+      .headline {
+        font-size: clamp(26px, 2.3vw, 32px);
+        margin-bottom: 10px;
+      }
+      .compact {
+        font-size: 16px;
+        color: var(--sub);
+        line-height: 1.5;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .actions.center {
+        justify-content: center;
+      }
+      .rule {
+        height: 1px;
+        background: var(--line);
+        margin: 16px 0;
+      }
+      .ledger {
+        margin: 16px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .amount {
+        display: grid;
+        grid-template-columns: 125px 1fr 68px;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 560;
+      }
+      .amount b {
+        text-align: right;
+        font: 700 16px var(--mono);
+      }
+      .bar {
+        position: relative;
+        display: block;
+        background: #e5e7de;
+        height: 11px;
+        border-radius: 2px;
+      }
+      .bar i {
+        height: 100%;
+        display: block;
+        background: currentColor;
+        border-radius: 2px;
+      }
+      .amount.total {
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+      }
+      .amount.total .bar {
+        height: 15px;
+      }
+      .strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .strip .actions span {
+        margin-right: 6px;
+      }
+      .aside {
+        margin-top: 12px;
+      }
+      .panel {
+        padding: 24px 26px;
+        background: var(--wash);
+        border-radius: 7px;
+      }
+      section {
+        padding: 44px 0;
+        border-top: 1px solid var(--ink);
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .legend b {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .legend b:before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+      #hybrid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .seg {
+        display: flex;
+        align-items: stretch;
+      }
+      .seg button {
+        border-radius: 0;
+        flex: 1;
+        white-space: nowrap;
+      }
+      .seg button + button {
+        margin-left: -1px;
+      }
+      .seg button:first-child {
+        border-radius: 6px 0 0 6px;
+      }
+      .seg button:last-child {
+        border-radius: 0 6px 6px 0;
+      }
+      .calculation {
+        font-size: 18px;
+        margin: 10px 0;
+      }
+      .calculation span {
+        font-weight: 700;
+      }
+      .result {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .big {
+        font:
+          400 66px/1 Georgia,
+          serif;
+      }
+      .result label {
+        max-width: 20em;
+      }
+      details {
+        margin-top: 17px;
+        color: var(--sub);
+        font-size: 15px;
+      }
+      summary {
+        color: var(--ink);
+        font-weight: 650;
+        width: fit-content;
+      }
+      details p {
+        margin-top: 10px;
+        max-width: 87ch;
+      }
+      .stencils {
+        margin: 22px 0 28px;
+        border-top: 1px solid var(--line);
+      }
+      .stencil {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.35fr) minmax(230px, 1fr) minmax(170px, 0.76fr);
+        gap: 5%;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .stencil canvas {
+        aspect-ratio: 2;
+      }
+      .stencil h3 {
+        font-size: 26px;
+        margin-bottom: 6px;
+      }
+      .stencil .score {
+        font:
+          400 39px/1 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        text-align: center;
+      }
+      .duo canvas {
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+      }
+      .duo figcaption {
+        margin-top: 6px;
+        font: 600 14px var(--mono);
+      }
+      .math {
+        font: 15px/1.65 var(--mono);
+        overflow-wrap: anywhere;
+        color: var(--ink);
+      }
+      .note {
+        border-left: 4px solid var(--a);
+        padding: 4px 0 4px 19px;
+      }
+      .shortcuts {
+        margin: 24px 0 16px;
+      }
+      .shortcut {
+        font: 600 15px var(--mono);
+        letter-spacing: 0;
+      }
+      #key {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 12px;
+        margin: 12px 0 9px;
+      }
+      #key div {
+        display: flex;
+        position: relative;
+        justify-content: stretch;
+        gap: 2px;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 4px;
+      }
+      #key button {
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+        height: 34px;
+        border: none;
+        border-radius: 4px;
+        font: 600 19px var(--mono);
+        background: var(--wash);
+      }
+      #key .active {
+        border-color: var(--violet);
+      }
+      #key .active button {
+        background: #e6dff4;
+      }
+      #key button:hover,
+      #key button[aria-pressed="true"] {
+        color: white;
+        background: var(--violet);
+      }
+      .settings {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0;
+      }
+      .settings label {
+        font-size: 15px;
+        font-weight: 620;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .settings .seg {
+        margin-left: auto;
+      }
+      #probe {
+        display: grid;
+        grid-template-columns: 0.88fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .probe-head {
+        margin-bottom: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .probe-head span {
+        font: 700 14px var(--mono);
+        color: var(--sub);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7%;
+      }
+      .grid2 canvas {
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .grid2 figcaption {
+        margin-bottom: 6px;
+      }
+      .ledger2 {
+        margin-top: 8px;
+      }
+      .ledger2 div {
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ledger2 b {
+        font: 700 17px var(--mono);
+      }
+      .empty {
+        color: var(--sub);
+      }
+      #story {
+        margin-bottom: 9px;
+        min-height: 3em;
+      }
+      #mathline {
+        font: 600 15px/1.5 var(--mono);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      #scores {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        margin: 12px 0 8px;
+        gap: 5px;
+      }
+      #scores div {
+        text-align: center;
+        font: 14px var(--mono);
+        padding: 8px 0;
+        background: var(--wash);
+        border-radius: 4px;
+      }
+      #scores b {
+        display: block;
+        font: 600 18px system-ui;
+        margin-bottom: 3px;
+      }
+      #scores .won {
+        background: var(--ink);
+        color: white;
+      }
+      .badge {
+        font-weight: 650;
+        font-size: 16px;
+      }
+      .scoretitle {
+        margin-top: 18px;
+      }
+      #traces {
+        margin-top: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 5px;
+      }
+      th {
+        text-align: right;
+        color: var(--sub);
+        font-weight: 570;
+      }
+      td {
+        font-family: var(--mono);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: bold;
+      }
+      .em {
+        background: #e9e4f3;
+      }
+      .explainer {
+        max-width: 85ch;
+        margin: 16px 0;
+      }
+      footer {
+        font-size: 14px;
+        color: var(--sub);
+        padding: 24px 0 38px;
+        border-top: 1px solid var(--ink);
+      }
+      footer p + p {
+        margin-top: 8px;
+      }
+      footer p {
+        max-width: 95ch;
+      }
+      @media (max-width: 940px) {
+        .hero {
+          gap: 3%;
+          grid-template-columns: 1fr 1fr;
+        }
+        .bridge {
+          font-size: 18px;
+        }
+        .prediction {
+          font-size: 17px;
+        }
+        #key {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .panel {
+          padding: 20px;
+        }
+        .settings .seg {
+          margin-left: 0;
+        }
+        .stencil {
+          gap: 3%;
+        }
+        .amount {
+          grid-template-columns: 115px 1fr 60px;
+        }
+        #probe {
+          gap: 3%;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+        nav {
+          font-size: 11px;
+          letter-spacing: 0.045em;
+          padding: 16px 0 14px;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        .lead {
+          padding-bottom: 18px;
+        }
+        .hero,
+        #hybrid,
+        #probe {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .hero {
+          padding: 18px 0;
+        }
+        .drawings {
+          width: min(100%, 480px);
+          margin: auto;
+        }
+        .bridge {
+          font-size: 19px;
+        }
+        .strip {
+          padding: 13px 0;
+        }
+        .strip .actions span {
+          font-size: 14px;
+        }
+        .ledger {
+          margin: 12px 0;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        .stencil {
+          grid-template-columns: 1.6fr 1fr;
+          gap: 14px;
+        }
+        .stencil > div:first-child {
+          grid-column: 1/-1;
+        }
+        .stencil .score {
+          font-size: 34px;
+        }
+        .stencil h3 {
+          font-size: 25px;
+        }
+        .settings {
+          gap: 10px;
+        }
+        .grid2 {
+          margin: auto;
+          max-width: 480px;
+        }
+        .settings label {
+          font-size: 14px;
+        }
+        .grid2 figcaption,
+        .drawings figcaption {
+          font-size: 14px;
+        }
+        .compact {
+          font-size: 15px;
+        }
+        .settings .seg {
+          width: 100%;
+        }
+        #scores {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        .settings select,
+        button {
+          font-size: 14px;
+          padding: 9px 11px;
+        }
+        #key {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+        }
+        .shortcut {
+          font-size: 14px;
+        }
+        .probe-head h3 {
+          font-size: 25px;
+        }
+        section {
+          padding: 32px 0;
+        }
+        .intro {
+          font-size: 17px;
+        }
+        td,
+        th {
+          font-size: 13px;
+          padding: 7px 3px;
+        }
+        .right-note {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        #key {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .strip .actions {
+          width: 100%;
+        }
+        .strip .actions span {
+          width: 100%;
+        }
+        .strip .actions button {
+          flex: 1;
+        }
+        .eyebrow {
+          font-size: 12px;
+        }
+        .seg button {
+          padding: 10px 8px;
+          font-size: 13px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        .stencil .score {
+          font-size: 30px;
+        }
+        .amount {
+          font-size: 14px;
+          gap: 8px;
+        }
+        .amount b {
+          font-size: 15px;
+        }
+        .duo {
+          gap: 6px;
+        }
+        .duo figcaption {
+          font-size: 13px;
+        }
+        .prediction {
+          font-size: 15px;
+        }
+        .settings label:first-child {
+          width: 100%;
+        }
+        #story {
+          min-height: 0;
+        }
+        #key button {
+          height: 36px;
+        }
+        .ledger2 div,
+        .ledger2 b {
+          font-size: 14px;
+        }
+        .result .big {
+          font-size: 56px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        #probe {
+          padding: 12px;
+        }
+      }
+      @media print {
+        main {
+          width: 100%;
+        }
+        section,
+        .hero,
+        .stencil,
+        .panel,
+        figure {
+          break-inside: avoid;
+        }
+        button,
+        select {
+          print-color-adjust: exact;
+        }
+        section {
+          break-before: page;
+        }
+        .strip,
+        .shortcuts {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+      }
+      #strokePanel {
+        border-block: 1px solid var(--line);
+        padding: 23px 0;
+        margin: 25px 0;
+      }
+      #bars {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4%;
+        margin: 18px 0;
+      }
+      #bars canvas {
+        border: 1px solid var(--line);
+        cursor: crosshair;
+      }
+      #bars figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        gap: 4px;
+        font-size: 14px;
+      }
+      #bars b {
+        font: 700 16px var(--mono);
+      }
+      #barstory {
+        margin-bottom: 6px;
+      }
+      #groups {
+        max-width: 660px;
+        margin-top: 16px;
+      }
+      @media (max-width: 760px) {
+        #bars {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px 6%;
+        }
+        #bars figcaption {
+          font-size: 13px;
+        }
+        #bars b {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        #isolate,
+        #jump {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #jump button {
+          font-size: 13px;
+          padding-inline: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <strong
+          ><span class="brand" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+          >Inside 54 weights</strong
+        ><span class="right-note">Solstice &nbsp; / &nbsp; 147 bytes &nbsp; / &nbsp; MNIST</span
+        ><a href="#letters">Explore the key ↓</a>
+      </nav>
+      <div id="top">
+        <div class="lead">
+          <h1>How a <span class="b">3</span> becomes a <span class="a">7</span></h1>
+          <p class="intro">
+            This model stores its weights in 54 characters. Move this 3 two pixels left. Three
+            characters, <code>&amp;zw</code>, explain most of the change in the model’s answer.
+          </p>
+        </div>
+        <div class="hero">
+          <div class="drawings">
+            <figure>
+              <figcaption>Original</figcaption>
+              <canvas id="before" aria-label="An unaltered handwritten 3"></canvas>
+              <div class="prediction b">Model reads 3</div>
+            </figure>
+            <span class="bridge" aria-hidden="true">←</span>
+            <figure>
+              <figcaption id="aftertitle">Two pixels left</figcaption>
+              <canvas id="after" aria-label="The identical 3, shifted"></canvas>
+              <div class="prediction" id="afterlabel"></div>
+            </figure>
+          </div>
+          <div aria-live="polite">
+            <h3 class="headline">What changed the vote?</h3>
+            <p class="compact" id="leads"></p>
+            <div class="ledger" id="change"></div>
+            <p id="take" class="compact"></p>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="actions" id="step">
+            <span>Move the second 3</span><button>Original</button><button>1 px left</button
+            ><button>2 px left</button>
+          </div>
+          <small>The model scores all ten digits. The bars track the change in 7’s lead over 3.</small>
+        </div>
+        <div class="panel" id="hybrid">
+          <div>
+            <h3>Isolate the three letters.</h3>
+            <p class="compact aside">
+              Start with the original 3. Give only <code>&amp;zw</code> its measurements from two pixels
+              left. Then try the reverse.
+            </p>
+            <div class="actions aside" id="isolate">
+              <button>Only &amp;zw</button><button>All except &amp;zw</button><button>All 54</button
+              ><button>Original</button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <div class="result">
+              <strong class="big" id="hywinner"></strong>
+              <div>
+                <div class="eyebrow">Model’s answer</div>
+                <b id="hylead"></b>
+              </div>
+            </div>
+            <p class="compact" id="hynote"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Why these three? See all 18 groups.</summary>
+          <p>
+            The 54 measurements form 18 groups of three. I tried replacing each group alone with its
+            shifted values. Only <code>&amp;zw</code> makes 7 win on this 3. No single slot does it
+            alone. Some other pairs of slots also work.
+          </p>
+          <p>
+            The first six groups only measure global properties or differences between rows. A horizontal
+            move leaves them unchanged. The next six add 7.38 points to 7’s lead, and the last six add
+            16.26.
+          </p>
+          <div id="groups"></div>
+          <p>
+            The last two columns give the ten-way prediction with only this group shifted or with every
+            group except this one shifted. A middle dot represents a space.
+          </p>
+        </details>
+        <details>
+          <summary>How unusual is this example?</summary>
+          <p>
+            I chose this 3 because the switch is easy to trace. Of the first 40,000 MNIST training
+            images, 3,325 labeled 3s had at least two blank layers around the ink both before and
+            after the shift. The model got 3,134 right at first. Only 49 became 7s. Of those,
+            moving just <code>&amp;zw</code> produced a 7 in 36 cases. Freezing it preserved a 3 in
+            39. Both results held in 31 cases. These are descriptive counts on training
+            data.
+          </p>
+          <p>
+            The two partial edits mix internal readings. A real image need not exist for a mixture. Other
+            edits can also flip the answer.
+          </p>
+        </details>
+      </div>
+      <section id="bands">
+        <div class="eyebrow">01 &nbsp;/&nbsp; Position</div>
+        <h2>What does <code>&amp;zw</code> see?</h2>
+        <p class="intro">
+          The three letters combine into three fixed patterns of weights. Each pattern counts a different
+          property of the ink. Slide the 3 across them and watch which strokes land on green.
+        </p>
+        <div class="row aside">
+          <div class="actions" id="view">
+            <button>Fixed weights</button><button>Actual votes</button>
+          </div>
+          <div class="legend"><b class="b">Toward 3</b><b class="a">Toward 7</b></div>
+        </div>
+        <p class="compact aside" id="modeinfo"></p>
+        <div class="stencils" id="stencils"></div>
+        <p class="note">
+          <strong>Together, these letters still favor 3.</strong> Their support falls from 61.41 to 43.78
+          points. That 17.64-point loss alone is enough to erase 3’s original 16.19-point lead. Values
+          are rounded separately.
+        </p>
+        <details>
+          <summary>Show the three measurements and the math</summary>
+          <p>
+            Read the diagrams as original → two pixels left. At each pixel, multiply a local measurement
+            by the color’s signed weight. Add over the page. The first measurement is nonnegative. The
+            other two can change sign, so use <b>Actual votes</b> to see which way each pixel
+            contributes.
+          </p>
+          <p>
+            Let <i>I</i> be ink between 0 and 1. <i>Dₓ</i> and <i>Dᵧ</i> take centered differences across
+            columns and rows, with one-sided differences at the boundary. At column <i>x</i>, let
+            <i>c</i> = cos(2π<i>x</i>/27) and <i>s</i> = sin(2π<i>x</i>/27). The three measurements are
+          </p>
+          <p class="math">A = I(x,y) I(x+1,y)<br />B = −I (Dₓ + Dᵧ)² I<br />C = I (Dᵧ² − Dₓ²) I</p>
+          <p>
+            Each letter supplies a digit-specific cost. Subtract the 7 weight from the 3 weight at each
+            of slots 37–39. Call those differences <i>a, b, d</i>. They are about −0.604, +0.638 and
+            +1.061. Combining them gives the fixed weights below.
+          </p>
+          <p class="math">A × 2(a+b+d) [c(x)−c(x+1)] / √3<br />B × (b+d−2a) c / √3<br />C × (d−b) s</p>
+          <p>
+            The first identity pairs neighboring pixels in the horizontal derivative. The vertical
+            derivative cancels because the weight is constant down each column. The image needs a blank
+            perimeter. Each pattern combines weights from multiple letters.
+          </p>
+        </details>
+      </section>
+      <section id="letters">
+        <div class="eyebrow">02 &nbsp;/&nbsp; The complete key</div>
+        <h2>One measurement, ten weights</h2>
+        <p class="intro">
+          The slot tells you <strong>what to measure</strong>. The letter tells you
+          <strong>how much it counts</strong> for each digit. Multiply the measurement by those weights,
+          then add all 54 contributions. The digit with the <strong>lowest cost</strong> wins.
+        </p>
+        <div class="actions shortcuts" id="jump">
+          <button class="shortcut">u · global</button><button class="shortcut">&amp;zw · location</button
+          ><button class="shortcut">-ff · cancellation</button
+          ><button class="shortcut">Sv~ · redundancy</button>
+        </div>
+        <div id="key" aria-label="Choose any of the 54 weight slots"></div>
+        <small
+          >Choose any character. A raised dot <b>·</b> marks a space. The underline groups three related
+          measurements.</small
+        >
+        <div class="settings">
+          <label
+            >Input
+            <select id="image">
+              <option>Handwritten 7</option>
+              <option>Original 3</option>
+              <option>3 moved 1 px left</option>
+              <option>3 moved 2 px left</option>
+            </select></label
+          >
+          <label
+            >Lead of
+            <select id="first"></select
+          ></label>
+          <label
+            >over
+            <select id="second"></select
+          ></label>
+          <div class="seg" id="scope">
+            <button>One slot</button><button>Triple</button><button>All 54</button>
+          </div>
+        </div>
+        <div class="panel" id="probe">
+          <div>
+            <div class="probe-head">
+              <h3 id="probeTitle"></h3>
+              <span id="probeRange"></span>
+            </div>
+            <div class="grid2">
+              <figure>
+                <figcaption>Ink</figcaption>
+                <canvas id="ink" aria-label="Selected input"></canvas>
+              </figure>
+              <figure>
+                <figcaption>Signed contribution</figcaption>
+                <canvas id="heat" aria-label="Map of signed score contributions"></canvas>
+              </figure>
+            </div>
+            <div class="row aside">
+              <div class="legend" id="maplabels"></div>
+              <small>White ≈ zero</small>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <p id="story" class="compact"></p>
+            <div id="mathline"></div>
+            <div class="ledger2" id="ledger"></div>
+            <div class="actions aside">
+              <button id="mute"></button><span class="badge" id="readout"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row scoretitle"><b>All ten costs</b><small id="state"></small></div>
+        <div id="scores"></div>
+        <small
+          >Smallest cost highlighted. A muted slot uses <code>@</code>, whose ten weights are all
+          zero.</small
+        >
+        <div id="traces"></div>
+        <div id="strokePanel">
+          <h3>Where does a tiny stroke count most?</h3>
+          <p class="compact aside">
+            Put three pixels of ink on an empty page. Each square below shows the vote from
+            <b id="probeName"></b> at every possible center in a 22 × 22 grid. The colors all use the
+            same scale. Tap a location to compare the four directions.
+          </p>
+          <div class="actions aside" id="quick">
+            <button>u</button>
+            <button>&amp;zw</button>
+            <button>Sv~</button>
+            <button>All 54</button>
+          </div>
+          <div class="row aside">
+            <div class="legend" id="strokeLegend"></div>
+            <small>Original weights &nbsp;·&nbsp; <span id="at"></span></small>
+          </div>
+          <div id="bars"></div>
+          <p class="compact" id="barstory"></p>
+          <small
+            >These are separate experiments on isolated strokes. When strokes touch, neighboring pixels
+            interact, so adding the four results would give a different calculation.</small
+          >
+        </div>
+        <details>
+          <summary>Where do the ten weights come from?</summary>
+          <p id="power"></p>
+          <div id="coeffs"></div>
+          <p>
+            A byte is raised to powers 11 through 20. Each product wraps around as a signed 64-bit
+            integer. Here we divide by 2⁶³ to keep the numbers readable. The same letter always supplies
+            the same vector. Its position determines which measurement it multiplies. Try the two
+            <code>&amp;</code> symbols at slots 37 and 43.
+          </p>
+        </details>
+        <details>
+          <summary>How to read the colored pixels</summary>
+          <p>
+            The map distributes the selected contribution over the image using a discrete form of
+            integration by parts. The signed numbers add to the exact original contribution, even when
+            muted. Darkness is scaled to the strongest pixel in the map. Several allocations give the
+            same total. Erasing a pixel changes neighboring measurements too.
+          </p>
+          <p>
+            For a blank outer ring, slot 2 measures the sum of (Dₓ I + Dᵧ I)² divided by √3. Use half
+            weight on the outermost row or column, one quarter at corners. Ink edges crossing the
+            down-right diagonal contribute strongly. The result is nonnegative. Divide every class cost
+            by that same positive reading and <code>u</code> becomes a fixed starting cost for each
+            class.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <p>
+          <b>Two examples from Solstice’s 147-byte variant of Miles Cranmer’s MNIST program.</b> Inputs
+          are MNIST training rows 5531 and 16871, numbered from zero. Scores use a common positive scale
+          and the guide recomputes them locally. Values may differ by one in the last decimal due to
+          rounding.
+        </p>
+        <p>
+          MNIST by Y. LeCun, C. Cortes and C. J. C. Burges. Digit images and adaptations under
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+          <a href="https://github.com/WickedBlazer/Optimized-MNIST/tree/main/collective/atlas"
+            >Source, exact identities and numerical checks</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script>
+const KEY=" u (:&hIWY!Wra./QZK1I-ffSx{3*}skoQS+&zwO0z&SsG}].b%Sv~", RAW=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,61,148,245,253,209,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,22,85,85,85,182,190,190,253,252,252,252,137,0,0,0,0,0,0,0,0,0,123,232,188,232,171,206,232,237,252,253,252,252,252,252,253,252,252,185,4,0,0,0,0,0,0,0,0,0,28,212,252,252,253,252,252,236,215,190,189,180,84,111,253,252,212,28,0,0,0,0,0,0,0,0,0,0,0,21,68,59,42,42,42,31,18,0,0,0,27,211,253,217,29,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31,218,253,230,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,213,252,252,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,22,187,252,252,252,189,232,231,185,106,0,0,0,0,0,0,0,0,0,0,0,0,0,64,64,117,169,169,253,252,252,252,252,216,189,129,0,0,0,0,0,0,0,0,0,0,18,106,106,176,211,253,252,252,252,252,253,252,252,182,59,18,0,0,0,0,0,0,0,0,0,0,0,0,254,253,253,253,253,230,211,250,253,253,212,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,63,63,63,63,27,0,232,252,252,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,136,251,221,82,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,183,252,247,98,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,132,253,252,99,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,82,253,255,142,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,43,197,252,239,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135,252,252,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,232,252,155,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,71,249,199,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,114,238,253,253,253,255,253,253,253,174,114,113,113,38,0,0,0,0,0,0,0,0,0,0,0,0,0,140,253,252,252,252,252,253,252,252,252,252,253,252,252,234,100,0,0,0,0,0,0,0,0,0,0,0,0,110,253,252,252,252,252,253,252,252,252,252,253,252,252,252,112,0,0,0,0,0,0,0,0,0,0,0,0,0,84,84,84,84,84,84,84,84,118,252,253,252,252,233,37,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,215,252,253,252,252,145,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,114,113,222,253,253,255,253,133,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19,178,240,253,252,252,252,252,253,98,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,57,182,209,252,252,253,252,252,252,252,253,233,75,0,0,0,0,0,0,0,0,0,0,0,0,7,13,107,253,252,252,252,252,253,242,223,242,252,253,252,195,0,0,0,0,0,0,0,0,0,0,0,0,135,189,252,253,252,252,252,173,112,74,0,91,252,253,252,195,0,0,0,0,0,0,0,0,0,0,0,226,253,253,253,255,215,140,47,0,0,0,0,92,253,255,253,196,0,0,0,0,0,0,0,0,0,0,0,225,252,252,204,106,18,0,0,0,0,0,51,243,252,253,252,70,0,0,0,0,0,0,0,0,0,0,0,50,55,55,25,0,0,0,0,0,0,0,166,252,252,253,154,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,29,154,234,252,252,240,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,203,253,252,252,252,252,63,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,114,113,144,253,253,255,253,253,178,63,0,0,0,0,0,0,0,0,0,0,0,0,0,101,225,225,225,240,253,252,252,252,252,253,176,136,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,222,252,252,252,252,253,252,252,252,220,133,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,146,249,252,252,252,253,252,198,84,37,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,146,252,252,252,253,127,25,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]];
+// Exact for images with a blank outermost ring. See README.md for the identities.
+const range = (n) => Array.from({ length: n }, (_, i) => i);
+const N = 28,
+  area = N * N,
+  pixels = range(area),
+  slots = range(54),
+  digits = range(10);
+const rt = Math.sqrt(3),
+  sum = (a) => a.reduce((s, v) => s + v, 0);
+const winner = (a) => a.indexOf(Math.min(...a));
+const gap = (s, a = 7, b = 3) => s[b] - s[a];
+const cols = pixels.map((i) => i % N),
+  rows = pixels.map((i) => Math.floor(i / N));
+const rim = (x) => x === 0 || x === N - 1;
+const measure = pixels.map((i) => ((rim(cols[i]) ? 0.5 : 1) * (rim(rows[i]) ? 0.5 : 1) * 2) / rt);
+const vector = (ch) =>
+  digits.map((k) => Number(BigInt.asIntN(64, BigInt(ch.charCodeAt(0)) ** BigInt(k + 11))) / 2 ** 63);
+const W = Array.from(KEY, vector);
+const positions = [36, 37, 38];
+const weighted = (features, ids = slots) =>
+  digits.map((k) => sum(ids.map((j) => features[j] * W[j][k])));
+const dif = (z, i, stride) => {
+  const x = stride === 1 ? cols[i] : rows[i];
+  return x === 0
+    ? z[i + stride] - z[i]
+    : x === N - 1
+      ? z[i] - z[i - stride]
+      : (z[i + stride] - z[i - stride]) / 2;
+};
+function gradient(z) {
+  return [1, N].map((stride) => pixels.map((i) => dif(z, i, stride)));
+}
+function shifted(x, left) {
+  return pixels.map((i) => (cols[i] + left < N ? x[i + left] : 0));
+}
+function evaluate(I) {
+  if (I.length !== area || I.some((v, i) => v !== 0 && (rim(cols[i]) || rim(rows[i]))))
+    throw new Error("A blank perimeter is required");
+  const [dx, dy] = gradient(I);
+  const maps = slots.map(() => new Float64Array(area));
+  for (let k = 0; k < 9; k++) {
+    const u = Math.floor(k / 3),
+      v = k % 3;
+    const phase = pixels.map((i) => 2 * Math.PI * ((u * cols[i]) / 54 + (v * rows[i]) / 28));
+    const c = phase.map(Math.cos),
+      s = phase.map(Math.sin);
+    const [cx, cy] = gradient(I.map((x, i) => x * c[i]));
+    const [sx, sy] = gradient(I.map((x, i) => x * s[i]));
+    for (const i of pixels) {
+      const x = dx[i],
+        y = dy[i];
+      const L = (I[i] * (c[i] * (x - y) - (cx[i] - cy[i]))) / 2;
+      const P = -(cx[i] + cy[i]) * (x + y);
+      const Q = cx[i] * x - cy[i] * y,
+        R = sx[i] * x - sy[i] * y;
+      const M = -(sx[i] - sy[i]) * (x - y);
+      const z = [
+        2 * L + P,
+        2 * L - P / 2 - (rt * R) / 2,
+        2 * L - P / 2 + (rt * R) / 2,
+        Q,
+        -Q / 2 - (rt * M) / 2,
+        -Q / 2 + (rt * M) / 2,
+      ];
+      for (let a = 0; a < 6; a++) maps[6 * k + a][i] = measure[i] * z[a];
+    }
+  }
+  const f = maps.map(sum),
+    scores = weighted(f),
+    group = weighted(f, positions);
+  return { I, maps, f, scores, group, parts: threeTerms(I, dx, dy) };
+}
+// For &zw, separate three fixed column masks from three moving measurements.
+// The ink term uses the product of a pixel with its right neighbor.
+function threeTerms(I, dx, dy) {
+  const [a, b, c] = positions.map((j) => gap(W[j]));
+  const r = 2 * (a + b + c),
+    p = a - (b + c) / 2,
+    d = (rt * (c - b)) / 2;
+  const [xx, xy] = gradient(dx),
+    [, yy] = gradient(dy);
+  const wave = (x) => Math.cos((2 * Math.PI * x) / 27);
+  const masks = [
+    cols.map((x) => (r / rt) * (wave(x) - wave(x + 1))),
+    cols.map((x) => ((-2 * p) / rt) * wave(x)),
+    cols.map((x) => ((2 * d) / rt) * Math.sin((2 * Math.PI * x) / 27)),
+  ];
+  const signals = [
+    I.map((v, i) => (cols[i] === 27 ? 0 : v * I[i + 1])),
+    I.map((v, i) => -v * (xx[i] + 2 * xy[i] + yy[i])),
+    I.map((v, i) => v * (yy[i] - xx[i])),
+  ];
+  const products = signals.map((m, k) => m.map((v, i) => v * masks[k][i]));
+  return { masks, signals, products, totals: products.map(sum) };
+}
+function combine(reference, move, changeGroup, changeRest) {
+  const g = changeGroup ? move : reference,
+    r = changeRest ? move : reference;
+  return digits.map((k) => r.scores[k] - r.group[k] + g.group[k]);
+}
+const [seven, three] = RAW.map((I) => I.map((x) => x / 255));
+const examples = [seven, three, shifted(three, 1), shifted(three, 2)].map(evaluate);
+
+// Scan a three-pixel stroke. All centers are two pixels or more from a
+// support-clipping position. Only three sites have nonzero ink, so evaluate
+// the original ink-times-derivatives formula just there, before summation by parts.
+const directions = [
+  [0, 1],
+  [1, 0],
+  [1, -1],
+  [1, 1],
+];
+const centers = range(22 * 22).map((i) => N * (3 + Math.floor(i / 22)) + 3 + (i % 22));
+function scan(dy, dx) {
+  const step = N * dy + dx,
+    mid = 13 * N + 13;
+  const I = pixels.map((i) => Number(i === mid || Math.abs(i - mid) === step));
+  const [ix, iy] = gradient(I),
+    [xx, xy] = gradient(ix),
+    [, yy] = gradient(iy);
+  const readings = centers.map(() => new Float64Array(54));
+  for (let k = 0; k < 9; k++) {
+    const u = Math.floor(k / 3),
+      v = k % 3;
+    const phi = pixels.map((i) => 2 * Math.PI * ((u * cols[i]) / 54 + (v * rows[i]) / 28));
+    const c = phi.map(Math.cos),
+      s = phi.map(Math.sin);
+    for (const off of [-step, 0, step]) {
+      const i = mid + off,
+        l = 2 * (ix[i] - iy[i]),
+        p = yy[i] + xx[i] + 2 * xy[i],
+        m = yy[i] + xx[i] - 2 * xy[i],
+        q = yy[i] - xx[i];
+      for (let n = 0; n < centers.length; n++) {
+        const a = centers[n] + off,
+          co = (c[a] * 2) / rt,
+          si = s[a],
+          f = readings[n];
+        f[6 * k] += co * (l + p);
+        f[6 * k + 1] += co * (l - p / 2) - si * q;
+        f[6 * k + 2] += co * (l - p / 2) + si * q;
+        f[6 * k + 3] += co * q;
+        f[6 * k + 4] += (-co * q) / 2 - si * m;
+        f[6 * k + 5] += (-co * q) / 2 + si * m;
+      }
+    }
+  }
+  return readings;
+}
+const probes = directions.map(([dy, dx]) => scan(dy, dx));
+
+    </script>
+    <script>
+const el = (id) => document.getElementById(id);
+const txt = (id, s) => {
+  el(id).textContent = s;
+};
+const fmt = (v, n = 2) => Math.abs(v).toFixed(n);
+const signed = (v, n = 2) => (Number(fmt(v, n)) === 0 ? "" : v > 0 ? "+" : "−") + fmt(v, n);
+const color = (v) => (Math.abs(v) < 1e-10 ? "muted" : v > 0 ? "a" : "b");
+const val = (v, n = 2) => '<span class="' + color(v) + '">' + signed(v, n) + "</span>";
+const buttons = (id) => Array.from(el(id).querySelectorAll("button"));
+function press(id, k) {
+  buttons(id).forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+}
+function wire(id, k, fn) {
+  buttons(id).forEach((b, i) =>
+    b.addEventListener("click", () => {
+      press(id, i);
+      fn(i);
+    }),
+  );
+  press(id, k);
+}
+const white = [255, 254, 250],
+  ink = [21, 46, 52],
+  green = [0, 112, 97],
+  red = [190, 68, 38];
+const blend = (a, b, v) => a.map((x, j) => Math.round((1 - v) * x + v * b[j]));
+const scaleMax = (a) => Math.max(1e-10, ...a.map(Math.abs));
+function draw(id, im, data = null, style = "ink", scale = 1, between = false) {
+  const e = el(id),
+    ctx = e.getContext("2d"),
+    s = 20;
+  e.width = e.height = s * N;
+  for (const i of pixels) {
+    // A horizontal pair occupies the two half-pixels adjoining its midpoint.
+    if (between) {
+      for (const half of [0, 1]) {
+        const q = i - 1 + half,
+          t = cols[i] === 0 && half === 0 ? 0 : data[q] / scale;
+        const shade = blend(
+          white,
+          t > 0 ? green : red,
+          style === "mask" ? 0.51 * Math.abs(t) : Math.sqrt(Math.abs(t)),
+        );
+        const rgb = style === "mask" ? blend(shade, ink, im[i] * 0.86) : shade;
+        ctx.fillStyle = "rgb(" + rgb.join(",") + ")";
+        ctx.fillRect((cols[i] + half / 2) * s, rows[i] * s, s / 2, s);
+      }
+      continue;
+    }
+    let rgb = white;
+    if (style === "ink") rgb = blend(white, ink, im[i]);
+    else {
+      const t = data[i] / scale,
+        base = t > 0 ? green : red;
+      if (style === "mask") rgb = blend(blend(white, base, 0.51 * Math.abs(t)), ink, im[i] * 0.86);
+      else rgb = blend(white, base, Math.sqrt(Math.min(1, Math.abs(t))));
+    }
+    ctx.fillStyle = "rgb(" + rgb.join(",") + ")";
+    ctx.fillRect(cols[i] * s, rows[i] * s, s, s);
+  }
+  if (style === "ink") {
+    ctx.beginPath();
+    for (let i = 1; i < N; i++) {
+      ctx.moveTo(i * s, 0);
+      ctx.lineTo(i * s, e.height);
+      ctx.moveTo(0, i * s);
+      ctx.lineTo(e.width, i * s);
+    }
+    ctx.strokeStyle = "rgba(86,102,100,.155)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = "rgba(97,61,148,.82)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(e.width / 2, 0);
+    ctx.lineTo(e.width / 2, e.height);
+    ctx.stroke();
+  }
+}
+const original = examples[1],
+  moved = examples[3];
+const initial = gap(original.scores);
+function amount(label, v, total = false) {
+  const width = Math.min(100, (100 * Math.abs(v)) / (gap(moved.scores) - initial));
+  return (
+    '<div class="amount ' +
+    (total ? "total" : "") +
+    '"><span>' +
+    label +
+    '</span><div class="bar ' +
+    color(v) +
+    '"><i style="width:' +
+    width +
+    '%"></i></div><b>' +
+    val(v) +
+    "</b></div>"
+  );
+}
+function step(k) {
+  const z = examples[1 + k],
+    v = gap(z.scores),
+    delta = v - initial,
+    g = gap(z.group) - gap(original.group);
+  txt("aftertitle", ["Unmoved", "One pixel left", "Two pixels left"][k]);
+  txt("afterlabel", "Model reads " + winner(z.scores));
+  el("afterlabel").className = "prediction " + color(v);
+  draw("after", z.I);
+  el("leads").innerHTML =
+    'At first, <b class="b">3 leads 7 by ' +
+    fmt(initial) +
+    "</b>. " +
+    [
+      "The two inputs are identical.",
+      'After one pixel, <b class="b">3 still leads 7 by ' + fmt(v) + "</b>.",
+      'After two pixels, <b class="a">7 leads 3 by ' + fmt(v) + "</b>.",
+    ][k];
+  const u = gap(W[1]) * (z.f[1] - original.f[1]);
+  el("change").innerHTML =
+    amount("<code>u</code> &nbsp; alone", u) +
+    amount("<code>&amp;zw</code> &nbsp; together", g) +
+    amount("Other 50 slots", delta - g - u) +
+    amount("Gain for 7", delta, true);
+  el("take").innerHTML = [
+    "The dashed line marks the center. Move the drawing left to see the vote change.",
+    "<code>u</code> still gives 7 a head start of 61.03. Its contribution stays constant as the ink moves.",
+    "The group <code>&amp;zw</code> gives less support to 3. That explains <b>" +
+      Math.round((g / delta) * 100) +
+      "% of the swing</b>.",
+  ][k];
+}
+function isolate(k) {
+  const scores = combine(original, moved, [true, false, true, false][k], [false, true, true, false][k]),
+    v = gap(scores);
+  txt("hywinner", winner(scores));
+  el("hywinner").className = "big " + color(v);
+  txt("hylead", winner(scores) + " leads by " + fmt(v) + " over " + (v > 0 ? "3" : "7"));
+  txt(
+    "hynote",
+    [
+      "Changing just these three readings flips the answer.",
+      "With those three frozen, moving the other 51 leaves the answer at 3.",
+      "All 54 readings come from the shifted 3.",
+      "All 54 readings come from the original 3.",
+    ][k],
+  );
+}
+const sheets = [
+  [
+    "Side-by-side ink",
+    "Take two neighbors in a row. Both must contain ink. A pair on the left favors 7. A pair on the right favors 3.",
+  ],
+  [
+    "Diagonal ridges",
+    "Scan diagonally down and right for ink brighter than its surroundings. A ridge near the center favors 3. The same ridge near either side favors 7.",
+  ],
+  [
+    "Horizontal or vertical?",
+    "Compare how sharply ink changes across rows and columns. On the left, vertical strokes tend to favor 7. On the right, that preference reverses.",
+  ],
+];
+function stencils(k) {
+  txt(
+    "modeinfo",
+    k === 0
+      ? "The background is fixed. The same 3 sits on top, first in its original place and then two pixels left. Colors show the weight for a positive measurement."
+      : "Only the weighted measurements are colored. Add each picture’s signed values to get the number below it. Each pair shares a color scale.",
+  );
+  for (let j = 0; j < 3; j++) {
+    const both = [original, moved].map((z) => z.parts),
+      totals = both.map((t) => t.totals[j]);
+    const data = both.map((t) => (k ? t.products : t.masks)[j]),
+      scale = Math.max(...data.map(scaleMax));
+    [original, moved].forEach((z, i) =>
+      draw("map" + j + i, z.I, data[i], k ? "vote" : "mask", scale, j === 0),
+    );
+    for (let i = 0; i < 2; i++) el("out" + j + i).innerHTML = val(totals[i]);
+    el("delta" + j).innerHTML = val(totals[1] - totals[0]);
+  }
+}
+for (let j = 0; j < 3; j++) {
+  const [name, desc] = sheets[j];
+  const figs = [0, 1]
+    .map(
+      (i) =>
+        '<figure><canvas id="map' +
+        j +
+        i +
+        '" aria-label="' +
+        name +
+        (i ? " after the shift" : " before the shift") +
+        '"></canvas><figcaption id="out' +
+        j +
+        i +
+        '"></figcaption></figure>',
+    )
+    .join("");
+  el("stencils").insertAdjacentHTML(
+    "beforeend",
+    '<div class="stencil"><div><h3>' +
+      name +
+      '</h3><p class="compact">' +
+      desc +
+      '</p></div><div class="duo">' +
+      figs +
+      '</div><div><strong class="score" id="delta' +
+      j +
+      '"></strong><small>Change in 7’s lead</small></div></div>',
+  );
+}
+draw("before", original.I);
+wire("step", 2, step);
+step(2);
+wire("isolate", 0, isolate);
+isolate(0);
+wire("view", 0, stencils);
+stencils(0);
+
+// Each column is a weight vector. Slots are numbered from one in the interface.
+let j = 1,
+  scope = 0,
+  muted = false;
+const glyph = (i) => (KEY[i] === " " ? "·" : KEY[i]);
+const label = (ids) => ids.map(glyph).join("");
+const triple = (j) => range(3).map((i) => 3 * Math.floor(j / 3) + i);
+for (let g = 0; g < 18; g++) {
+  const row = document.createElement("div");
+  el("key").append(row);
+  for (const i of triple(g * 3)) {
+    const b = document.createElement("button");
+    b.textContent = glyph(i);
+    b.title = "Slot " + (i + 1) + " · " + (KEY[i] === " " ? "space" : KEY[i]);
+    b.setAttribute("aria-label", b.title);
+    b.onclick = () => {
+      j = i;
+      scope = 0;
+      muted = false;
+      render();
+    };
+    row.append(b);
+  }
+}
+for (const id of ["first", "second"]) {
+  for (const n of digits) el(id).add(new Option(n, n));
+  el(id).onchange = () => {
+    const other = el(id === "first" ? "second" : "first");
+    if (other.value === el(id).value) other.selectedIndex = (other.selectedIndex + 1) % 10;
+    render();
+  };
+}
+function describe(a, b) {
+  if (scope === 2)
+    return "All nine blocks of six letters combine to give the full comparison. Each color marks a contribution to one side. The winner below uses all ten costs.";
+  const offset = Math.floor(j / 3) * 3,
+    u = Math.floor(j / 18),
+    v = Math.floor(j / 6) % 3;
+  const phase =
+    u === 0 && v === 0
+      ? "The location of a stroke is absent here."
+      : "The weights vary " +
+        (u && v ? "in diagonal bands" : u ? "across columns" : "across rows") +
+        ".";
+  if (scope === 0 && (j === 1 || j === 2)) {
+    const dir = gap(W[j], a, b);
+    const verdict =
+      dir === 0
+        ? "This letter gives both digits the same cost per unit."
+        : "Every unit favors " + (dir > 0 ? a : b) + " over " + (dir > 0 ? b : a) + ".";
+    return (
+      "Slots 2 and 3 measure the same thing. Both sum squared changes in brightness along the down-right diagonal. " +
+      verdict
+    );
+  }
+  if (offset === 0)
+    return "The first reading is −2 times the second. The third repeats the second. These three slots share one measurement of diagonal edge strength.";
+  if (offset === 3)
+    return "This group compares how much the ink changes horizontally and vertically. Its last two measurements are identical.";
+  if (offset === 21)
+    return "The two f’s use the same weights. Their readings sum to the negative of slot 22. So the whole triple uses just one reading times the difference between two weight vectors.";
+  if (offset === 51)
+    return "The three readings sum to zero. Knowing two fixes the third. The last weight still matters. Subtracting it from both other weights gives the two effective coefficients.";
+  if (offset === 36 && scope === 1)
+    return "These three slots use column patterns. Their weights set the strength and sign of each pattern for the chosen pair of digits.";
+  const end =
+    offset % 6 === 3
+      ? "The three readings sum to zero."
+      : "This triple can also carry a shared term, so its sum can be nonzero.";
+  return phase + " " + end;
+}
+function render() {
+  const z = examples[el("image").selectedIndex],
+    a = +el("first").value,
+    b = +el("second").value;
+  const group = triple(j),
+    ids = scope === 0 ? [j] : scope === 1 ? group : slots;
+  buttons("key").forEach((btn, i) => {
+    btn.setAttribute("aria-pressed", ids.includes(i));
+    btn.parentElement.classList.toggle("active", scope === 2 || group.includes(i));
+  });
+  press("scope", scope);
+  const jump = [1, 36, 21, 51].findIndex((p, i) =>
+    i ? scope === 1 && p === group[0] : scope === 0 && p === j,
+  );
+  press("jump", jump);
+  const chosen = weighted(z.f, ids),
+    all = gap(z.scores, a, b),
+    contrib = gap(chosen, a, b);
+  const rest = all - contrib,
+    active = muted ? rest : all;
+  const s = z.scores.map((v, k) => (muted ? v - chosen[k] : v));
+  const map = pixels.map((p) => sum(ids.map((i) => gap(W[i], a, b) * z.maps[i][p])));
+  draw("ink", z.I);
+  draw("heat", z.I, map, "vote", scaleMax(map));
+  txt(
+    "probeTitle",
+    scope === 2 ? "Entire key" : scope === 0 && KEY[j] === " " ? "Space" : "“" + label(ids) + "”",
+  );
+  txt(
+    "probeRange",
+    scope === 0 ? "SLOT " + (j + 1) : "SLOTS " + (ids[0] + 1) + "–" + (ids[ids.length - 1] + 1),
+  );
+  el("maplabels").innerHTML = '<b class="b">Toward ' + b + '</b><b class="a">Toward ' + a + "</b>";
+  txt("story", describe(a, b));
+  txt(
+    "mathline",
+    scope === 0
+      ? "Reading " + signed(z.f[j], 3) + " × weight gap " + signed(gap(W[j], a, b), 4)
+      : "Sum of " + ids.length + " weighted readings",
+  );
+  const line = (name, x) => "<div><span>" + name + "</span><b>" + val(x) + "</b></div>";
+  el("ledger").innerHTML =
+    line(
+      "Selected " + (ids.length === 1 ? "slot" : "slots") + (muted ? " (before muting)" : ""),
+      contrib,
+    ) +
+    (scope === 2 ? "" : line("Other " + (54 - ids.length) + " slots", rest)) +
+    line("Current lead of " + a + " over " + b, active);
+  txt(
+    "mute",
+    (muted ? "Restore " : "Mute ") +
+      (scope === 0 ? "slot " + (j + 1) : scope === 1 ? "triple" : "all slots"),
+  );
+  el("mute").setAttribute("aria-pressed", muted);
+  const win = winner(s),
+    tie = s.filter((x) => x === s[win]).length > 1;
+  txt("readout", tie ? "Tie → " + win : "Model reads " + win);
+  txt(
+    "state",
+    muted
+      ? scope === 2
+        ? "All costs tied. First digit wins."
+        : ids.length + " muted"
+      : "Original weights",
+  );
+  el("scores").innerHTML = s
+    .map(
+      (cost, i) =>
+        '<div class="' + (i === win ? "won" : "") + '"><b>' + i + "</b>" + signed(cost) + "</div>",
+    )
+    .join("");
+  const t = el("traces");
+  t.replaceChildren();
+  if (scope !== 2) {
+    const table = document.createElement("table");
+    const header = table.createTHead().insertRow();
+    for (const name of ["Slot", "Reading", "Wt. " + b, "Wt. " + a, "For " + a]) {
+      const th = document.createElement("th");
+      th.textContent = name;
+      header.append(th);
+    }
+    const body = table.createTBody();
+    for (const i of group) {
+      const row = body.insertRow();
+      if (ids.includes(i)) row.className = "em";
+      const values = [
+        i + 1 + " " + glyph(i),
+        signed(z.f[i], 3),
+        signed(W[i][b], 4),
+        signed(W[i][a], 4),
+        signed(z.f[i] * gap(W[i], a, b)),
+      ];
+      for (const v of values) row.insertCell().textContent = v;
+      row.lastChild.className = color(z.f[i] * gap(W[i], a, b));
+    }
+    t.append(table);
+    const text = document.createElement("p");
+    text.className = "small muted aside";
+    text.textContent =
+      "Original triple. Each reading × (weight for " +
+      b +
+      " − weight for " +
+      a +
+      ") gives the vote for " +
+      a +
+      ". The readings sum to " +
+      signed(sum(group.map((i) => z.f[i])), 4) +
+      ".";
+    t.append(text);
+  }
+  txt(
+    "power",
+    (scope === 0 ? "Slot " : "One member of this selection, slot ") +
+      (j + 1) +
+      " uses " +
+      (KEY[j] === " " ? "a space" : "“" + KEY[j] + "”") +
+      ", ASCII " +
+      KEY.charCodeAt(j) +
+      ". Its weights for digits 0 through 9 are",
+  );
+  el("coeffs").className = "math aside";
+  paintBars(ids, a, b);
+  txt("coeffs", W[j].map((v, i) => i + " → " + signed(v, 5)).join("   ·   "));
+}
+el("image").onchange = render;
+el("mute").onclick = () => {
+  muted = !muted;
+  render();
+};
+wire("scope", 0, (k) => {
+  scope = k;
+  muted = false;
+  render();
+});
+function preset(k) {
+  j = [1, 36, 21, 51][k];
+  scope = k === 0 ? 0 : 1;
+  muted = false;
+  el("image").selectedIndex = k === 0 ? 0 : 1;
+  el("first").value = "7";
+  el("second").value = "3";
+  render();
+}
+
+// Predefined triples make a simple control for why &zw is the worked example.
+function groupTable() {
+  const t = document.createElement("table"),
+    head = t.createTHead().insertRow();
+  for (const name of ["Group", "Change for 7", "Only this", "All except"]) {
+    const th = document.createElement("th");
+    th.textContent = name;
+    head.append(th);
+  }
+  const body = t.createTBody();
+  for (let g = 0; g < 18; g++) {
+    const ids = triple(3 * g),
+      row = body.insertRow();
+    const delta = weighted(
+      moved.f.map((v, i) => v - original.f[i]),
+      ids,
+    );
+    const only = winner(original.scores.map((v, i) => v + delta[i]));
+    const other = winner(moved.scores.map((v, i) => v - delta[i]));
+    if (only === 7) row.className = "em";
+    for (const v of [label(ids), signed(gap(delta)), only, other]) row.insertCell().textContent = v;
+    row.cells[1].className = color(gap(delta));
+  }
+  el("groups").append(t);
+}
+let target = 10 * 22 + 10,
+  landscape,
+  maxProbe;
+function drawBars() {
+  const row = Math.floor(target / 22),
+    col = target % 22;
+  txt("at", "Row " + (row + 3) + ", column " + (col + 3) + " (from 0)");
+  for (const [i, map] of landscape.entries()) {
+    const canvas = el("stroke" + i),
+      ctx = canvas.getContext("2d"),
+      size = 20;
+    canvas.width = canvas.height = size * 22;
+    map.forEach((v, q) => {
+      const rgb = blend(white, v > 0 ? green : red, Math.abs(v) / maxProbe);
+      ctx.fillStyle = "rgb(" + rgb.join(",") + ")";
+      ctx.fillRect((q % 22) * size, Math.floor(q / 22) * size, size, size);
+    });
+    const x = size * (col + 0.5),
+      y = size * (row + 0.5);
+    // Keep the three-pixel direction visible even at the edge of the scan.
+    const [dy, dx] = directions[i];
+    for (const k of [-1, 0, 1]) {
+      const px = x + k * size * dx, py = y + k * size * dy;
+      ctx.fillStyle = "white";
+      ctx.fillRect(px - 10, py - 10, 20, 20);
+      ctx.fillStyle = "#172e35";
+      ctx.fillRect(px - 7, py - 7, 14, 14);
+    }
+    el("barVal" + i).innerHTML = val(map[target]);
+  }
+}
+function paintBars(ids, a, b) {
+  landscape = probes.map((arr) => arr.map((f) => sum(ids.map((i) => gap(W[i], a, b) * f[i]))));
+  maxProbe = Math.max(...landscape.map(scaleMax));
+  const name =
+    ids.length === 54
+      ? "all 54 slots"
+      : ids.length === 1
+        ? "slot " + (j + 1)
+        : "the triple " + label(ids);
+  txt("probeName", name);
+  press("quick", scope === 2 ? 3 : scope === 1 ? [-1, 36, 51].indexOf(ids[0]) : j === 1 ? 0 : -1);
+  el("strokeLegend").innerHTML = '<b class="b">Toward ' + b + '</b><b class="a">Toward ' + a + "</b>";
+  let story =
+    "A change of color across a square means that moving the very same stroke changes how much it counts.";
+  if (maxProbe < 1e-9) story = "These test strokes have zero net weight for this comparison.";
+  else if (ids.every((i) => i < 6))
+    story =
+      "The color is uniform inside each square. The direction of a stroke can matter here, but its location cannot.";
+  if (ids.length === 1 && j === 1 && maxProbe > 1e-9)
+    story +=
+      " The rising diagonal counts five times as much as the falling one for these three-pixel strokes.";
+  if (ids.length === 3 && ids[0] === 36 && a === 7 && b === 3)
+    story =
+      "Each column has one color. Try the same vertical stroke in the middle, then near the right edge. Its vote switches sides.";
+  txt("barstory", story);
+  drawBars();
+}
+["Horizontal", "Vertical", "Rising /", "Falling \\"].forEach((title, i) => {
+  const fig = document.createElement("figure");
+  fig.innerHTML =
+    "<figcaption>" +
+    title +
+    ' <b id="barVal' +
+    i +
+    '"></b></figcaption><canvas id="stroke' +
+    i +
+    '" tabindex="0" aria-label="' +
+    title +
+    ' stroke. Use arrow keys to move."></canvas>';
+  el("bars").append(fig);
+  const canvas = el("stroke" + i),
+    limit = (x) => Math.min(21, Math.max(0, x));
+  function pick(e) {
+    const r = canvas.getBoundingClientRect();
+    target =
+      22 * limit(Math.floor(((e.clientY - r.top) * 22) / r.height)) +
+      limit(Math.floor(((e.clientX - r.left) * 22) / r.width));
+    drawBars();
+  }
+  canvas.onclick = pick;
+  canvas.onpointermove = (e) => {
+    if (e.pointerType === "mouse") pick(e);
+  };
+  canvas.onkeydown = (e) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (step) {
+      e.preventDefault();
+      target = 22 * limit(Math.floor(target / 22) + step[1]) + limit((target % 22) + step[0]);
+      drawBars();
+    }
+  };
+});
+groupTable();
+wire("quick", 0, (k) => {
+  if (k < 3) j = [1, 36, 51][k];
+  scope = [0, 1, 1, 2][k];
+  muted = false;
+  render();
+});
+wire("jump", 0, preset);
+preset(0);
+
+    </script>
+  </body>
+</html>

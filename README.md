@@ -1,5 +1,11 @@
 # Inside a 147-byte MNIST classifier
 
+**[Start with the pictures](collective/atlas/README.md)** · [Download the offline guide](https://github.com/WickedBlazer/Optimized-MNIST/raw/refs/heads/main/collective/atlas/guide.html) · [Read the math](collective/atlas/MATH.md)
+
+Move the same handwritten 3 two pixels left. The model now reads 7. Explore how three characters account for most of that change, then select any of the 54 weights and try a stroke in different places.
+
+![The same handwritten 3 moves across fixed weights for pairs of ink pixels](collective/atlas/shift.png)
+
 ## Part VII · Can you read the letters from three pixels?
 
 [Four-page note](collective/reading.pdf) · [Worked example](collective/GUIDE.md) · [Downloadable interactive guide](collective/reader.html) · [Both research questions and results](collective/README.md) · [Notebook](collective.ipynb) · [Offline stroke experiment](collective/experiment.html)

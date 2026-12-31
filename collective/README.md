@@ -1,5 +1,7 @@
 # What a string of 54 letters knows about handwriting
 
+**[Start with a moving 3](atlas/README.md)** · [Download the guide to all 54 letters](https://github.com/WickedBlazer/Optimized-MNIST/raw/refs/heads/main/collective/atlas/guide.html) · [Exact formulas](atlas/MATH.md)
+
 The easiest way to see what the letters mean is to **move the same stroke**. Moving it changes several Fourier measurements at once. A classifier can use three letters to set two coefficients, give useful information zero weight, or let a shift in one measurement cancel a shift in another. Which of these is happening can be tested.
 
 [Four-page note](reading.pdf) · [Source](reading.tex) · [Offline illustrated guide](reader.html) · [Guide text](GUIDE.md) · [Executed notebook](../collective.ipynb) · [Interactive 9](experiment.html) · [Draft reply](POST.md)

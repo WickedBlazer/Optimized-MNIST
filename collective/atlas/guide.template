@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>How a 3 becomes a 7 · Reading 54 weights</title>
+    <style>
+      :root {
+        --paper: #fbf9f3;
+        --ink: #162e35;
+        --sub: #486064;
+        --line: #c8d1c9;
+        --wash: #efefe6;
+        --a: #007263;
+        --b: #b54326;
+        --violet: #5a4195;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1120px, 91vw);
+        margin: 0 auto;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+      h1 {
+        font-size: clamp(42px, 5.6vw, 76px);
+        margin: 22px 0 12px;
+      }
+      h2 {
+        font-size: clamp(34px, 4vw, 54px);
+        margin: 10px 0 13px;
+      }
+      h3 {
+        font-size: 30px;
+      }
+      p {
+        max-width: 76ch;
+      }
+      b,
+      strong {
+        font-weight: 690;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+        font-size: 0.96em;
+        letter-spacing: 0;
+        font-weight: 600;
+      }
+      code {
+        color: var(--violet);
+      }
+      a {
+        color: var(--a);
+        text-underline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: transparent;
+        border: 1px solid #93a7a2;
+        padding: 9px 15px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        background: #dfe9e4;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      :focus-visible {
+        outline: 3px solid #7855c0;
+        outline-offset: 3px;
+      }
+      select {
+        padding-right: 10px;
+      }
+      .a {
+        color: var(--a);
+      }
+      .b {
+        color: var(--b);
+      }
+      .v {
+        color: var(--violet);
+      }
+      .muted,
+      small {
+        color: var(--sub);
+      }
+      small,
+      .small {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .eyebrow,
+      nav {
+        font: 700 12.5px/1.3 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--sub);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 23px 0 18px;
+        border-bottom: 1px solid var(--ink);
+      }
+      nav strong {
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .brand {
+        display: inline-grid;
+        grid-template-columns: repeat(3, 5px);
+        gap: 2px;
+      }
+      .brand i {
+        height: 5px;
+        background: var(--a);
+      }
+      .brand i:nth-child(2n) {
+        background: var(--b);
+      }
+      .brand i:nth-child(5) {
+        visibility: hidden;
+      }
+      .intro {
+        font-size: clamp(17px, 1.7vw, 21px);
+        color: var(--sub);
+        max-width: 88ch;
+      }
+      .lead {
+        padding-bottom: 26px;
+      }
+      #top {
+        padding-bottom: 18px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.16fr 1fr;
+        align-items: center;
+        border-block: 1px solid var(--line);
+        padding: 27px 0;
+        gap: 5%;
+      }
+      .drawings {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8%;
+        text-align: center;
+        position: relative;
+      }
+      .bridge {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+        font-size: 24px;
+        line-height: 1;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        aspect-ratio: 1;
+      }
+      figcaption {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--sub);
+      }
+      .drawings canvas {
+        margin: 10px auto;
+        width: 100%;
+        border: 1px solid var(--line);
+      }
+      .prediction {
+        font-size: 20px;
+        line-height: 1.2;
+        font-weight: 650;
+      }
+      .headline {
+        font-size: clamp(26px, 2.3vw, 32px);
+        margin-bottom: 10px;
+      }
+      .compact {
+        font-size: 16px;
+        color: var(--sub);
+        line-height: 1.5;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .actions.center {
+        justify-content: center;
+      }
+      .rule {
+        height: 1px;
+        background: var(--line);
+        margin: 16px 0;
+      }
+      .ledger {
+        margin: 16px 0;
+        display: grid;
+        gap: 10px;
+      }
+      .amount {
+        display: grid;
+        grid-template-columns: 125px 1fr 68px;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 560;
+      }
+      .amount b {
+        text-align: right;
+        font: 700 16px var(--mono);
+      }
+      .bar {
+        position: relative;
+        display: block;
+        background: #e5e7de;
+        height: 11px;
+        border-radius: 2px;
+      }
+      .bar i {
+        height: 100%;
+        display: block;
+        background: currentColor;
+        border-radius: 2px;
+      }
+      .amount.total {
+        border-top: 1px solid var(--line);
+        padding-top: 11px;
+      }
+      .amount.total .bar {
+        height: 15px;
+      }
+      .strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .strip .actions span {
+        margin-right: 6px;
+      }
+      .aside {
+        margin-top: 12px;
+      }
+      .panel {
+        padding: 24px 26px;
+        background: var(--wash);
+        border-radius: 7px;
+      }
+      section {
+        padding: 44px 0;
+        border-top: 1px solid var(--ink);
+      }
+      .row {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .legend b {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .legend b:before {
+        content: "";
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+      #hybrid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .seg {
+        display: flex;
+        align-items: stretch;
+      }
+      .seg button {
+        border-radius: 0;
+        flex: 1;
+        white-space: nowrap;
+      }
+      .seg button + button {
+        margin-left: -1px;
+      }
+      .seg button:first-child {
+        border-radius: 6px 0 0 6px;
+      }
+      .seg button:last-child {
+        border-radius: 0 6px 6px 0;
+      }
+      .calculation {
+        font-size: 18px;
+        margin: 10px 0;
+      }
+      .calculation span {
+        font-weight: 700;
+      }
+      .result {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .big {
+        font:
+          400 66px/1 Georgia,
+          serif;
+      }
+      .result label {
+        max-width: 20em;
+      }
+      details {
+        margin-top: 17px;
+        color: var(--sub);
+        font-size: 15px;
+      }
+      summary {
+        color: var(--ink);
+        font-weight: 650;
+        width: fit-content;
+      }
+      details p {
+        margin-top: 10px;
+        max-width: 87ch;
+      }
+      .stencils {
+        margin: 22px 0 28px;
+        border-top: 1px solid var(--line);
+      }
+      .stencil {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.35fr) minmax(230px, 1fr) minmax(170px, 0.76fr);
+        gap: 5%;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .stencil canvas {
+        aspect-ratio: 2;
+      }
+      .stencil h3 {
+        font-size: 26px;
+        margin-bottom: 6px;
+      }
+      .stencil .score {
+        font:
+          400 39px/1 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        text-align: center;
+      }
+      .duo canvas {
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+      }
+      .duo figcaption {
+        margin-top: 6px;
+        font: 600 14px var(--mono);
+      }
+      .math {
+        font: 15px/1.65 var(--mono);
+        overflow-wrap: anywhere;
+        color: var(--ink);
+      }
+      .note {
+        border-left: 4px solid var(--a);
+        padding: 4px 0 4px 19px;
+      }
+      .shortcuts {
+        margin: 24px 0 16px;
+      }
+      .shortcut {
+        font: 600 15px var(--mono);
+        letter-spacing: 0;
+      }
+      #key {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 12px;
+        margin: 12px 0 9px;
+      }
+      #key div {
+        display: flex;
+        position: relative;
+        justify-content: stretch;
+        gap: 2px;
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 4px;
+      }
+      #key button {
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+        height: 34px;
+        border: none;
+        border-radius: 4px;
+        font: 600 19px var(--mono);
+        background: var(--wash);
+      }
+      #key .active {
+        border-color: var(--violet);
+      }
+      #key .active button {
+        background: #e6dff4;
+      }
+      #key button:hover,
+      #key button[aria-pressed="true"] {
+        color: white;
+        background: var(--violet);
+      }
+      .settings {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 22px 0;
+      }
+      .settings label {
+        font-size: 15px;
+        font-weight: 620;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .settings .seg {
+        margin-left: auto;
+      }
+      #probe {
+        display: grid;
+        grid-template-columns: 0.88fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .probe-head {
+        margin-bottom: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .probe-head span {
+        font: 700 14px var(--mono);
+        color: var(--sub);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7%;
+      }
+      .grid2 canvas {
+        background: white;
+        border: 1px solid var(--line);
+      }
+      .grid2 figcaption {
+        margin-bottom: 6px;
+      }
+      .ledger2 {
+        margin-top: 8px;
+      }
+      .ledger2 div {
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .ledger2 b {
+        font: 700 17px var(--mono);
+      }
+      .empty {
+        color: var(--sub);
+      }
+      #story {
+        margin-bottom: 9px;
+        min-height: 3em;
+      }
+      #mathline {
+        font: 600 15px/1.5 var(--mono);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      #scores {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        margin: 12px 0 8px;
+        gap: 5px;
+      }
+      #scores div {
+        text-align: center;
+        font: 14px var(--mono);
+        padding: 8px 0;
+        background: var(--wash);
+        border-radius: 4px;
+      }
+      #scores b {
+        display: block;
+        font: 600 18px system-ui;
+        margin-bottom: 3px;
+      }
+      #scores .won {
+        background: var(--ink);
+        color: white;
+      }
+      .badge {
+        font-weight: 650;
+        font-size: 16px;
+      }
+      .scoretitle {
+        margin-top: 18px;
+      }
+      #traces {
+        margin-top: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+        text-align: right;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 5px;
+      }
+      th {
+        text-align: right;
+        color: var(--sub);
+        font-weight: 570;
+      }
+      td {
+        font-family: var(--mono);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: bold;
+      }
+      .em {
+        background: #e9e4f3;
+      }
+      .explainer {
+        max-width: 85ch;
+        margin: 16px 0;
+      }
+      footer {
+        font-size: 14px;
+        color: var(--sub);
+        padding: 24px 0 38px;
+        border-top: 1px solid var(--ink);
+      }
+      footer p + p {
+        margin-top: 8px;
+      }
+      footer p {
+        max-width: 95ch;
+      }
+      @media (max-width: 940px) {
+        .hero {
+          gap: 3%;
+          grid-template-columns: 1fr 1fr;
+        }
+        .bridge {
+          font-size: 18px;
+        }
+        .prediction {
+          font-size: 17px;
+        }
+        #key {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .panel {
+          padding: 20px;
+        }
+        .settings .seg {
+          margin-left: 0;
+        }
+        .stencil {
+          gap: 3%;
+        }
+        .amount {
+          grid-template-columns: 115px 1fr 60px;
+        }
+        #probe {
+          gap: 3%;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          font-size: 16px;
+        }
+        nav {
+          font-size: 11px;
+          letter-spacing: 0.045em;
+          padding: 16px 0 14px;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        .lead {
+          padding-bottom: 18px;
+        }
+        .hero,
+        #hybrid,
+        #probe {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .hero {
+          padding: 18px 0;
+        }
+        .drawings {
+          width: min(100%, 480px);
+          margin: auto;
+        }
+        .bridge {
+          font-size: 19px;
+        }
+        .strip {
+          padding: 13px 0;
+        }
+        .strip .actions span {
+          font-size: 14px;
+        }
+        .ledger {
+          margin: 12px 0;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .actions {
+          gap: 6px;
+        }
+        .stencil {
+          grid-template-columns: 1.6fr 1fr;
+          gap: 14px;
+        }
+        .stencil > div:first-child {
+          grid-column: 1/-1;
+        }
+        .stencil .score {
+          font-size: 34px;
+        }
+        .stencil h3 {
+          font-size: 25px;
+        }
+        .settings {
+          gap: 10px;
+        }
+        .grid2 {
+          margin: auto;
+          max-width: 480px;
+        }
+        .settings label {
+          font-size: 14px;
+        }
+        .grid2 figcaption,
+        .drawings figcaption {
+          font-size: 14px;
+        }
+        .compact {
+          font-size: 15px;
+        }
+        .settings .seg {
+          width: 100%;
+        }
+        #scores {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        .settings select,
+        button {
+          font-size: 14px;
+          padding: 9px 11px;
+        }
+        #key {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+        }
+        .shortcut {
+          font-size: 14px;
+        }
+        .probe-head h3 {
+          font-size: 25px;
+        }
+        section {
+          padding: 32px 0;
+        }
+        .intro {
+          font-size: 17px;
+        }
+        td,
+        th {
+          font-size: 13px;
+          padding: 7px 3px;
+        }
+        .right-note {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        #key {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .strip .actions {
+          width: 100%;
+        }
+        .strip .actions span {
+          width: 100%;
+        }
+        .strip .actions button {
+          flex: 1;
+        }
+        .eyebrow {
+          font-size: 12px;
+        }
+        .seg button {
+          padding: 10px 8px;
+          font-size: 13px;
+        }
+        .panel {
+          padding: 14px;
+        }
+        .stencil .score {
+          font-size: 30px;
+        }
+        .amount {
+          font-size: 14px;
+          gap: 8px;
+        }
+        .amount b {
+          font-size: 15px;
+        }
+        .duo {
+          gap: 6px;
+        }
+        .duo figcaption {
+          font-size: 13px;
+        }
+        .prediction {
+          font-size: 15px;
+        }
+        .settings label:first-child {
+          width: 100%;
+        }
+        #story {
+          min-height: 0;
+        }
+        #key button {
+          height: 36px;
+        }
+        .ledger2 div,
+        .ledger2 b {
+          font-size: 14px;
+        }
+        .result .big {
+          font-size: 56px;
+        }
+        td,
+        th {
+          font-size: 12px;
+        }
+        #probe {
+          padding: 12px;
+        }
+      }
+      @media print {
+        main {
+          width: 100%;
+        }
+        section,
+        .hero,
+        .stencil,
+        .panel,
+        figure {
+          break-inside: avoid;
+        }
+        button,
+        select {
+          print-color-adjust: exact;
+        }
+        section {
+          break-before: page;
+        }
+        .strip,
+        .shortcuts {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+      }
+      #strokePanel {
+        border-block: 1px solid var(--line);
+        padding: 23px 0;
+        margin: 25px 0;
+      }
+      #bars {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4%;
+        margin: 18px 0;
+      }
+      #bars canvas {
+        border: 1px solid var(--line);
+        cursor: crosshair;
+      }
+      #bars figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        gap: 4px;
+        font-size: 14px;
+      }
+      #bars b {
+        font: 700 16px var(--mono);
+      }
+      #barstory {
+        margin-bottom: 6px;
+      }
+      #groups {
+        max-width: 660px;
+        margin-top: 16px;
+      }
+      @media (max-width: 760px) {
+        #bars {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px 6%;
+        }
+        #bars figcaption {
+          font-size: 13px;
+        }
+        #bars b {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 480px) {
+        #isolate,
+        #jump {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        #jump button {
+          font-size: 13px;
+          padding-inline: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <strong
+          ><span class="brand" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+          >Inside 54 weights</strong
+        ><span class="right-note">Solstice &nbsp; / &nbsp; 147 bytes &nbsp; / &nbsp; MNIST</span
+        ><a href="#letters">Explore the key ↓</a>
+      </nav>
+      <div id="top">
+        <div class="lead">
+          <h1>How a <span class="b">3</span> becomes a <span class="a">7</span></h1>
+          <p class="intro">
+            This model stores its weights in 54 characters. Move this 3 two pixels left. Three
+            characters, <code>&amp;zw</code>, explain most of the change in the model’s answer.
+          </p>
+        </div>
+        <div class="hero">
+          <div class="drawings">
+            <figure>
+              <figcaption>Original</figcaption>
+              <canvas id="before" aria-label="An unaltered handwritten 3"></canvas>
+              <div class="prediction b">Model reads 3</div>
+            </figure>
+            <span class="bridge" aria-hidden="true">←</span>
+            <figure>
+              <figcaption id="aftertitle">Two pixels left</figcaption>
+              <canvas id="after" aria-label="The identical 3, shifted"></canvas>
+              <div class="prediction" id="afterlabel"></div>
+            </figure>
+          </div>
+          <div aria-live="polite">
+            <h3 class="headline">What changed the vote?</h3>
+            <p class="compact" id="leads"></p>
+            <div class="ledger" id="change"></div>
+            <p id="take" class="compact"></p>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="actions" id="step">
+            <span>Move the second 3</span><button>Original</button><button>1 px left</button
+            ><button>2 px left</button>
+          </div>
+          <small>The model scores all ten digits. The bars track the change in 7’s lead over 3.</small>
+        </div>
+        <div class="panel" id="hybrid">
+          <div>
+            <h3>Isolate the three letters.</h3>
+            <p class="compact aside">
+              Start with the original 3. Give only <code>&amp;zw</code> its measurements from two pixels
+              left. Then try the reverse.
+            </p>
+            <div class="actions aside" id="isolate">
+              <button>Only &amp;zw</button><button>All except &amp;zw</button><button>All 54</button
+              ><button>Original</button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <div class="result">
+              <strong class="big" id="hywinner"></strong>
+              <div>
+                <div class="eyebrow">Model’s answer</div>
+                <b id="hylead"></b>
+              </div>
+            </div>
+            <p class="compact" id="hynote"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Why these three? See all 18 groups.</summary>
+          <p>
+            The 54 measurements form 18 groups of three. I tried replacing each group alone with its
+            shifted values. Only <code>&amp;zw</code> makes 7 win on this 3. No single slot does it
+            alone. Some other pairs of slots also work.
+          </p>
+          <p>
+            The first six groups only measure global properties or differences between rows. A horizontal
+            move leaves them unchanged. The next six add 7.38 points to 7’s lead, and the last six add
+            16.26.
+          </p>
+          <div id="groups"></div>
+          <p>
+            The last two columns give the ten-way prediction with only this group shifted or with every
+            group except this one shifted. A middle dot represents a space.
+          </p>
+        </details>
+        <details>
+          <summary>How unusual is this example?</summary>
+          <p>
+            I chose this 3 because the switch is easy to trace. Of the first 40,000 MNIST training
+            images, __ELIGIBLE__ labeled 3s had at least two blank layers around the ink both before and
+            after the shift. The model got __CORRECT__ right at first. Only __FLIP__ became 7s. Of those,
+            moving just <code>&amp;zw</code> produced a 7 in __ONLY__ cases. Freezing it preserved a 3 in
+            __FREEZE__. Both results held in __BOTH__ cases. These are descriptive counts on training
+            data.
+          </p>
+          <p>
+            The two partial edits mix internal readings. A real image need not exist for a mixture. Other
+            edits can also flip the answer.
+          </p>
+        </details>
+      </div>
+      <section id="bands">
+        <div class="eyebrow">01 &nbsp;/&nbsp; Position</div>
+        <h2>What does <code>&amp;zw</code> see?</h2>
+        <p class="intro">
+          The three letters combine into three fixed patterns of weights. Each pattern counts a different
+          property of the ink. Slide the 3 across them and watch which strokes land on green.
+        </p>
+        <div class="row aside">
+          <div class="actions" id="view">
+            <button>Fixed weights</button><button>Actual votes</button>
+          </div>
+          <div class="legend"><b class="b">Toward 3</b><b class="a">Toward 7</b></div>
+        </div>
+        <p class="compact aside" id="modeinfo"></p>
+        <div class="stencils" id="stencils"></div>
+        <p class="note">
+          <strong>Together, these letters still favor 3.</strong> Their support falls from 61.41 to 43.78
+          points. That 17.64-point loss alone is enough to erase 3’s original 16.19-point lead. Values
+          are rounded separately.
+        </p>
+        <details>
+          <summary>Show the three measurements and the math</summary>
+          <p>
+            Read the diagrams as original → two pixels left. At each pixel, multiply a local measurement
+            by the color’s signed weight. Add over the page. The first measurement is nonnegative. The
+            other two can change sign, so use <b>Actual votes</b> to see which way each pixel
+            contributes.
+          </p>
+          <p>
+            Let <i>I</i> be ink between 0 and 1. <i>Dₓ</i> and <i>Dᵧ</i> take centered differences across
+            columns and rows, with one-sided differences at the boundary. At column <i>x</i>, let
+            <i>c</i> = cos(2π<i>x</i>/27) and <i>s</i> = sin(2π<i>x</i>/27). The three measurements are
+          </p>
+          <p class="math">A = I(x,y) I(x+1,y)<br />B = −I (Dₓ + Dᵧ)² I<br />C = I (Dᵧ² − Dₓ²) I</p>
+          <p>
+            Each letter supplies a digit-specific cost. Subtract the 7 weight from the 3 weight at each
+            of slots 37–39. Call those differences <i>a, b, d</i>. They are about −0.604, +0.638 and
+            +1.061. Combining them gives the fixed weights below.
+          </p>
+          <p class="math">A × 2(a+b+d) [c(x)−c(x+1)] / √3<br />B × (b+d−2a) c / √3<br />C × (d−b) s</p>
+          <p>
+            The first identity pairs neighboring pixels in the horizontal derivative. The vertical
+            derivative cancels because the weight is constant down each column. The image needs a blank
+            perimeter. Each pattern combines weights from multiple letters.
+          </p>
+        </details>
+      </section>
+      <section id="letters">
+        <div class="eyebrow">02 &nbsp;/&nbsp; The complete key</div>
+        <h2>One measurement, ten weights</h2>
+        <p class="intro">
+          The slot tells you <strong>what to measure</strong>. The letter tells you
+          <strong>how much it counts</strong> for each digit. Multiply the measurement by those weights,
+          then add all 54 contributions. The digit with the <strong>lowest cost</strong> wins.
+        </p>
+        <div class="actions shortcuts" id="jump">
+          <button class="shortcut">u · global</button><button class="shortcut">&amp;zw · location</button
+          ><button class="shortcut">-ff · cancellation</button
+          ><button class="shortcut">Sv~ · redundancy</button>
+        </div>
+        <div id="key" aria-label="Choose any of the 54 weight slots"></div>
+        <small
+          >Choose any character. A raised dot <b>·</b> marks a space. The underline groups three related
+          measurements.</small
+        >
+        <div class="settings">
+          <label
+            >Input
+            <select id="image">
+              <option>Handwritten 7</option>
+              <option>Original 3</option>
+              <option>3 moved 1 px left</option>
+              <option>3 moved 2 px left</option>
+            </select></label
+          >
+          <label
+            >Lead of
+            <select id="first"></select
+          ></label>
+          <label
+            >over
+            <select id="second"></select
+          ></label>
+          <div class="seg" id="scope">
+            <button>One slot</button><button>Triple</button><button>All 54</button>
+          </div>
+        </div>
+        <div class="panel" id="probe">
+          <div>
+            <div class="probe-head">
+              <h3 id="probeTitle"></h3>
+              <span id="probeRange"></span>
+            </div>
+            <div class="grid2">
+              <figure>
+                <figcaption>Ink</figcaption>
+                <canvas id="ink" aria-label="Selected input"></canvas>
+              </figure>
+              <figure>
+                <figcaption>Signed contribution</figcaption>
+                <canvas id="heat" aria-label="Map of signed score contributions"></canvas>
+              </figure>
+            </div>
+            <div class="row aside">
+              <div class="legend" id="maplabels"></div>
+              <small>White ≈ zero</small>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <p id="story" class="compact"></p>
+            <div id="mathline"></div>
+            <div class="ledger2" id="ledger"></div>
+            <div class="actions aside">
+              <button id="mute"></button><span class="badge" id="readout"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row scoretitle"><b>All ten costs</b><small id="state"></small></div>
+        <div id="scores"></div>
+        <small
+          >Smallest cost highlighted. A muted slot uses <code>@</code>, whose ten weights are all
+          zero.</small
+        >
+        <div id="traces"></div>
+        <div id="strokePanel">
+          <h3>Where does a tiny stroke count most?</h3>
+          <p class="compact aside">
+            Put three pixels of ink on an empty page. Each square below shows the vote from
+            <b id="probeName"></b> at every possible center in a 22 × 22 grid. The colors all use the
+            same scale. Tap a location to compare the four directions.
+          </p>
+          <div class="actions aside" id="quick">
+            <button>u</button>
+            <button>&amp;zw</button>
+            <button>Sv~</button>
+            <button>All 54</button>
+          </div>
+          <div class="row aside">
+            <div class="legend" id="strokeLegend"></div>
+            <small>Original weights &nbsp;·&nbsp; <span id="at"></span></small>
+          </div>
+          <div id="bars"></div>
+          <p class="compact" id="barstory"></p>
+          <small
+            >These are separate experiments on isolated strokes. When strokes touch, neighboring pixels
+            interact, so adding the four results would give a different calculation.</small
+          >
+        </div>
+        <details>
+          <summary>Where do the ten weights come from?</summary>
+          <p id="power"></p>
+          <div id="coeffs"></div>
+          <p>
+            A byte is raised to powers 11 through 20. Each product wraps around as a signed 64-bit
+            integer. Here we divide by 2⁶³ to keep the numbers readable. The same letter always supplies
+            the same vector. Its position determines which measurement it multiplies. Try the two
+            <code>&amp;</code> symbols at slots 37 and 43.
+          </p>
+        </details>
+        <details>
+          <summary>How to read the colored pixels</summary>
+          <p>
+            The map distributes the selected contribution over the image using a discrete form of
+            integration by parts. The signed numbers add to the exact original contribution, even when
+            muted. Darkness is scaled to the strongest pixel in the map. Several allocations give the
+            same total. Erasing a pixel changes neighboring measurements too.
+          </p>
+          <p>
+            For a blank outer ring, slot 2 measures the sum of (Dₓ I + Dᵧ I)² divided by √3. Use half
+            weight on the outermost row or column, one quarter at corners. Ink edges crossing the
+            down-right diagonal contribute strongly. The result is nonnegative. Divide every class cost
+            by that same positive reading and <code>u</code> becomes a fixed starting cost for each
+            class.
+          </p>
+        </details>
+      </section>
+      <footer>
+        <p>
+          <b>Two examples from Solstice’s 147-byte variant of Miles Cranmer’s MNIST program.</b> Inputs
+          are MNIST training rows 5531 and 16871, numbered from zero. Scores use a common positive scale
+          and the guide recomputes them locally. Values may differ by one in the last decimal due to
+          rounding.
+        </p>
+        <p>
+          MNIST by Y. LeCun, C. Cortes and C. J. C. Burges. Digit images and adaptations under
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+          <a href="https://github.com/WickedBlazer/Optimized-MNIST/tree/main/collective/atlas"
+            >Source, exact identities and numerical checks</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script>
+__ENGINE__
+    </script>
+    <script>
+__UI__
+    </script>
+  </body>
+</html>
